@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The VC Prototype · Marin Chung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#home" aria-label="Home"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 5l9 14 9-14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 5h8" stroke="currentColor" stroke-width="2.2"/></svg><b>THEVC</b></a>
+  <nav class="menu">
+    <div class="dd" data-dd="db"><button class="mi"><i class="ic ic-db"></i>Database<svg class="chev" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></button>
+      <div class="dd-p">
+        <a href="#home">Global search</a><a href="#home" data-toast="Investment database opened">Investment</a><a href="#home" data-toast="IR updates opened">IR</a><a href="#home" data-toast="Startup database opened">Startups</a><a href="#home" data-toast="Investor database opened">Investors</a><a href="#home" data-toast="Fund database opened">Funds</a><a href="#home" data-toast="News opened">News</a><a href="#grants/explore">Grants</a>
+      </div></div>
+    <div class="dd" data-dd="col"><button class="mi"><i class="ic ic-col"></i>Collections<svg class="chev" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></button>
+      <div class="dd-p"><a href="#grants/collections">My collections</a><a href="#grants/collections" data-toast="Showing open collections">Open collections</a></div></div>
+    <a class="mi" href="#home" data-toast="Report page is outside this prototype"><i class="ic ic-rep"></i>Report</a>
+    <a class="mi" href="#home" data-toast="Pricing page is outside this prototype"><i class="ic ic-price"></i>Pricing</a>
+  </nav>
+  <div class="search" id="search">
+    <svg viewBox="0 0 16 16" width="13" height="13"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+    <input id="q" placeholder="Search by company, service, person, or keyword" autocomplete="off">
+    <kbd>/</kbd>
+    <div class="search-p" id="searchP"></div>
+  </div>
+  <button class="avatar" id="avatar"><span>M</span><em>Pro</em></button>
+  <div class="dd-p av-p" id="avP"><b>Marin Chung</b><small>Pro plan</small><a href="#grants/activity">My activity</a><a href="#grants/collections">My collections</a><a href="#home" data-toast="Notifications are all read">Notifications</a></div>
+</header>
+<div class="ticker" id="ticker"><div class="tk-track" id="tkTrack"></div></div>
+<main id="view"></main>
+<aside class="drawer" id="drawer" aria-hidden="true"><div class="dw-in" id="dwIn"></div></aside>
+<div class="scrim" id="scrim"></div>
+<div class="modal" id="modal"><div class="md-in" id="mdIn"></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="proto-tag">Prototype by Marin Chung · sample data</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
