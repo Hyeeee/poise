@@ -3331,3 +3331,4 @@ body.embed { cursor: pointer; }
 @keyframes nsFlow { to { stroke-dashoffset: -8; } }
 @keyframes nsPt { 0%,45% { opacity: .25; } 60%,90% { opacity: 1; } 100% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .ns-art * { animation: none !important; } .ns-glow { opacity: 1; } .ns-chart { stroke-dashoffset: 0; } }
+.ns-art svg { max-width: calc(var(--s) * 440); height: 100%; } .ns-lab { font-weight: 400; }
