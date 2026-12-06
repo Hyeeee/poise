@@ -3412,3 +3412,8 @@ body.embed { cursor: pointer; }
 @keyframes nsPress { 0%,44% { transform: none; } 47% { transform: scale(.95); background: #333; } 50%,100% { transform: none; } }
 /* 3D print placeholders */
 .hw3-img .ph { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--ink-3); font-size: max(calc(var(--s) * 15), 10px); }
+.ns-art .rp .ch.dev { position: relative; align-items: flex-end; padding: calc(var(--s) * 18) calc(var(--s) * 12) calc(var(--s) * 10); }
+.ns-art .lap { width: auto; height: 100%; max-height: calc(var(--s) * 60); aspect-ratio: 16/10; }
+.ns-art .pad { width: auto; height: 62%; max-height: calc(var(--s) * 38); aspect-ratio: 3/4; }
+.ns-art .lap .lb { top: calc(var(--s) * -8); height: calc(var(--s) * 6); }
+.slide[data-title="3D printed light bar"] .hw3-img img { object-fit: contain; padding: calc(var(--s) * 16); box-sizing: border-box; }
