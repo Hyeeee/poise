@@ -248,21 +248,22 @@
  },
  {
   "title": "3D printed light bar",
-  "time": "28 s",
+  "time": "35 s",
   "part": "Version 2",
   "segs": [
    [
     {
-     "t": "After the playtest, I turned the cardboard bar into a real one. First, I modeled one piece that clips onto the laptop lid. Then I soldered the wiring onto a small board, so nothing is loose on a breadboard anymore. And finally, I put everything inside the printed body, so it sits on the laptop like it belongs there."
+     "t": "After the playtest, I turned the cardboard bar into a real one. First, I 3D printed one piece that clips onto the laptop lid. Then I soldered the wiring onto a small board, so nothing is loose on a breadboard anymore. I put everything inside the printed body. And then I tested it on top of the laptop, and the light turns on just like before, so it sits on the laptop like it belongs there."
     }
    ]
   ],
   "kw": [
    [
     "Cardboard → real",
-    "Modeled one piece that clips on the lid",
-    "Soldered wiring onto a small board",
-    "Everything inside the printed body"
+    "1. 3D printed one piece that clips on the lid",
+    "2. Soldered wiring onto a small board",
+    "3. Everything inside the printed body",
+    "4. Tested on the laptop · light turns on"
    ]
   ],
   "n": 9
