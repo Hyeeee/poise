@@ -124,13 +124,13 @@
   "segs": [
    [
     {
-     "t": "Then I built the light bar, first out of cardboard. I wired an LED strip and two distance sensors to an Arduino, put them into a cardboard bar, and tested it on top of the laptop at the playtest. I put it on top of the screen because that's where people already look."
+     "t": "Then I built the light bar, first out of cardboard. I wired an LED strip and two distance sensors to an Arduino, put the sensors into a cardboard bar, and tested it on top of the laptop with the app. I put it on top of the screen because that's where people already look."
     }
    ]
   ],
   "kw": [
    [
-    "Then I built the light bar, first out of cardboard. I wired an LED strip and two distance sensors to an Arduino, put them into a cardboard bar, and tested it on top of the laptop at the playtest. I put it on top of the screen because that's where people already look."
+    "Then I built the light bar, first out of cardboard. I wired an LED strip and two distance sensors to an Arduino, put the sensors into a cardboard bar, and tested it on top of the laptop with the app. I put it on top of the screen because that's where people already look."
    ]
   ],
   "n": 6
@@ -222,13 +222,13 @@
   "segs": [
    [
     {
-     "t": "After the playtest, I turned the cardboard bar into a real one. I modeled one piece that clips onto the laptop lid, printed it on a 3D printer, and put the LEDs and sensors inside."
+     "t": "After the playtest, I turned the cardboard bar into a real one. I modeled one piece that clips onto the laptop lid, soldered the wiring onto a small board, and put everything inside the printed body."
     }
    ]
   ],
   "kw": [
    [
-    "After the playtest, I turned the cardboard bar into a real one. I modeled one piece that clips onto the laptop lid, printed it on a 3D printer, and put the LEDs and sensors inside."
+    "After the playtest, I turned the cardboard bar into a real one. I modeled one piece that clips onto the laptop lid, soldered the wiring onto a small board, and put everything inside the printed body."
    ]
   ],
   "n": 9
