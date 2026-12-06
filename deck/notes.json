@@ -2,36 +2,36 @@
  {
   "n": 1,
   "title": "Cover",
-  "time": "38 s",
+  "time": "29 s",
   "part": "Intro",
   "segs": [
    [
     {
-     "t": "Hi, I'm Marin. This is Poise. It's a web app and a light bar that sits on top of your laptop, and it lets you know when your posture starts to drift, without making you stop what you're doing. I worked on this alone for about a month, so I did the research, the design and the hardware myself. Today I'll go through the problem, my research, the two versions I built, the feedback that shaped version two, and what's next."
+     "t": "Hi, I'm Marin. This is Poise. It's a web app and a light bar that sits on top of your laptop, and it lets you know when your posture starts to drift, without making you stop what you're doing. Today I'll go through the problem, my research, the two versions I built, the feedback that shaped version two, and what's next."
     }
    ]
   ],
   "kw": [
    [
-    "Hi, I'm Marin. This is Poise. It's a web app and a light bar that sits on top of your laptop, and it lets you know when your posture starts to drift, without making you stop what you're doing. I worked on this alone for about a month, so I did the research, the design and the hardware myself. Today I'll go through the problem, my research, the two versions I built, the feedback that shaped version two, and what's next."
+    "Hi, I'm Marin. This is Poise. It's a web app and a light bar that sits on top of your laptop, and it lets you know when your posture starts to drift, without making you stop what you're doing. Today I'll go through the problem, my research, the two versions I built, the feedback that shaped version two, and what's next."
    ]
   ]
  },
  {
   "n": 2,
   "title": "Six hours a day",
-  "time": "46 s",
+  "time": "44 s",
   "part": "Problem",
   "segs": [
    [
     {
-     "t": "I designed this for people who sit at a computer for hours, like students, designers and developers. I'm one of them too. When we focus, our posture slowly drifts and we don't notice. One bad hour doesn't hurt, but it adds up over months. A 2025 study in JAMA found the average US adult still sits about six hours a day. Up to 63 percent of office workers get neck pain in a single year. And back and neck pain is the biggest health cost in the US, about 134 billion dollars. So the earlier we catch it, the better."
+     "t": "I designed this for people who sit at a computer for hours, like students, designers and developers. When we focus, our posture slowly drifts and we don't notice. One bad hour doesn't hurt, but it adds up over months. A 2025 study in JAMA found the average US adult still sits about six hours a day. Up to 63 percent of office workers get neck pain in a single year. And back and neck pain is the biggest health cost in the US, about 134 billion dollars. So the earlier we catch it, the better."
     }
    ]
   ],
   "kw": [
    [
-    "I designed this for people who sit at a computer for hours, like students, designers and developers. I'm one of them too. When we focus, our posture slowly drifts and we don't notice. One bad hour doesn't hurt, but it adds up over months. A 2025 study in JAMA found the average US adult still sits about six hours a day. Up to 63 percent of office workers get neck pain in a single year. And back and neck pain is the biggest health cost in the US, about 134 billion dollars. So the earlier we catch it, the better."
+    "I designed this for people who sit at a computer for hours, like students, designers and developers. When we focus, our posture slowly drifts and we don't notice. One bad hour doesn't hurt, but it adds up over months. A 2025 study in JAMA found the average US adult still sits about six hours a day. Up to 63 percent of office workers get neck pain in a single year. And back and neck pain is the biggest health cost in the US, about 134 billion dollars. So the earlier we catch it, the better."
    ]
   ]
  },
@@ -55,18 +55,18 @@
  },
  {
   "title": "Hypothesis",
-  "time": "1 min 0 s",
+  "time": "46 s",
   "part": "Research",
   "segs": [
    [
     {
-     "t": "So I put the two together. The desk research says sitting adds up and it hurts, so people need to notice early. The survey says people only notice once it hurts, so they need a clear cue. That gave me one hypothesis. If people get a clear cue that helps them notice early, they'll catch the drift sooner and stay aligned longer. To test it, I built two parts. The software is a web app that uses the laptop camera to track your head and shoulders in the browser, and tells you when you start to drift. The hardware is a light bar on top of the laptop, with an LED strip and two distance sensors on an Arduino. The light changes color as you drift, so you see it without stopping your work."
+     "t": "Putting the two together, people need to notice early, and they need a clear cue. That gave me one hypothesis. If people get a clear cue that helps them notice early, they'll catch the drift sooner and stay aligned longer. To test it, I built two parts. The software is a web app that uses the laptop camera to track your head and shoulders in the browser, and tells you when you start to drift. The hardware is a light bar on top of the laptop. The light changes color as you drift, so you see it without stopping your work."
     }
    ]
   ],
   "kw": [
    [
-    "So I put the two together. The desk research says sitting adds up and it hurts, so people need to notice early. The survey says people only notice once it hurts, so they need a clear cue. That gave me one hypothesis. If people get a clear cue that helps them notice early, they'll catch the drift sooner and stay aligned longer. To test it, I built two parts. The software is a web app that uses the laptop camera to track your head and shoulders in the browser, and tells you when you start to drift. The hardware is a light bar on top of the laptop, with an LED strip and two distance sensors on an Arduino. The light changes color as you drift, so you see it without stopping your work."
+    "Putting the two together, people need to notice early, and they need a clear cue. That gave me one hypothesis. If people get a clear cue that helps them notice early, they'll catch the drift sooner and stay aligned longer. To test it, I built two parts. The software is a web app that uses the laptop camera to track your head and shoulders in the browser, and tells you when you start to drift. The hardware is a light bar on top of the laptop. The light changes color as you drift, so you see it without stopping your work."
    ]
   ],
   "n": 4
@@ -134,18 +134,18 @@
  {
   "n": 7,
   "title": "What the playtest showed",
-  "time": "1 min 6 s",
+  "time": "1 min 4 s",
   "part": "Feedback",
   "segs": [
    [
     {
-     "t": "On October 29, ten classmates tried version one in class, about ten minutes each. I mostly watched and took notes, and watching people use it changed what I thought mattered. On the good side, it caught drift early and gave people control. One person said it caught them slouching before they even noticed, and people liked that the light felt calm, not like an alarm. On the other side, setup was slow, the light was unclear, and the camera felt risky. There were twelve guide steps before they could start, they couldn't tell how they moved from the light alone, and some worried about what the camera collects. They also had new ideas, like typing the mode they want, keeping a small window open while they work, and seeing their week. So the theme was: let me do it my own way, and keep it always in view."
+     "t": "On October 29, ten classmates tried version one in class, about ten minutes each. I mostly watched and took notes, and watching people use it changed what I thought mattered. On the good side, it caught drift early and gave people control. One person said it caught them slouching before they even noticed, and people liked that the light felt calm, not like an alarm. On the other side, setup was slow, the light was unclear, and the camera felt risky. There were twelve guide steps before they could start, they couldn't tell how they moved from the light alone, and some worried about what the camera collects. They also wanted to type what they want and keep a small window open while they work. So the theme was: let me do it my own way, and keep it always in view."
     }
    ]
   ],
   "kw": [
    [
-    "On October 29, ten classmates tried version one in class, about ten minutes each. I mostly watched and took notes, and watching people use it changed what I thought mattered. On the good side, it caught drift early and gave people control. One person said it caught them slouching before they even noticed, and people liked that the light felt calm, not like an alarm. On the other side, setup was slow, the light was unclear, and the camera felt risky. There were twelve guide steps before they could start, they couldn't tell how they moved from the light alone, and some worried about what the camera collects. They also had new ideas, like typing the mode they want, keeping a small window open while they work, and seeing their week. So the theme was: let me do it my own way, and keep it always in view."
+    "On October 29, ten classmates tried version one in class, about ten minutes each. I mostly watched and took notes, and watching people use it changed what I thought mattered. On the good side, it caught drift early and gave people control. One person said it caught them slouching before they even noticed, and people liked that the light felt calm, not like an alarm. On the other side, setup was slow, the light was unclear, and the camera felt risky. There were twelve guide steps before they could start, they couldn't tell how they moved from the light alone, and some worried about what the camera collects. They also wanted to type what they want and keep a small window open while they work. So the theme was: let me do it my own way, and keep it always in view."
    ]
   ]
  },
