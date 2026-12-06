@@ -3285,6 +3285,6 @@ body.embed { cursor: pointer; }
 .slide[data-title="Next steps"] .hy-card { justify-content: flex-start; }
 .slide[data-title="Next steps"] .hy-card h3 { margin-top: auto !important; font-size: max(calc(var(--s) * 36), 18px); }
 .slide[data-title="Next steps"] .hy-card h3 + p { font-size: max(calc(var(--s) * 22), 13px); margin-bottom: 0 !important; }
-.slide[data-title="Next steps"] .hy-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--s) * 20); }
-@media (max-width: 860px), (max-aspect-ratio: 1/1) { .slide[data-title="Next steps"] .hy-row { grid-template-columns: 1fr; } }
 .hw3-row.hw2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.slide[data-title="Next steps"] .hy-card h3 { white-space: nowrap; }
+.slide[data-title="Next steps"] .hy-card h3 + p { min-height: 4.4em; }
