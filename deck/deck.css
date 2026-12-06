@@ -3435,3 +3435,5 @@ body.embed { cursor: pointer; }
 .hw3-img img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .slide[data-title="Cardboard light bar"] .hw3-img img[src*="v1-build"] { object-position: 50% 60% !important; }
 .slide[data-title="3D printed light bar"] .hw3-img img[src*="v2-solder"] { object-position: 50% 55% !important; }
+.slide[data-title="Next steps"] .ns-art { margin: 0 0 calc(var(--s) * 26); }
+.slide[data-title="Next steps"] .ns-title + .ns-desc { margin-top: calc(var(--s) * 8); }
