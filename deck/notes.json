@@ -492,26 +492,27 @@
  {
   "n": 15,
   "title": "Next steps",
-  "time": "45 s",
+  "time": "50 s",
   "part": "Next steps",
   "segs": [
    [
     {
-     "t": "For Open Studio, I'll finish the 3D printed bar, connect it without a cable, and set it up with an iPad that shows people how to try it."
+     "t": "For Open Studio, I'll finish the 3D printed bar, connect it over Bluetooth instead of USB, and set it up with an iPad that shows people how to try it."
     },
     {
-     "t": "In the next version, I want the session to look at more than head and shoulders, with breathing, movement and eye care, and add the weekly report classmates asked for."
+     "t": "After that, my next iteration comes from a talk by Michael Tranquilli, an occupational therapist. He showed that posture affects the whole body, how we breathe, move and blink. So I want breathing, movement and eye care in the main session, not only head and shoulders."
     },
     {
-     "t": "And after this class, I want to keep testing Poise with real desk workers, and grow it into a service where people can share their sessions with a physical therapist."
+     "t": "I also want to measure it properly, with a RULA-style check at the start and after 30 minutes, with and without the light bar. And I want people to be able to bring their session report to a physical therapist, so the advice is based on how they really sit."
     }
    ]
   ],
   "kw": [
    [
-    "Open Studio → finished bar, no cable, iPad guide",
-    "Next version → breathing, movement, eye care + weekly report",
-    "After class → test with desk workers, share with a PT"
+    "Open Studio → printed bar, Bluetooth, iPad guide",
+    "OT talk (Michael Tranquilli) → whole body: breathe, move, blink",
+    "RULA check: start vs 30 min, with/without bar",
+    "Session report → physical therapist"
    ]
   ]
  },
