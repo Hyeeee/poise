@@ -3430,3 +3430,4 @@ body.embed { cursor: pointer; }
 .slide[data-title="3D printed light bar"] .hw3-img img:not([src*="lightbar-3d"]) { object-fit: cover; padding: 0; }
 .hw3-img img[src*="v2-solder"] { object-position: 50% 85%; }
 .hw3-img img[src*="v2-assemble"] { object-position: 50% 95%; }
+.slide[data-title="Cardboard light bar"] .hw3-img img, .slide[data-title="3D printed light bar"] .hw3-img img:not([src*="lightbar-3d"]) { object-position: 50% 100% !important; }
