@@ -3417,3 +3417,4 @@ body.embed { cursor: pointer; }
 .ns-art .pad { width: auto; height: 62%; max-height: calc(var(--s) * 38); aspect-ratio: 3/4; }
 .ns-art .lap .lb { top: calc(var(--s) * -8); height: calc(var(--s) * 6); }
 .slide[data-title="3D printed light bar"] .hw3-img img { object-fit: contain; padding: calc(var(--s) * 16); box-sizing: border-box; }
+.slide[data-title="Hypothesis"] .hy-row { grid-template-columns: repeat(2, minmax(0,1fr)); }

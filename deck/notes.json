@@ -60,7 +60,7 @@
   "segs": [
    [
     {
-     "t": "So from the desk research and the survey, I came up with one hypothesis. If people get a clear cue that helps them notice early, with no interruptions, they'll catch the drift sooner and stay aligned longer."
+     "t": "So from the desk research and the survey, I came up with one hypothesis. If people get a clear cue that helps them notice early, they'll catch the drift sooner and stay aligned longer."
     },
     {
      "t": "To test it, I built two parts. The software is a web app that uses the laptop camera to track your head and shoulders and tells you when you drift. The hardware is a light bar on top of the laptop, with an LED strip and two distance sensors, that changes color as you drift, so you notice without stopping your work."
@@ -69,7 +69,7 @@
   ],
   "kw": [
    [
-    "So from the desk research and the survey, I came up with one hypothesis. If people get a clear cue that helps them notice early, with no interruptions, they'll catch the drift sooner and stay aligned longer.",
+    "So from the desk research and the survey, I came up with one hypothesis. If people get a clear cue that helps them notice early, they'll catch the drift sooner and stay aligned longer.",
     "To test it, I built two parts. The software is a web app that uses the laptop camera to track your head and shoulders and tells you when you drift. The hardware is a light bar on top of the laptop, with an LED strip and two distance sensors, that changes color as you drift, so you notice without stopping your work."
    ]
   ],
