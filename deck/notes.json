@@ -54,7 +54,29 @@
   ]
  },
  {
-  "n": 4,
+  "title": "Hypothesis",
+  "time": "35 s",
+  "part": "Research",
+  "segs": [
+   [
+    {
+     "t": "So from the desk research and the survey, I came up with one hypothesis. If people get a clear cue that helps them notice early, with no interruptions, they'll catch the drift sooner and stay aligned longer."
+    },
+    {
+     "t": "To test it, I built two parts. The software is a web app that uses the laptop camera to track your head and shoulders and tells you when you drift. The hardware is a light bar on top of the laptop, with an LED strip and two distance sensors, that changes color as you drift, so you notice without stopping your work."
+    }
+   ]
+  ],
+  "kw": [
+   [
+    "So from the desk research and the survey, I came up with one hypothesis. If people get a clear cue that helps them notice early, with no interruptions, they'll catch the drift sooner and stay aligned longer.",
+    "To test it, I built two parts. The software is a web app that uses the laptop camera to track your head and shoulders and tells you when you drift. The hardware is a light bar on top of the laptop, with an LED strip and two distance sensors, that changes color as you drift, so you notice without stopping your work."
+   ]
+  ],
+  "n": 4
+ },
+ {
+  "n": 5,
   "title": "Version one, the app",
   "time": "50 s",
   "part": "Version 1",
@@ -111,10 +133,10 @@
     "Then I built the light bar, first out of cardboard. I wired an LED strip and two distance sensors to an Arduino, put them into a cardboard bar, and tested it on top of the laptop at the playtest. I put it on top of the screen because that's where people already look."
    ]
   ],
-  "n": 5
+  "n": 6
  },
  {
-  "n": 6,
+  "n": 7,
   "title": "What the playtest showed",
   "time": "33 s",
   "part": "Feedback",
@@ -132,7 +154,7 @@
   ]
  },
  {
-  "n": 7,
+  "n": 8,
   "title": "Version two, the app",
   "time": "2 min 10 s",
   "part": "Version 2",
@@ -209,10 +231,10 @@
     "After the playtest, I 3D printed the light bar as one piece that clips onto the laptop lid, with a sensor at each end."
    ]
   ],
-  "n": 8
+  "n": 9
  },
  {
-  "n": 9,
+  "n": 10,
   "title": "Next steps",
   "time": "40 s",
   "part": "Next steps",
@@ -230,7 +252,7 @@
   ]
  },
  {
-  "n": 10,
+  "n": 11,
   "title": "Thank you",
   "time": "10 s",
   "part": "Next steps",
