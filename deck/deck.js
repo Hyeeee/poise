@@ -132,7 +132,7 @@ function go(i, atEnd = false) {
 // when focus has gone into a live app frame and that frame is emptied, bring the keyboard back to the deck
 setInterval(() => { const a = document.activeElement; if (a && a.tagName === 'IFRAME') { let ok = false; try { ok = !!a.contentWindow.__bridge; } catch {}
   // frames that only play on their own (Meet Poise, version one) never keep the keyboard
-  if (!ok || a.closest('.pz-live, .v1-motion')) { a.blur(); window.focus(); } } }, 250);
+  if (!a.closest('.live-on') && (!ok || a.closest('.pz-live, .v1-motion'))) { a.blur(); window.focus(); } } }, 250);
 addEventListener('keydown', e => {
   if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
   else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
@@ -596,8 +596,28 @@ const recLight = (vid, slide, dir) => {
 };
 // Version one: one part of the app per step. Each part is the real version one app in demo mode (a stand-in
 // camera and pose, no sound), brought to the right screen, then a script plays that part on a loop with a tap dot.
+// Live mode: a slide with data-live shows the real app in its frame for the presenter to click through.
+// The frame loads once when the slide opens; steps only change the text card. PageDown/PageUp and
+// Escape inside the app still move the deck, so a clicker keeps working.
+function liveFrame(card, src) {
+  const sl = card.closest('.slide'), box = card.querySelector('.live-v1'), fr = box.querySelector('iframe'), items = [...card.querySelectorAll('.v1-item')];
+  box.classList.add('live-on'); box.classList.remove('loading');
+  const fit = () => { fr.style.transform = `scale(${box.clientWidth / 1440})`; };
+  new ResizeObserver(fit).observe(box); fit();
+  fr.setAttribute('allow', 'camera; microphone; serial; bluetooth');
+  fr.addEventListener('load', () => { try { fr.contentWindow.addEventListener('keydown', e => {
+    if (e.key === 'PageDown') { e.preventDefault(); next(); } else if (e.key === 'PageUp') { e.preventDefault(); prev(); }
+    else if (e.key === 'Escape') { fr.blur(); window.focus(); } }); } catch {} });
+  let loaded = false;
+  const sync = () => { const open = sl.classList.contains('open'), k = Math.min(items.length - 1, +(sl.dataset.at || 0));
+    items.forEach((it, i) => it.classList.toggle('on', i === k));
+    if (open && !loaded) { loaded = true; fr.src = src; }
+    if (!open && loaded) { loaded = false; fr.src = 'about:blank'; } };
+  sl.addEventListener('step', sync); new MutationObserver(sync).observe(sl, { attributes: true, attributeFilter: ['class', 'data-at'] }); sync();
+}
 (() => {
   const card = document.querySelector('.v1-motion .v1-card'); if (!card) return;
+  if (card.closest('.slide').hasAttribute('data-live')) { mirrorLight(card.querySelector('iframe'), card.closest('.slide')); liveFrame(card, 'app-v1/'); return; }
   const sl = card.closest('.slide'), box = card.querySelector('.live-v1'), fr = box.querySelector('iframe'), tap = box.querySelector('.v1-tap');
   const KEYS = ['onb', 'work', 'brk', 'set'];
   // where each part starts: a demo route that fast forwards the app to that screen
@@ -806,6 +826,7 @@ const recLight = (vid, slide, dir) => {
 // until then the real version two app is shown at that screen in demo mode.
 (() => {
   const card = document.querySelector('.v2-motion .v1-card'); if (!card) return;
+  if (card.closest('.slide').hasAttribute('data-live')) { mirrorLight(card.querySelector('iframe'), card.closest('.slide')); liveFrame(card, '../'); return; }
   const sl = card.closest('.slide'), box = card.querySelector('.live-v1'), fr = box.querySelector('iframe'), vid = box.querySelector('video.rec');
   const items = [...card.querySelectorAll('.v1-item')];
   mirrorLight(fr, sl);
