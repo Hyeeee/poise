@@ -3428,3 +3428,5 @@ body.embed { cursor: pointer; }
 .hw3-img img[src*="v2-solder"] { object-position: 50% 45%; }
 .hw3-img img[src*="v2-assemble"] { object-position: 50% 62%; }
 .slide[data-title="3D printed light bar"] .hw3-img img:not([src*="lightbar-3d"]) { object-fit: cover; padding: 0; }
+.hw3-img img[src*="v2-solder"] { object-position: 50% 85%; }
+.hw3-img img[src*="v2-assemble"] { object-position: 50% 95%; }
