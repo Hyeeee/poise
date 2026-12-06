@@ -3265,19 +3265,3 @@ x-w { display: inline-block; }   /* one word of a headline, so each can rise on 
 body.embed .progress, body.embed .chrome, body.embed .slide .head { display: none !important; }
 body.embed .slide { justify-content: center; padding-top: calc(var(--s) * 64); padding-bottom: calc(var(--s) * 64); }
 body.embed { cursor: pointer; }
-
-
-/* Added Dec 5: hardware, live demo and next steps slides */
-.it-note { font-size: max(calc(var(--s) * 19), 12px); line-height: 1.45; color: var(--ink-2); max-width: 60ch; }
-.it-note b { font-weight: 600; color: var(--ink); }
-.hw3-row { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--s) * 24); }
-.hw3-card { display: flex; flex-direction: column; gap: calc(var(--s) * 18); min-height: 0; }
-.hw3-card.shown { opacity: 1; transform: none; }
-.hw3-img { flex: 1; min-height: 0; border-radius: calc(var(--s) * 18); background: #f3f3f0; overflow: hidden; display: grid; place-items: center; }
-.hw3-img img { width: 100%; height: 100%; object-fit: cover; }
-.hw3-card:last-child .hw3-img img { object-fit: contain; padding: calc(var(--s) * 20); box-sizing: border-box; }
-.hw3-txt { font-size: max(calc(var(--s) * 19), 12px); line-height: 1.45; color: var(--ink-2); }
-.demo-wrap { flex: 1; min-height: 0; background: #fff; border-radius: calc(var(--s) * 30); box-shadow: var(--card-shadow); padding: var(--card-pad); display: grid; place-items: center; }
-.demo-vid { width: 100%; height: 100%; object-fit: contain; border-radius: calc(var(--s) * 18); background: #f3f3f0; }
-@media (max-width: 860px), (max-aspect-ratio: 1/1) { .hw3-row { grid-template-columns: 1fr; } }
-.end-ai { margin-top: calc(var(--s) * 18); font-size: max(calc(var(--s) * 18), 12px); line-height: 1.45; color: rgba(20,20,18,.6); max-width: 44ch; }

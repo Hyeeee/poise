@@ -7,26 +7,53 @@
   "segs": [
    [
     {
-     "t": "Hi, I'm Marin. My project is called Poise. It helps you notice when your posture drifts, without breaking your focus, with a web app and a light bar on your laptop."
+     "cue": "you've already introduced yourself; start straight on the cover"
     },
     {
-     "t": "I'll go through the problem, my research, how the design changed, the feedback I got, a live demo, and what's next."
+     "t": "So my project is called Poise. It helps you notice when your posture drifts, without breaking your focus, with a web app and a light bar on your monitor."
+    },
+    {
+     "t": "I picked this project for two reasons. First, I can show you the whole process, from research and design to iteration and testing, so you can see what I changed at each step. Second, I used AI all the way through, so I can show you how AI helped me make decisions."
+    },
+    {
+     "t": "So, let me walk you through it."
     }
    ]
   ],
   "kw": [
    [
     "Poise → notice drift, without breaking focus",
-    "Web app + light bar on laptop",
-    "Problem → research → iterations → feedback → demo → next"
+    "Web app + light bar on monitor",
+    "Picked it → two reasons",
+    "① whole process, research → design → iteration → testing, what I changed",
+    "② AI all the way through → how it helped me make decisions",
+    "“So, let me walk you through it.”"
    ]
   ]
  },
  {
   "n": 2,
+  "title": "Contents",
+  "time": "15 s, quick",
+  "part": "Intro",
+  "segs": [
+   [
+    {
+     "t": "First, the problem and my research. Then version one, what I changed, and version two. And last, what I learned using AI."
+    }
+   ]
+  ],
+  "kw": [
+   [
+    "Problem + research → v1 → what I changed → v2 → AI"
+   ]
+  ]
+ },
+ {
+  "n": 3,
   "title": "We drift without noticing",
   "time": "40 s, quick",
-  "part": "Problem",
+  "part": "The problem",
   "segs": [
    [
     {
@@ -86,10 +113,10 @@
   ]
  },
  {
-  "n": 3,
+  "n": 4,
   "title": "Six hours a day",
   "time": "25 s",
-  "part": "Problem",
+  "part": "The problem",
   "segs": [
    [
     {
@@ -111,10 +138,10 @@
   ]
  },
  {
-  "n": 4,
+  "n": 5,
   "title": "Survey",
   "time": "35 s",
-  "part": "Research",
+  "part": "UX research",
   "segs": [
    [
     {
@@ -135,10 +162,10 @@
   ]
  },
  {
-  "n": 5,
+  "n": 6,
   "title": "Interviews",
   "time": "1 min",
-  "part": "Research",
+  "part": "UX research",
   "segs": [
    [
     {
@@ -178,10 +205,10 @@
   ]
  },
  {
-  "n": 6,
+  "n": 7,
   "title": "Market research",
   "time": "35 s",
-  "part": "Research",
+  "part": "UX research",
   "segs": [
    [
     {
@@ -206,10 +233,10 @@
   ]
  },
  {
-  "n": 7,
+  "n": 8,
   "title": "Hypothesis",
   "time": "45 s",
-  "part": "Research",
+  "part": "UX research",
   "segs": [
    [
     {
@@ -231,10 +258,48 @@
   ]
  },
  {
-  "n": 8,
+  "n": 9,
+  "title": "User flow",
+  "time": "40 s",
+  "part": "Version one",
+  "segs": [
+   [
+    {
+     "t": "Here's how it works in five steps."
+    },
+    {
+     "t": "First, you answer four questions, pick the camera or the sensor, and plug in the light bar."
+    },
+    {
+     "t": "Then you start working. The app checks your posture and the light stays white."
+    },
+    {
+     "t": "If you drift, the app shows what changed and the light turns yellow, then red. When you sit back up, it turns green and fades back to white."
+    },
+    {
+     "t": "When you finish, a report shows how long you sat well."
+    },
+    {
+     "t": "Then you take a break with stretches or a game, and the light plays along."
+    }
+   ]
+  ],
+  "kw": [
+   [
+    "Five steps",
+    "① 4 questions, camera or sensor, plug in",
+    "② Work → light stays white",
+    "③ Drift → yellow, red → sit up → green → white",
+    "④ Report → how long you sat well",
+    "⑤ Break → stretches or game, light plays along"
+   ]
+  ]
+ },
+ {
+  "n": 10,
   "title": "Version one, the app",
   "time": "1 min 10 s",
-  "part": "Design iterations",
+  "part": "Version one",
   "segs": [
    [
     {
@@ -281,40 +346,33 @@
   ]
  },
  {
-  "n": 9,
-  "title": "The light bar",
-  "time": "40 s",
-  "part": "Design iterations",
+  "n": 11,
+  "title": "Playtest",
+  "time": "10 s, quick",
+  "part": "Iteration",
   "segs": [
    [
     {
-     "t": "Then I built the light bar. The first prototype was an LED strip and two distance sensors in a cardboard bar, wired to an Arduino over USB."
-    },
-    {
-     "t": "At the playtest it sat on top of the laptop, so classmates could see the light while they worked."
-    },
-    {
-     "t": "Then I 3D printed it as one piece that clips onto the laptop lid, with a sensor at each end."
+     "t": "This is also part of my school project, so I showed my app and the light bar to my classmates, and I mostly watched and took notes."
     }
    ]
   ],
   "kw": [
    [
-    "Cardboard bar → LED strip + 2 distance sensors + Arduino, USB",
-    "Playtest → on top of the laptop",
-    "3D printed → one piece, clips on the lid, sensor at each end"
+    "School project → showed classmates",
+    "Mostly watched + took notes"
    ]
   ]
  },
  {
-  "n": 10,
+  "n": 12,
   "title": "What the playtest showed",
   "time": "55 s",
-  "part": "Feedback",
+  "part": "Iteration",
   "segs": [
    [
     {
-     "t": "Then I showed version one to ten classmates in a playtest on October 29. And watching people use it changed what I thought mattered."
+     "t": "And watching people use it changed what I thought mattered."
     },
     {
      "t": "On the good side, it caught people slouching before they even noticed, and they loved having options for a break. So it caught drift early, and gave people control."
@@ -339,10 +397,10 @@
   ]
  },
  {
-  "n": 11,
+  "n": 13,
   "title": "Iteration plan",
   "time": "50 s",
-  "part": "Feedback",
+  "part": "Iteration",
   "segs": [
    [
     {
@@ -356,9 +414,6 @@
     },
     {
      "t": "And last, people wanted it simpler and more their own. So I'll add a text bar called Ask Poise, and a mini window, so it's quicker to set up and always in view. The trade off is, more features, more to learn."
-    },
-    {
-     "t": "One thing I didn't build this time was a weekly report. Some classmates asked for it, but I kept this version to the cue while you work, and moved it to my next steps."
     }
    ]
   ],
@@ -367,16 +422,15 @@
     "Three changes, playtest + my review",
     "① Privacy → note too small → modal shows how privacy is protected + sensor option ↔ sensor less accurate",
     "② Clearer cues → light not enough → voice + moving figure ↔ voice can interrupt",
-    "③ Simpler, their own → Ask Poise, mini window ↔ more to learn",
-    "Not this time → weekly report → next steps"
+    "③ Simpler, their own → Ask Poise, mini window ↔ more to learn"
    ]
   ]
  },
  {
-  "n": 12,
+  "n": 14,
   "title": "Version two, the app",
   "time": "1 min 50 s",
-  "part": "Feedback",
+  "part": "Version two",
   "segs": [
    [
     {
@@ -438,10 +492,10 @@
   ]
  },
  {
-  "n": 13,
+  "n": 15,
   "title": "Then I measured it",
   "time": "1 min",
-  "part": "Feedback",
+  "part": "Version two",
   "segs": [
    [
     {
@@ -468,66 +522,54 @@
   ]
  },
  {
-  "n": 14,
-  "title": "Live demo",
-  "time": "1 min 30 s",
-  "part": "Live demo",
-  "segs": [
-   [
-    {
-     "t": "Here's Poise in use. I sit the way I normally work and set my position. The light is white."
-    },
-    {
-     "t": "Now I lean in toward the screen. It turns yellow. If I stay there, after about five seconds it turns red."
-    },
-    {
-     "t": "When I sit back, it fades to white again. I never had to stop working or open anything."
-    }
-   ]
-  ],
-  "kw": [
-   [
-    "Set position → white",
-    "Lean in → yellow → ~5 s → red",
-    "Sit back → white, never stopped working"
-   ]
-  ]
- },
- {
-  "n": 15,
-  "title": "Next steps",
-  "time": "45 s",
-  "part": "Next steps",
-  "segs": [
-   [
-    {
-     "t": "For Open Studio, I'll finish the 3D printed bar, connect it without a cable, and set it up with an iPad that shows people how to try it."
-    },
-    {
-     "t": "In the next version, I want the session to look at more than head and shoulders, with breathing, movement and eye care, and add the weekly report classmates asked for."
-    },
-    {
-     "t": "And after this class, I want to keep testing Poise with real desk workers, and grow it into a service where people can share their sessions with a physical therapist."
-    }
-   ]
-  ],
-  "kw": [
-   [
-    "Open Studio → finished bar, no cable, iPad guide",
-    "Next version → breathing, movement, eye care + weekly report",
-    "After class → test with desk workers, share with a PT"
-   ]
-  ]
- },
- {
   "n": 16,
+  "title": "What I learned using AI",
+  "time": "1 min 25 s",
+  "part": "What I learned",
+  "segs": [
+   [
+    {
+     "t": "Now, what I learned using AI."
+    },
+    {
+     "t": "In research, I wanted to spend my one month hearing people's stories, so AI found papers and drafted my questions. But I learned that AI gives me a quick start, and real stories come from people."
+    },
+    {
+     "t": "When building, I wanted a real app within days, so AI coded the app and the Arduino. But only users know if it helps them."
+    },
+    {
+     "t": "And for testing, AI read the posture data, but I checked the data myself, and caught things the data can't show, like when the voice cut in while Peter was on a call."
+    },
+    {
+     "t": "So yeah, overall, AI can boost your ideas, but it still needs a human to check and judge its work, because AI can make mistakes, and it can't see the full context or your big picture. So I think the best way to use AI is to treat it as your design assistant that you can discuss ideas with, and not let it do your work for you."
+    }
+   ]
+  ],
+  "kw": [
+   [
+    "Research → 1 month, stories → papers + questions",
+    "→ “quick start, but real stories come from people”",
+    "Building → real app in days → app + Arduino",
+    "→ “only users know if it helps them”",
+    "Testing → AI read posture data, I checked the data",
+    "→ voice cut in on Peter's call",
+    "AI boosts ideas → still needs a human to check + judge → mistakes, no full context",
+    "“Treat it as your design assistant you can discuss ideas with, and not let it do your work for you.”"
+   ]
+  ]
+ },
+ {
+  "n": 17,
   "title": "Thank you",
   "time": "15 s, quick",
-  "part": "Next steps",
+  "part": "What I learned",
   "segs": [
    [
     {
-     "t": "That's Poise. AI helped me find papers, write code and read the test data, and I checked each result myself. Thanks so much for watching. You can try it yourself at the link below."
+     "t": "That's Poise. Thanks so much for listening. You can try it yourself with the link below, and I'd love to hear any questions you have."
+    },
+    {
+     "cue": "pause, wait for questions"
     }
    ]
   ],
