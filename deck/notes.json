@@ -129,13 +129,13 @@
   "segs": [
    [
     {
-     "t": "Then I built the light bar. I put it on top of the screen, because that's where people already look, so they see the color without stopping their work. The first prototype was an LED strip and two distance sensors in a cardboard bar, wired to an Arduino. Classmates used it on top of the laptop at the playtest. Now it's one 3D printed piece that clips onto the laptop lid, with a sensor at each end."
+     "t": "Then I built the light bar. I put it on top of the screen, because that's where people already look, so they see the color without stopping their work. The first version was a cardboard bar with an LED strip and two distance sensors, wired to an Arduino, and classmates used it at the playtest. Now it's one 3D printed piece that clips onto the laptop lid, with a sensor at each end."
     }
    ]
   ],
   "kw": [
    [
-    "Then I built the light bar. I put it on top of the screen, because that's where people already look, so they see the color without stopping their work. The first prototype was an LED strip and two distance sensors in a cardboard bar, wired to an Arduino. Classmates used it on top of the laptop at the playtest. Now it's one 3D printed piece that clips onto the laptop lid, with a sensor at each end."
+    "Then I built the light bar. I put it on top of the screen, because that's where people already look, so they see the color without stopping their work. The first version was a cardboard bar with an LED strip and two distance sensors, wired to an Arduino, and classmates used it at the playtest. Now it's one 3D printed piece that clips onto the laptop lid, with a sensor at each end."
    ]
   ]
  },
