@@ -599,25 +599,26 @@ const recLight = (vid, slide, dir) => {
 // Live mode: a slide with data-live shows the real app in its frame for the presenter to click through.
 // The frame loads once when the slide opens; steps only change the text card. PageDown/PageUp and
 // Escape inside the app still move the deck, so a clicker keeps working.
-function liveFrame(card, src) {
+function liveFrame(card, base, routes) {
   const sl = card.closest('.slide'), box = card.querySelector('.live-v1'), fr = box.querySelector('iframe'), items = [...card.querySelectorAll('.v1-item')];
   box.classList.add('live-on'); box.classList.remove('loading');
   const fit = () => { fr.style.transform = `scale(${box.clientWidth / 1440})`; };
   new ResizeObserver(fit).observe(box); fit();
-  fr.setAttribute('allow', 'camera; microphone; serial; bluetooth');
   fr.addEventListener('load', () => { try { fr.contentWindow.addEventListener('keydown', e => {
     if (e.key === 'PageDown') { e.preventDefault(); next(); } else if (e.key === 'PageUp') { e.preventDefault(); prev(); }
     else if (e.key === 'Escape') { fr.blur(); window.focus(); } }); } catch {} });
-  let loaded = false;
+  let cur = -1;
   const sync = () => { const open = sl.classList.contains('open'), k = Math.min(items.length - 1, +(sl.dataset.at || 0));
     items.forEach((it, i) => it.classList.toggle('on', i === k));
-    if (open && !loaded) { loaded = true; fr.src = src; }
-    if (!open && loaded) { loaded = false; fr.src = 'about:blank'; } };
+    if (!open) { if (cur !== -1) { cur = -1; fr.src = 'about:blank'; } return; }
+    if (k === cur) return; cur = k;
+    const r = routes[k] || 'welcome';
+    fr.src = `${base}?demo=${r}${r === 'welcome' ? '&paint=1' : ''}&k=${Date.now()}`; };
   sl.addEventListener('step', sync); new MutationObserver(sync).observe(sl, { attributes: true, attributeFilter: ['class', 'data-at'] }); sync();
 }
 (() => {
   const card = document.querySelector('.v1-motion .v1-card'); if (!card) return;
-  if (card.closest('.slide').hasAttribute('data-live')) { mirrorLight(card.querySelector('iframe'), card.closest('.slide')); liveFrame(card, 'app-v1/'); return; }
+  if (card.closest('.slide').hasAttribute('data-live')) { mirrorLight(card.querySelector('iframe'), card.closest('.slide')); liveFrame(card, 'app-v1/', ['welcome', 'aligned', 'stretch', 'aligned']); return; }
   const sl = card.closest('.slide'), box = card.querySelector('.live-v1'), fr = box.querySelector('iframe'), tap = box.querySelector('.v1-tap');
   const KEYS = ['onb', 'work', 'brk', 'set'];
   // where each part starts: a demo route that fast forwards the app to that screen
@@ -826,7 +827,7 @@ function liveFrame(card, src) {
 // until then the real version two app is shown at that screen in demo mode.
 (() => {
   const card = document.querySelector('.v2-motion .v1-card'); if (!card) return;
-  if (card.closest('.slide').hasAttribute('data-live')) { mirrorLight(card.querySelector('iframe'), card.closest('.slide')); liveFrame(card, '../'); return; }
+  if (card.closest('.slide').hasAttribute('data-live')) { mirrorLight(card.querySelector('iframe'), card.closest('.slide')); liveFrame(card, '../', [...card.querySelectorAll('.v1-item')].map(it => it.dataset.demo)); return; }
   const sl = card.closest('.slide'), box = card.querySelector('.live-v1'), fr = box.querySelector('iframe'), vid = box.querySelector('video.rec');
   const items = [...card.querySelectorAll('.v1-item')];
   mirrorLight(fr, sl);
