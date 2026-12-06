@@ -3290,3 +3290,4 @@ body.embed { cursor: pointer; }
 .slide[data-title="Next steps"] .hy-card h3 + p { min-height: 4.4em; }
 .hw3-card .it-head { border-bottom: 0; padding-bottom: 0; }
 .hw3-card .it-head + .hw3-txt { margin-top: calc(var(--s) * -10); }
+.hw3-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
