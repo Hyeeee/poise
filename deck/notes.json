@@ -253,7 +253,7 @@
   "segs": [
    [
     {
-     "t": "After the playtest, I turned the cardboard bar into a real one. First, I 3D printed one piece that clips onto the laptop lid. Then I soldered the wiring onto a small board, so nothing is loose on a breadboard anymore. I put everything inside the printed body. And then I tested it on top of the laptop, and the light turns on just like before, so it sits on the laptop like it belongs there."
+     "t": "After the playtest, I turned the cardboard bar into a real one, in four steps. First, I 3D printed one piece that clips onto the laptop lid. Then I soldered the wiring onto a small board, so nothing is loose on a breadboard anymore. Next, I put everything inside the printed body. And last, I tested it on top of the laptop, and the light turns on, just like the cardboard one, but now it sits on the laptop like it belongs there."
     }
    ]
   ],
