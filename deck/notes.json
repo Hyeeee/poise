@@ -13,7 +13,10 @@
   ],
   "kw": [
    [
-    "Hi, I'm Marin. This is Poise. It's a web app and a light bar that sits on top of your laptop, and it lets you know when your posture starts to drift, without making you stop what you're doing. Today I'll go through the problem, my research, the two versions I built, the feedback that shaped version two, and what's next."
+    "Hi, I'm Marin · this is Poise",
+    "Web app + light bar on your laptop",
+    "Tells you when posture drifts, no stopping",
+    "Problem → research → 2 versions → feedback → next"
    ]
   ]
  },
@@ -31,7 +34,12 @@
   ],
   "kw": [
    [
-    "I designed this for people who sit at a computer for hours, like students, designers and developers. When we focus, our posture slowly drifts and we don't notice. One bad hour doesn't hurt, but it adds up over months. A 2025 study in JAMA found the average US adult still sits about six hours a day. Up to 63 percent of office workers get neck pain in a single year. And back and neck pain is the biggest health cost in the US, about 134 billion dollars. So the earlier we catch it, the better."
+    "Students, designers, developers",
+    "Posture drifts, we don't notice · adds up",
+    "6 hrs a day sitting (JAMA 2025)",
+    "Up to 63% neck pain in a year",
+    "Biggest US health cost · $134B",
+    "Catch it early"
    ]
   ]
  },
@@ -49,7 +57,11 @@
   ],
   "kw": [
    [
-    "Then I wanted to hear from people directly, so I ran a survey with fifteen desk workers in late October. I asked three questions. First, when do you notice your posture changed? Only two said right away. Six said only when it starts to hurt, and three said rarely. So nine of fifteen don't notice until it's too late. Second, where does it hurt after a long session? Fourteen of fifteen feel it somewhere, mostly the neck and lower back. Third, what have you tried? Most people stretch or got a better chair, and only two use reminders. So every fix comes after the pain. Nothing catches it early."
+    "Survey · 15 desk workers · late Oct",
+    "When do you notice? 9 of 15 only when it hurts",
+    "Where does it hurt? 14 of 15 · neck, lower back",
+    "What have you tried? Stretch, chair · 2 use reminders",
+    "Every fix comes after the pain"
    ]
   ]
  },
@@ -66,7 +78,10 @@
   ],
   "kw": [
    [
-    "Putting the two together, people need to notice early, and they need a clear cue. That gave me one hypothesis. If people get a clear cue that helps them notice early, they'll catch the drift sooner and stay aligned longer. To test it, I built two parts. The software is a web app that uses the laptop camera to track your head and shoulders in the browser, and tells you when you start to drift. The hardware is a light bar on top of the laptop. The light changes color as you drift, so you see it without stopping your work."
+    "Notice early + a clear cue",
+    "Hypothesis: clear cue → notice early → catch drift sooner, stay aligned longer",
+    "Software: web app, camera tracks head and shoulders",
+    "Hardware: light bar changes color as you drift"
    ]
   ],
   "n": 4
@@ -100,16 +115,20 @@
   ],
   "kw": [
    [
-    "Here's version one. It has four parts. First, onboarding. It asks how long you focus and how you like to rest, because I learned that everyone works differently and wants to set it up their own way."
+    "Version one · four parts",
+    "1. Onboarding · how you focus and rest",
+    "Everyone works differently"
    ],
    [
-    "Second, focus mode. As you drift, a bar fills up and the light turns yellow, then red, because I wanted people to notice before it hurts. At the end, a report shows how long you sat well."
+    "2. Focus mode · bar fills, light yellow → red",
+    "Report: how long you sat well"
    ],
    [
-    "Third, break mode. A figure shows a stretch, you follow along, and the camera scores how closely you match it. I thought a short reset would help people sit well again."
+    "3. Break mode · stretch along with a figure",
+    "Camera scores how well you match"
    ],
    [
-    "And last, settings for focus time, tracking sensitivity and alert timing, because everyone has their own preferences."
+    "4. Settings · focus time, sensitivity, alerts"
    ]
   ]
  },
@@ -126,7 +145,11 @@
   ],
   "kw": [
    [
-    "Then I built the light bar, starting with cardboard so I could test it fast. First, I wired an LED strip and two distance sensors to an Arduino. Then I put the sensors into a cardboard bar, one at each end, so they measure how far you are from the screen. And I tested it on top of my laptop with the app running. I put it on top of the screen on purpose, because that's where people already look while they work."
+    "Cardboard first, to test fast",
+    "Wired LED strip + 2 sensors to Arduino",
+    "Sensors at each end · distance to screen",
+    "Tested on the laptop with the app",
+    "On top of the screen · where people look"
    ]
   ],
   "n": 6
@@ -145,7 +168,12 @@
   ],
   "kw": [
    [
-    "On October 29, ten classmates tried version one in class, about ten minutes each. I mostly watched and took notes, and watching people use it changed what I thought mattered. On the good side, it caught drift early and gave people control. One person said it caught them slouching before they even noticed, and people liked that the light felt calm, not like an alarm. On the other side, setup was slow, the light was unclear, and the camera felt risky. There were twelve guide steps before they could start, they couldn't tell how they moved from the light alone, and some worried about what the camera collects. They also wanted to type what they want and keep a small window open while they work. So the theme was: let me do it my own way, and keep it always in view."
+    "Oct 29 · 10 classmates · 10 min each",
+    "I watched and took notes",
+    "Good: caught slouching early · calm light",
+    "Bad: 12 steps, unclear light, camera worry",
+    "Ideas: type what they want, small window",
+    "Theme: my own way, always in view"
    ]
   ]
  },
@@ -191,23 +219,30 @@
   ],
   "kw": [
    [
-    "So here's version two, with six changes that each come from that feedback. First, I redesigned the onboarding and made a design system for every screen, because in version one the screens didn't match each other."
+    "Version two · six changes from feedback",
+    "1. New onboarding + design system",
+    "Screens didn't match"
    ],
    [
-    "Second, clearer privacy. In version one, this note was small at the bottom. Now it's up front: the camera never records you, and the sensor works too, just less accurately. I wanted people to feel safe."
+    "2. Clearer privacy · up front",
+    "Camera never records · sensor option"
    ],
    [
-    "Third, simpler steps. I grouped similar steps together, so the guide went from twelve steps to four."
+    "3. Simpler steps · 12 → 4"
    ],
    [
-    "Fourth, easier to notice. People didn't understand what the bar and the number meant, so now a figure moves with you, and a voice tells you how to fix it."
+    "4. Easier to notice · figure moves + voice"
    ],
    [
-    "Fifth, a mini window in the corner of your screen, because people wanted to keep tracking their posture while working in other tabs."
+    "5. Mini window · other tabs"
    ],
    [
-    "And sixth, Ask Poise. People had a hard time finding settings, so now you can just type what you want. To check these changes, I tested both versions with the same three people. Time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is the weekly report, because I wanted to get the cue right first.",
-    "Now let me show you how it works with the light bar. I sit the way I normally work and set my position, and the light is white. Now I lean in toward the screen, and it turns yellow. If I stay there, after about five seconds it turns red. When I sit back, it fades to white again. I never had to stop working."
+    "6. Ask Poise · type what you want",
+    "Test: same 3 people · 85 → 90% · setup 38% faster",
+    "Weekly report not built yet",
+    "LIVE DEMO: set position · white",
+    "Lean in → yellow · stay → red after 5 s",
+    "Sit back → white · never stopped working"
    ]
   ]
  },
@@ -224,7 +259,10 @@
   ],
   "kw": [
    [
-    "After the playtest, I turned the cardboard bar into a real one. First, I modeled one piece that clips onto the laptop lid. Then I soldered the wiring onto a small board, so nothing is loose on a breadboard anymore. And finally, I put everything inside the printed body, so it sits on the laptop like it belongs there."
+    "Cardboard → real",
+    "Modeled one piece that clips on the lid",
+    "Soldered wiring onto a small board",
+    "Everything inside the printed body"
    ]
   ],
   "n": 9
@@ -243,7 +281,9 @@
   ],
   "kw": [
    [
-    "So what's next. For Open Studio, I'll finish the 3D printed bar, connect it over Bluetooth, and set it up with an iPad guide, so people can walk up and try it themselves. For the next iteration, I want to look at the whole body. In class, an occupational therapist talked about how posture changes the way we breathe, move and blink, so I want all three in the session, not just posture. And after this class, I want to turn the session report into something people can bring to a physical therapist, so the advice they get is based on how they really sit every day."
+    "Open Studio: finish bar, Bluetooth, iPad guide",
+    "Next iteration: whole body · breathe, move, blink",
+    "After class: report for a physical therapist"
    ]
   ]
  },
@@ -261,7 +301,8 @@
   ],
   "kw": [
    [
-    "That's Poise. Thank you so much for watching. You can try it yourself at the link below."
+    "That's Poise · thank you",
+    "Try it at the link"
    ]
   ]
  }
