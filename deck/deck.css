@@ -3288,3 +3288,4 @@ body.embed { cursor: pointer; }
 .hw3-row.hw2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .slide[data-title="Next steps"] .hy-card h3 { white-space: nowrap; }
 .slide[data-title="Next steps"] .hy-card h3 + p { min-height: 4.4em; }
+.hw3-card .it-head { border-bottom: 0; padding-bottom: 0; }
