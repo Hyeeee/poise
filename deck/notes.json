@@ -96,22 +96,22 @@
   ]
  },
  {
-  "n": 5,
-  "title": "The light bar",
-  "time": "36 s",
+  "title": "Cardboard light bar",
+  "time": "30 s",
   "part": "Version 1",
   "segs": [
    [
     {
-     "t": "Then I built the light bar. I put it on top of the screen, because that's where people already look, so they see the color without stopping their work. The first version was a cardboard bar with an LED strip and two distance sensors, wired to an Arduino, and classmates used it at the playtest. Now it's one 3D printed piece that clips onto the laptop lid, with a sensor at each end."
+     "t": "Then I built the light bar, first out of cardboard. I wired an LED strip and two distance sensors to an Arduino, put them into a cardboard bar, and tested it on top of the laptop at the playtest. I put it on top of the screen because that's where people already look."
     }
    ]
   ],
   "kw": [
    [
-    "Then I built the light bar. I put it on top of the screen, because that's where people already look, so they see the color without stopping their work. The first version was a cardboard bar with an LED strip and two distance sensors, wired to an Arduino, and classmates used it at the playtest. Now it's one 3D printed piece that clips onto the laptop lid, with a sensor at each end."
+    "Then I built the light bar, first out of cardboard. I wired an LED strip and two distance sensors to an Arduino, put them into a cardboard bar, and tested it on top of the laptop at the playtest. I put it on top of the screen because that's where people already look."
    ]
-  ]
+  ],
+  "n": 5
  },
  {
   "n": 6,
@@ -194,7 +194,25 @@
   ]
  },
  {
-  "n": 8,
+  "title": "3D printed light bar",
+  "time": "20 s",
+  "part": "Version 2",
+  "segs": [
+   [
+    {
+     "t": "After the playtest, I 3D printed the light bar as one piece that clips onto the laptop lid, with a sensor at each end."
+    }
+   ]
+  ],
+  "kw": [
+   [
+    "After the playtest, I 3D printed the light bar as one piece that clips onto the laptop lid, with a sensor at each end."
+   ]
+  ],
+  "n": 8
+ },
+ {
+  "n": 9,
   "title": "Next steps",
   "time": "40 s",
   "part": "Next steps",
@@ -212,7 +230,7 @@
   ]
  },
  {
-  "n": 9,
+  "n": 10,
   "title": "Thank you",
   "time": "10 s",
   "part": "Next steps",

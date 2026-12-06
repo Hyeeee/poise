@@ -3293,3 +3293,5 @@ body.embed { cursor: pointer; }
 .hw3-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .live-on .live-app { pointer-events: auto !important; opacity: 1 !important; }
 .live-on video.rec, .live-on .v1-tap { display: none !important; }
+.hw3-row.hw1 { grid-template-columns: minmax(0, 1fr); }
+.hw3-row.hw1 .hw3-img img { object-fit: contain; padding: calc(var(--s) * 30); box-sizing: border-box; }
