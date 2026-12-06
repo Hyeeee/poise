@@ -3418,3 +3418,6 @@ body.embed { cursor: pointer; }
 .ns-art .lap .lb { top: calc(var(--s) * -8); height: calc(var(--s) * 6); }
 .slide[data-title="3D printed light bar"] .hw3-img img { object-fit: contain; padding: calc(var(--s) * 16); box-sizing: border-box; }
 .slide[data-title="Hypothesis"] .hy-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.slide[data-title="Next steps"] .hy-card h3.ns-title { margin: 0 !important; white-space: nowrap; font-weight: 600; font-size: max(calc(var(--s) * 30), 17px); letter-spacing: -.02em; line-height: 1.2; color: var(--ink); }
+.slide[data-title="Next steps"] .ns-art { margin: calc(var(--s) * 22) 0 calc(var(--s) * 22); }
+.slide[data-title="Next steps"] .ns-desc { margin: 0; font-size: max(calc(var(--s) * 21), 13px); line-height: 1.45; color: var(--ink-2); }
