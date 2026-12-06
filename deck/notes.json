@@ -356,9 +356,6 @@
     },
     {
      "t": "And last, people wanted it simpler and more their own. So I'll add a text bar called Ask Poise, and a mini window, so it's quicker to set up and always in view. The trade off is, more features, more to learn."
-    },
-    {
-     "t": "One thing I didn't build this time was a weekly report. Some classmates asked for it, but I kept this version to the cue while you work, and moved it to my next steps."
     }
    ]
   ],
@@ -367,8 +364,7 @@
     "Three changes, playtest + my review",
     "① Privacy → note too small → modal shows how privacy is protected + sensor option ↔ sensor less accurate",
     "② Clearer cues → light not enough → voice + moving figure ↔ voice can interrupt",
-    "③ Simpler, their own → Ask Poise, mini window ↔ more to learn",
-    "Not this time → weekly report → next steps"
+    "③ Simpler, their own → Ask Poise, mini window ↔ more to learn"
    ]
   ]
  },
