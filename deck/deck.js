@@ -583,7 +583,7 @@ const mirrorLight = (fr, slide) => { camLight(fr, slide);
 // (the app's own light colour on screen), so the bar changes at the same moment as in the recording.
 // The bezel camera light follows the recordings too: CAM gives the second the app's camera comes on in
 // each video (no entry means the camera stays off for that whole video).
-const CAM = { v1rec: { 1: 44, 2: 0, 3: 0, 4: 0 }, v2rec: { 2: 0, 3: 0, 4: 0, 5: 0 } };
+const CAM = { v1rec: { 1: 44, 2: 0, 3: 0, 4: 0 }, v2rec: { 3: 0, 4: 0, 5: 0, 6: 0 } };
 const recLight = (vid, slide, dir) => {
   let map = null, n = 0, raf = 0;
   const cam = () => { const s = CAM[dir]?.[n]; slide.classList.toggle('cam-on', s != null && vid.currentTime >= s); };

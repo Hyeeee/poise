@@ -161,7 +161,12 @@
   "segs": [
    [
     {
-     "t": "Version two has six changes. First, privacy is clear up front: the camera never records you, and there's a sensor option."
+     "t": "Version two has six changes. First, I changed the onboarding and the whole design. I made a design system, so every screen looks and feels the same."
+    }
+   ],
+   [
+    {
+     "t": "Next, privacy is clear up front: the camera never records you, and there's a sensor option."
     }
    ],
    [
@@ -181,12 +186,7 @@
    ],
    [
     {
-     "t": "Ask Poise lets you type what you want instead of digging through settings."
-    }
-   ],
-   [
-    {
-     "t": "And I made a design system, so every screen looks and feels the same. When I tested both versions with the same three people, time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is a weekly report, because I wanted to get the cue right first."
+     "t": "Ask Poise lets you type what you want instead of digging through settings. When I tested both versions with the same three people, time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is a weekly report, because I wanted to get the cue right first."
     },
     {
      "t": "Let me show you how it works with the light bar. I sit the way I normally work and set my position, and the light is white. Now I lean in toward the screen, and it turns yellow. If I stay there, after about five seconds it turns red. When I sit back, it fades to white again. I never had to stop working."
@@ -195,7 +195,10 @@
   ],
   "kw": [
    [
-    "Version two has six changes. First, privacy is clear up front: the camera never records you, and there's a sensor option."
+    "Version two has six changes. First, I changed the onboarding and the whole design. I made a design system, so every screen looks and feels the same."
+   ],
+   [
+    "Next, privacy is clear up front: the camera never records you, and there's a sensor option."
    ],
    [
     "The guide went from twelve steps to four."
@@ -207,10 +210,7 @@
     "A mini window keeps your posture in view while you work in other tabs."
    ],
    [
-    "Ask Poise lets you type what you want instead of digging through settings."
-   ],
-   [
-    "And I made a design system, so every screen looks and feels the same. When I tested both versions with the same three people, time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is a weekly report, because I wanted to get the cue right first.",
+    "Ask Poise lets you type what you want instead of digging through settings. When I tested both versions with the same three people, time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is a weekly report, because I wanted to get the cue right first.",
     "Let me show you how it works with the light bar. I sit the way I normally work and set my position, and the light is white. Now I lean in toward the screen, and it turns yellow. If I stay there, after about five seconds it turns red. When I sit back, it fades to white again. I never had to stop working."
    ]
   ]
