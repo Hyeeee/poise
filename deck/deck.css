@@ -3277,7 +3277,7 @@ body.embed { cursor: pointer; }
 .hw3-img img { width: 100%; height: 100%; object-fit: cover; }
 .hw3-card:last-child .hw3-img img { object-fit: contain; padding: calc(var(--s) * 20); box-sizing: border-box; }
 .hw3-txt { font-size: max(calc(var(--s) * 19), 12px); line-height: 1.45; color: var(--ink-2); }
-.demo-wrap { flex: 1; min-height: 0; background: #fff; border-radius: calc(var(--s) * 30); box-shadow: var(--card-shadow); padding: var(--card-pad); display: grid; place-items: center; }
-.demo-vid { width: 100%; height: 100%; object-fit: contain; border-radius: calc(var(--s) * 18); background: #f3f3f0; }
+.demo-wrap { position: relative; flex: 1; min-height: 0; background: #fff; border-radius: calc(var(--s) * 30); box-shadow: var(--card-shadow); overflow: hidden; }
+.demo-vid { position: absolute; inset: var(--card-pad); width: calc(100% - 2 * var(--card-pad)); height: calc(100% - 2 * var(--card-pad)); object-fit: contain; border-radius: calc(var(--s) * 18); background: #f3f3f0; }
 @media (max-width: 860px), (max-aspect-ratio: 1/1) { .hw3-row { grid-template-columns: 1fr; } }
 .end-ai { margin-top: calc(var(--s) * 18); font-size: max(calc(var(--s) * 18), 12px); line-height: 1.45; color: rgba(20,20,18,.6); max-width: 44ch; }
