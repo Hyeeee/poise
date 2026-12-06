@@ -22,7 +22,7 @@
 <!-- Progress, split into the parts of the contents: each part fills as you move through it -->
 <nav class="progress" id="progress" aria-label="Progress"></nav>
 
-<main class="deck" id="deck" data-parts='[["Intro",1],["Problem",2],["Research",4],["Design iterations",2],["Feedback",4],["Live demo",1],["Next steps",2]]'>
+<main class="deck" id="deck" data-parts='[["Intro",1],["Problem",1],["Research",2],["Design iterations",2],["Feedback",2],["Live demo",1],["Next steps",1]]'>
 
   <!-- ===== Title ===== -->
   <section class="slide cover" data-title="Cover">
@@ -41,29 +41,6 @@
   </section>
 
   <!-- ===== Problem definition ===== -->
-  <section class="slide paper story" data-title="The problem" data-steps="5">
-    <div class="receipt bill" data-only-from="5">
-      <p class="r-head">Neck and back pain</p>
-      <p><span>MRI<br><small>One scan</small></span><b>$300–3,000</b></p>
-      <p><span>Physical therapy<br><small>2× a week, 12 weeks</small></span><b>$1,200–8,400</b></p>
-      <p class="r-total"><span>Total</span><b>$1,500–11,400</b></p>
-      <p class="r-note">U.S. self-pay prices · Sword Health, CareRoute, 2025</p>
-    </div>
-    <div class="receipt bill receipt-right" data-only-from="5">
-      <p class="r-head">Trying to fix posture</p>
-      <p><span>Ergonomic chair<br><small>Herman Miller Aeron</small></span><b>$2,305–2,730</b></p>
-      <p><span>Reformer Pilates<br><small>2× a week, 12 weeks</small></span><b>$840–1,440</b></p>
-      <p class="r-total"><span>Total</span><b>$3,145–4,170</b></p>
-      <p class="r-note">U.S. prices · BTOD, SmartHealthClubs, 2026</p>
-    </div>
-    <h2 class="key" aria-live="polite"><span class="k1">We drift</span><span class="k2">without noticing.</span></h2>
-    <div class="story-stage" role="img" aria-label="A seated figure props its chin, leans toward the screen, then seen from the side shows neck and lower back pain">
-      <canvas class="fig3d" id="story-3d"></canvas>
-      <p class="pain-tag neck" data-only="4">Neck pain</p>
-      <p class="pain-tag back" data-only="4">Lower back pain</p>
-      <p class="pain-tag disc" data-only="4">Herniated disc</p>
-    </div>
-  </section>
   <section class="slide paper" data-title="Desk research">
     <div class="head">
       <h2 class="title" data-in>Six hours a day, every day. <span>It adds up over time.</span></h2>
@@ -138,35 +115,6 @@
       </article>
     </div>
   </section>
-  <section class="slide paper" data-title="Market research">
-    <div class="head">
-      <h2 class="title" data-in>Then I looked at what’s already out there, <span>to find the gap I could fill.</span></h2>
-    </div>
-    <div class="mk-row">
-      <div class="mk-card" data-auto="1">
-        <p class="mk-label">Competitors <em>Posture tools and fixes</em></p>
-        <table class="mk-table">
-          <thead><tr><th>Product</th><th>Notice early</th><th>A clear cue</th><th>No interruptions</th></tr></thead>
-          <tbody><tr><th><div class="mk-name"><i class="mk-mark">📳</i><b>Upright Go</b><small>A wearable that buzzes when you slouch</small></div></th><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class="n" aria-label="no"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></td></tr><tr><th><div class="mk-name"><i class="mk-mark">📷</i><b>Nekoze</b><small>A Mac app that watches through the webcam</small></div></th><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class="n" aria-label="no"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></td></tr><tr><th><div class="mk-name"><i class="mk-mark">🎧</i><b>Posture Pal</b><small>Tracks your head through AirPods</small></div></th><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class="n" aria-label="no"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></td></tr><tr><th><div class="mk-name"><i class="mk-mark">📱</i><b>Apple Screen Distance</b><small>Blocks the iPhone screen when it’s too close</small></div></th><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td><td class="n" aria-label="no"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></td></tr><tr><th><div class="mk-name"><i class="mk-mark">🪑</i><b>Ergonomic chair</b><small>What Hyunjoo bought</small></div></th><td class="n" aria-label="no"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></td><td class="n" aria-label="no"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></td><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr><tr><th><div class="mk-name"><i class="mk-mark">🧘</i><b>PT, Pilates, exercise</b><small>What people tried</small></div></th><td class="n" aria-label="no"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></td><td class="n" aria-label="no"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></td><td class="y" aria-label="yes"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></td></tr></tbody>
-        </table>
-      <div class="mk-over" data-step="1"><p class="mk-over-tag">What I took away</p><p class="mk-over-line">Posture apps and tools either interrupt you,<br>or come after it already hurts. <span>So I wanted to catch it early, without interrupting.</span></p></div></div>
-      <div class="mk-card" data-auto="2">
-        <p class="mk-label">Comparators <em>Ideas I can bring in from other services</em></p>
-        <ul class="mk-list"><li><div><i class="mk-mark logo" style="background:#FF3008"><img src="logos/doordash.svg" alt="DoorDash logo"></i><b>DoorDash</b><small>Order status on the lock screen</small></div><span>Status without opening the app</span><div class="mk-demo la dd"><p><b>Arriving in <em class="cd"></em></b><small>Your Dasher is on the way</small></p><i class="bar"><u></u></i></div></li><li><div><i class="mk-mark logo" style="background:#000"><img src="logos/uber.svg" alt="Uber logo"></i><b>Uber</b><small>Your ride’s ETA on the lock screen</small></div><span>Updates that wait for your glance</span><div class="mk-demo la ub"><p><b>Driver <em class="cd"></em> away</b><small>Gray sedan · 7KX 204</small></p><i class="road"><u></u></i></div></li><li><div><i class="mk-mark logo full" style="background:#2f6f47"><img src="logos/starbucks.png" alt="Starbucks logo"></i><b>Starbucks</b><small>Live Activity when your order is ready</small></div><span>Only speaks when something changes</span><div class="mk-demo la sb"><p><b class="st"></b><small>Pick up at the counter</small></p><i class="steps"><u></u><u></u><u></u></i></div></li><li><div><i class="mk-mark logo" style="background:#111"><img class="nudge" src="logos/nike.svg" alt="Nike logo"></i><b>Nike Run Club</b><small>Your run’s distance and pace on the lock screen</small></div><span>Glance mid-run, keep running</span><div class="mk-demo la nrc"><p><b><em class="km"></em> km · <em class="pace"></em> /km</b><small>Outdoor run · <em class="tm"></em></small></p><i class="bar"><u></u></i></div></li></ul>
-      <div class="mk-over" data-step="1"><p class="mk-over-tag">What I took away</p><p class="mk-over-line">These apps show live status on the lock screen,<br>without opening the app. <span>I could show people their posture live.</span></p></div></div>
-    </div>
-  </section>
-  <section class="slide paper" data-title="Hypothesis">
-    <div class="head">
-      <h2 class="title" data-in>From all three, <span>I came up with one hypothesis.</span></h2>
-    </div>
-    <div class="hy-row"><div class="hy-card" data-auto="1"><p class="hy-src">Survey</p><h3>People notice only once it hurts.</h3><p>By then, they’ve been drifting for a while.</p><em class="hy-key">Notice early</em></div><div class="hy-card" data-auto="2"><p class="hy-src">Interviews</p><h3>Fixes only last while they remember.</h3><p>Once work gets busy, they forget and drift back.</p><em class="hy-key">A clear cue</em></div><div class="hy-card" data-auto="3"><p class="hy-src">Market research</p><h3>Every cue out there interrupts.</h3><p>Apps pop up, and chairs or Pilates come after it hurts.</p><em class="hy-key">No interruptions</em></div></div>
-    <div class="hy-box" data-auto="4">
-      <div class="hy-main"><p class="hy-tag">Hypothesis</p>
-      <p class="hy-line">If people get <mark>a clear cue</mark> that helps them <mark>notice early</mark> with <mark>no interruptions</mark>,<br>they’ll catch the drift sooner and stay aligned longer.</p></div>
-      <div class="hy-how"><div class="hy-subs two"><div class="hy-sub"><em>For the user</em><h4>An early cue that stays out of the way</h4><p>I wanted the app to tell you when you drift, and the light bar to change color as you move, so you notice it without stopping your work.</p></div><div class="hy-sub"><em>For the business</em><h4>Free to start, room to grow</h4><p>I keep the app free to try, then offer the light bar. It could grow into a posture health service, where people share their data with physical therapists to get help.</p></div></div></div></div>
-    </div>
-  </section>
 
     <!-- ===== Design iterations ===== -->
   <section class="slide paper demo v1-motion" data-title="Version one" data-steps="3">
@@ -195,24 +143,11 @@
     </div>
     <div class="an-row"><div class="an-card" data-in><p class="an-tag good">Positive</p><ul><li><mark class="hl keep">It caught me slouching before I even noticed</mark></li><li><mark class="hl keep">I loved having the options for a break</mark></li><li>The light felt calm, not like an alarm</li><li>The stretch figure was easy to follow</li><li>Being able to shut off the camera was great</li></ul><div class="pt-take good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v8H4v-8zM7 11l4-7c1.5 0 2.5 1 2 3l-.6 3H19a2 2 0 0 1 2 2.3l-1 6A2 2 0 0 1 18 20H7"/></svg><p>Caught drift early, and gave control.</p></div></div><div class="an-card" data-in><p class="an-tag bad">Negative</p><ul><li><mark class="hl">From the light alone, I couldn’t tell how I moved</mark></li><li><mark class="hl">Twelve guide steps before I could even start</mark></li><li>I couldn’t find where to change my settings</li><li>How is the sensor different from the camera?</li><li><mark class="hl">Helpful, but I worry what the camera collects</mark></li></ul><div class="pt-take bad"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg><p>Slow setup, unclear light, risky camera.</p></div></div><div class="an-card" data-in><p class="an-tag new">New ideas</p><ul><li><mark class="hl">I wish I could just type the mode I want</mark></li><li><mark class="hl">I’d like a small window while I work</mark></li><li>The light is nice, but tell me what to fix</li><li>I wish I could see which way I moved</li><li>I’d love to see how my week went</li></ul><div class="pt-take new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><p>Their own way, and always in view.</p></div></div></div>
   </section>
-  <section class="slide paper it-plan it-one" data-title="Iteration plan">
-    <div class="head">
-      <h2 class="title" data-in>So I planned the next version <span>around three changes.</span></h2>
-    </div>
-    <div class="it-row"><div class="it-card" data-auto="1"><ol start="1" style="counter-reset: it 0"><li><b>Clearer privacy<em class="pr hi">High</em></b><span class="it-gain">I’ll show how privacy is protected and the sensor option in the modal, so people feel safe</span><span class="it-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M14 5l3 3-3 3"/><path d="M20 16H7M10 13l-3 3 3 3"/></svg><span>The sensor can miss small posture changes</span></span></li></ol></div><div class="it-card" data-auto="2"><ol start="2" style="counter-reset: it 1"><li><b>Clearer cues<em class="pr mid">Medium</em></b><span class="it-gain">I’ll add a voice and a figure that moves with you, so you know how to fix it</span><span class="it-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M14 5l3 3-3 3"/><path d="M20 16H7M10 13l-3 3 3 3"/></svg><span>A voice can interrupt you</span></span></li></ol></div><div class="it-card" data-auto="3"><ol start="3" style="counter-reset: it 2"><li><b>Simpler and more personal<em class="pr lo">Low</em></b><span class="it-gain">I’ll add a text bar for settings and a mini window, so it’s quicker and always in view</span><span class="it-off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13M14 5l3 3-3 3"/><path d="M20 16H7M10 13l-3 3 3 3"/></svg><span>More features can make it harder to learn</span></span></li></ol></div></div>
-  </section>
   <section class="slide paper demo v2-motion" data-title="Version two" data-steps="5">
     <div class="v1-card" data-in>
       <div class="v1-side"><div class="v1-item" data-k="0" data-demo="camera"><p class="demo-eyebrow"><i></i>1 of 6</p><h3>Clearer privacy</h3><p class="v1-body">I showed that the camera never records you and the sensor works but is less accurate, because in version one this note was small at the bottom, and I wanted people to feel safe.</p></div><div class="v1-item" data-k="1" data-demo="tour"><p class="demo-eyebrow"><i></i>2 of 6</p><h3>Simpler steps</h3><p class="v1-body">I grouped similar steps together, so the guide went from twelve steps to four, because people felt it was a bit too long.</p></div><div class="v1-item" data-k="2" data-demo="drifting"><p class="demo-eyebrow"><i></i>3 of 6</p><h3>Easier to notice</h3><p class="v1-body">I added a figure that moves with you and a voice that tells you how to fix it, because in version one, people didn’t understand what the bar and the number meant.</p></div><div class="v1-item" data-k="3" data-demo="pip"><p class="demo-eyebrow"><i></i>4 of 6</p><h3>Mini window</h3><p class="v1-body">I added a small window in the corner of your screen, because people wanted to keep tracking their posture while working on other tabs.</p></div><div class="v1-item" data-k="4" data-demo="ask"><p class="demo-eyebrow"><i></i>5 of 6</p><h3>Ask Poise</h3><p class="v1-body">I added a text field to type what you want instead of opening settings, because people had a hard time finding settings, so I wanted an easier way to change them.</p></div><div class="v1-item" data-k="5" data-demo="welcome"><p class="demo-eyebrow"><i></i>6 of 6</p><h3>One look and feel</h3><p class="v1-body">I made a design system and changed the look, because I built version one with AI and the screens didn’t match. So I thought without clear rules, AI can’t make things consistent.</p></div></div>
       <div class="v1-dev"><i class="cam-dot" aria-hidden="true"></i><div class="lbar" aria-hidden="true"><b class="vb-eyes"><i></i><i></i></b><b class="vb-eyes"><i></i><i></i></b><i class="vb-led"></i></div><div class="v1-screen live-v1"><iframe class="live-app" tabindex="-1" title="Poise version two"></iframe><video class="rec" loop playsinline preload="auto"></video></div></div>
     </div>
-  </section>
-  <section class="slide paper" data-title="Same app, two versions">
-    <div class="head">
-      <h2 class="title" data-in>Then I tested both versions. <span>Version two did better on all three.</span></h2>
-      <div class="meta-chips" data-in><span>Same 3 people</span><span>1 hour each</span><span>Nov 8</span></div>
-    </div>
-    <div class="qm-row"><div class="qm-card qm-key" data-in><p class="it-head">How long they sat well</p><p class="qm-sub">Out of a one hour work session</p><p class="qm-big"><span>85%</span> → <b>90%</b></p><p class="qm-tag">Up 5 points</p><div class="qm-bars"><div class="qm-t"><span class="qm-who"><img src="shots/paul.webp" alt="">Paul</span><div class="qm-b"><small>Version one</small><i class="v1" style="--w:0.80"></i><em>80%</em></div><div class="qm-b"><small>Version two</small><i class="v2" style="--w:0.85"></i><em>85%</em></div></div><div class="qm-t"><span class="qm-who"><img src="shots/joo.webp" alt="">Hyunjoo</span><div class="qm-b"><small>Version one</small><i class="v1" style="--w:0.90"></i><em>90%</em></div><div class="qm-b"><small>Version two</small><i class="v2" style="--w:0.93"></i><em>93%</em></div></div><div class="qm-t"><span class="qm-who"><img src="shots/peter.webp" alt="">Peter</span><div class="qm-b"><small>Version one</small><i class="v1" style="--w:0.84"></i><em>84%</em></div><div class="qm-b"><small>Version two</small><i class="v2" style="--w:0.92"></i><em>92%</em></div></div></div></div><div class="qm-card" data-in><p class="it-head">How long setup took</p><p class="qm-sub">From opening the app to finishing the guide</p><p class="qm-big"><span>1:25</span> → <b>0:52</b></p><p class="qm-tag">About 38% faster</p><div class="qm-bars"><div class="qm-t"><span class="qm-who"><img src="shots/paul.webp" alt="">Paul</span><div class="qm-b"><small>Version one</small><i class="v1" style="--w:0.879"></i><em>1:20</em></div><div class="qm-b"><small>Version two</small><i class="v2" style="--w:0.549"></i><em>0:50</em></div></div><div class="qm-t"><span class="qm-who"><img src="shots/joo.webp" alt="">Hyunjoo</span><div class="qm-b"><small>Version one</small><i class="v1" style="--w:0.912"></i><em>1:23</em></div><div class="qm-b"><small>Version two</small><i class="v2" style="--w:0.582"></i><em>0:53</em></div></div><div class="qm-t"><span class="qm-who"><img src="shots/peter.webp" alt="">Peter</span><div class="qm-b"><small>Version one</small><i class="v1" style="--w:1.000"></i><em>1:31</em></div><div class="qm-b"><small>Version two</small><i class="v2" style="--w:0.593"></i><em>0:54</em></div></div></div></div><div class="qm-card" data-in><p class="it-head">How long switching modes took</p><p class="qm-sub">From one mode to another</p><p class="qm-big"><span>0:21</span> → <b>0:15</b></p><p class="qm-tag">About 28% faster</p><div class="qm-bars"><div class="qm-t"><span class="qm-who"><img src="shots/paul.webp" alt="">Paul</span><div class="qm-b"><small>Version one</small><i class="v1" style="--w:1.000"></i><em>0:25</em></div><div class="qm-b"><small>Version two</small><i class="v2" style="--w:0.800"></i><em>0:20</em></div></div><div class="qm-t"><span class="qm-who"><img src="shots/joo.webp" alt="">Hyunjoo</span><div class="qm-b"><small>Version one</small><i class="v1" style="--w:0.800"></i><em>0:20</em></div><div class="qm-b"><small>Version two</small><i class="v2" style="--w:0.640"></i><em>0:16</em></div></div><div class="qm-t"><span class="qm-who"><img src="shots/peter.webp" alt="">Peter</span><div class="qm-b"><small>Version one</small><i class="v1" style="--w:0.760"></i><em>0:19</em></div><div class="qm-b"><small>Version two</small><i class="v2" style="--w:0.400"></i><em>0:10</em></div></div></div></div></div>
   </section>
 
   <!-- ===== Live demo ===== -->
@@ -231,15 +166,6 @@
       <h2 class="title" data-in>What’s next. <span>Ideas from an occupational therapist’s talk.</span></h2>
     </div>
     <div class="hy-row"><div class="hy-card" data-auto="1"><p class="hy-src">For Open Studio</p><h3>A finished station.</h3><p>Finish the 3D printed bar, connect it over Bluetooth instead of USB, and set it up with an iPad guide.</p></div><div class="hy-card" data-auto="2"><p class="hy-src">The whole body</p><h3>More than head and shoulders.</h3><p>Posture also changes how we breathe, move and blink. I want breathing, movement and eye care in the main session.</p></div><div class="hy-card" data-auto="3"><p class="hy-src">Measure it</p><h3>A RULA-style check.</h3><p>Score how people sit at the start and after 30 minutes, with and without the light bar, to see if the cue really helps.</p></div><div class="hy-card" data-auto="4"><p class="hy-src">With a professional</p><h3>Share it with a physical therapist.</h3><p>Turn the session report into something people can bring to a therapist, so advice is based on how they really sit.</p></div></div>
-  </section>
-  <section class="slide cover end-cover" data-title="Thank you">
-    <div class="cover-main">
-      <div class="end-copy">
-        <h2 class="cover-title" data-in>Thank you</h2>
-        <a class="end-link" href="https://poise-lightbar.netlify.app" data-in>poise-lightbar.netlify.app</a>
-      </div>
-      <div class="agent cover-orb" data-in></div>
-    </div>
   </section>
 
 </main>

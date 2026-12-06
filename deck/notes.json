@@ -2,124 +2,66 @@
  {
   "n": 1,
   "title": "Cover",
-  "time": "13 s",
+  "time": "23 s",
   "part": "Intro",
   "segs": [
    [
     {
-     "t": "Hi, I'm Marin. This is Poise, a web app and a light bar that tell you when your posture drifts, without breaking your focus."
+     "t": "Hi, I'm Marin. This is Poise, a web app and a light bar that tell you when your posture drifts, without breaking your focus. I'll walk you through the problem, my research, how the design changed, the feedback I got, a live demo, and what's next."
     }
    ]
   ],
   "kw": [
    [
-    "Hi, I'm Marin. This is Poise, a web app and a light bar that tell you when your posture drifts, without breaking your focus."
+    "Hi, I'm Marin. This is Poise, a web app and a light bar that tell you when your posture drifts, without breaking your focus. I'll walk you through the problem, my research, how the design changed, the feedback I got, a live demo, and what's next."
    ]
   ]
  },
  {
   "n": 2,
-  "title": "We drift without noticing",
-  "time": "38 s",
+  "title": "Six hours a day",
+  "time": "34 s",
   "part": "Problem",
   "segs": [
    [
     {
-     "t": "This is the problem in one sentence. We drift without noticing."
-    }
-   ],
-   [
-    {
-     "t": "At first, we sit up straight."
-    }
-   ],
-   [
-    {
-     "t": "Then we rest our chin on our hand."
-    }
-   ],
-   [
-    {
-     "t": "Bit by bit, we lean in closer to the screen."
-    }
-   ],
-   [
-    {
-     "t": "Over time, the neck and lower back start to hurt."
-    }
-   ],
-   [
-    {
-     "t": "And fixing it later costs thousands. I've spent a lot on physical therapy and a good chair myself."
+     "t": "I designed for students, designers and developers who sit at a computer for hours. Our posture drifts without us noticing, and it adds up. The average US adult sits about six hours a day, up to 63 percent of office workers get neck pain in a year, and back and neck pain is the biggest health cost in the US. Treating it can cost thousands of dollars, so catching it early really matters."
     }
    ]
   ],
   "kw": [
    [
-    "This is the problem in one sentence. We drift without noticing."
-   ],
-   [
-    "At first, we sit up straight."
-   ],
-   [
-    "Then we rest our chin on our hand."
-   ],
-   [
-    "Bit by bit, we lean in closer to the screen."
-   ],
-   [
-    "Over time, the neck and lower back start to hurt."
-   ],
-   [
-    "And fixing it later costs thousands. I've spent a lot on physical therapy and a good chair myself."
+    "I designed for students, designers and developers who sit at a computer for hours. Our posture drifts without us noticing, and it adds up. The average US adult sits about six hours a day, up to 63 percent of office workers get neck pain in a year, and back and neck pain is the biggest health cost in the US. Treating it can cost thousands of dollars, so catching it early really matters."
    ]
   ]
  },
  {
   "n": 3,
-  "title": "Six hours a day",
-  "time": "21 s",
-  "part": "Problem",
+  "title": "Survey",
+  "time": "29 s",
+  "part": "Research",
   "segs": [
    [
     {
-     "t": "And it's not just me. The average US adult sits about six hours a day, up to 63 percent of office workers get neck pain in a year, and back and neck pain is the biggest health cost in the US."
+     "t": "To see how people feel about it, I ran a survey with fifteen desk workers. Nine of them rarely notice their posture, or only once it hurts. Fourteen feel pain after a long session, mostly in the neck and lower back. And what they try, like stretching or a better chair, all comes after the pain. Nothing catches it early."
     }
    ]
   ],
   "kw": [
    [
-    "And it's not just me. The average US adult sits about six hours a day, up to 63 percent of office workers get neck pain in a year, and back and neck pain is the biggest health cost in the US."
+    "To see how people feel about it, I ran a survey with fifteen desk workers. Nine of them rarely notice their posture, or only once it hurts. Fourteen feel pain after a long session, mostly in the neck and lower back. And what they try, like stretching or a better chair, all comes after the pain. Nothing catches it early."
    ]
   ]
  },
  {
   "n": 4,
-  "title": "Survey",
-  "time": "18 s",
-  "part": "Research",
-  "segs": [
-   [
-    {
-     "t": "In my survey of fifteen people, nine rarely notice their posture, or only once it hurts. Fourteen feel pain after a long session. And what they try, like stretching or a better chair, comes after."
-    }
-   ]
-  ],
-  "kw": [
-   [
-    "In my survey of fifteen people, nine rarely notice their posture, or only once it hurts. Fourteen feel pain after a long session. And what they try, like stretching or a better chair, comes after."
-   ]
-  ]
- },
- {
-  "n": 5,
   "title": "Interviews",
-  "time": "24 s",
+  "time": "35 s",
   "part": "Research",
   "segs": [
    [
     {
-     "t": "I interviewed three of them. Paul only notices when his lower back hurts. Hyunjoo has a good chair, but sitting straight is still hard. And Peter leans in when he focuses."
+     "t": "Then I interviewed three of them. Paul, an engineer, only notices he's slouching when his lower back starts to hurt. Hyunjoo, a designer, bought a good chair, but sitting straight for a long time is still hard. And Peter, a lawyer, leans toward the screen when he focuses, and works where it has to be quiet."
     }
    ],
    [
@@ -130,7 +72,7 @@
   ],
   "kw": [
    [
-    "I interviewed three of them. Paul only notices when his lower back hurts. Hyunjoo has a good chair, but sitting straight is still hard. And Peter leans in when he focuses."
+    "Then I interviewed three of them. Paul, an engineer, only notices he's slouching when his lower back starts to hurt. Hyunjoo, a designer, bought a good chair, but sitting straight for a long time is still hard. And Peter, a lawyer, leans toward the screen when he focuses, and works where it has to be quiet."
    ],
    [
     "So Paul needs to notice earlier, Hyunjoo needs short resets, and Peter needs a signal that doesn't interrupt him."
@@ -138,55 +80,19 @@
   ]
  },
  {
-  "n": 6,
-  "title": "Market research",
-  "time": "20 s",
-  "part": "Research",
-  "segs": [
-   [
-    {
-     "t": "Posture apps notice early, but they interrupt you, and chairs and Pilates come after it hurts. Apps like DoorDash and Uber show live status on the lock screen without opening the app. So I could show people their posture live."
-    }
-   ]
-  ],
-  "kw": [
-   [
-    "Posture apps notice early, but they interrupt you, and chairs and Pilates come after it hurts. Apps like DoorDash and Uber show live status on the lock screen without opening the app. So I could show people their posture live."
-   ]
-  ]
- },
- {
-  "n": 7,
-  "title": "Hypothesis",
-  "time": "20 s",
-  "part": "Research",
-  "segs": [
-   [
-    {
-     "t": "So my hypothesis: if people get a clear cue that helps them notice early, with no interruptions, they'll catch the drift sooner and stay aligned longer. The app would be free to try, and the light bar is the product."
-    }
-   ]
-  ],
-  "kw": [
-   [
-    "So my hypothesis: if people get a clear cue that helps them notice early, with no interruptions, they'll catch the drift sooner and stay aligned longer. The app would be free to try, and the light bar is the product."
-   ]
-  ]
- },
- {
-  "n": 8,
+  "n": 5,
   "title": "Version one, the app",
-  "time": "44 s",
+  "time": "50 s",
   "part": "Design iterations",
   "segs": [
    [
     {
-     "t": "Version one has four parts. Onboarding asks how you focus and rest, because everyone works differently."
+     "t": "Version one has four parts. Onboarding asks how long you focus and how you like to rest, because the interviews showed everyone works differently."
     }
    ],
    [
     {
-     "t": "In focus mode, a bar fills as you drift and the light turns yellow, then red. A report at the end shows how long you sat well."
+     "t": "In focus mode, a bar fills as you drift and the light bar turns yellow, then red, so you notice before it hurts. A report at the end shows how long you sat well."
     }
    ],
    [
@@ -202,10 +108,10 @@
   ],
   "kw": [
    [
-    "Version one has four parts. Onboarding asks how you focus and rest, because everyone works differently."
+    "Version one has four parts. Onboarding asks how long you focus and how you like to rest, because the interviews showed everyone works differently."
    ],
    [
-    "In focus mode, a bar fills as you drift and the light turns yellow, then red. A report at the end shows how long you sat well."
+    "In focus mode, a bar fills as you drift and the light bar turns yellow, then red, so you notice before it hurts. A report at the end shows how long you sat well."
    ],
    [
     "Break mode has a figure you stretch along with, and the camera scores how well you match it."
@@ -216,63 +122,45 @@
   ]
  },
  {
-  "n": 9,
+  "n": 6,
   "title": "The light bar",
-  "time": "22 s",
+  "time": "36 s",
   "part": "Design iterations",
   "segs": [
    [
     {
-     "t": "Then I built the light bar. First, an LED strip and two distance sensors in a cardboard bar, wired to an Arduino. Classmates used it on top of the laptop at the playtest. Now it's one 3D printed piece that clips onto the laptop lid."
+     "t": "Then I built the light bar. I put it on top of the screen, because that's where people already look, so they see the color without stopping their work. The first prototype was an LED strip and two distance sensors in a cardboard bar, wired to an Arduino. Classmates used it on top of the laptop at the playtest. Now it's one 3D printed piece that clips onto the laptop lid, with a sensor at each end."
     }
    ]
   ],
   "kw": [
    [
-    "Then I built the light bar. First, an LED strip and two distance sensors in a cardboard bar, wired to an Arduino. Classmates used it on top of the laptop at the playtest. Now it's one 3D printed piece that clips onto the laptop lid."
+    "Then I built the light bar. I put it on top of the screen, because that's where people already look, so they see the color without stopping their work. The first prototype was an LED strip and two distance sensors in a cardboard bar, wired to an Arduino. Classmates used it on top of the laptop at the playtest. Now it's one 3D printed piece that clips onto the laptop lid, with a sensor at each end."
    ]
   ]
  },
  {
-  "n": 10,
+  "n": 7,
   "title": "What the playtest showed",
-  "time": "27 s",
+  "time": "33 s",
   "part": "Feedback",
   "segs": [
    [
     {
-     "t": "Ten classmates tried version one on October 29. It caught slouching before they noticed, and they loved the break options. But the light alone didn't tell them how they moved, twelve setup steps were too many, and some worried about the camera. They also wanted to type what they want, and keep a small window open."
+     "t": "Ten classmates tried version one in class on October 29, and I mostly watched and took notes. It caught slouching before they noticed, and they loved the break options. But the light alone didn't tell them how they moved, twelve setup steps were too many, and some worried about what the camera collects. They also wanted to type what they want, and keep a small window open while they work."
     }
    ]
   ],
   "kw": [
    [
-    "Ten classmates tried version one on October 29. It caught slouching before they noticed, and they loved the break options. But the light alone didn't tell them how they moved, twelve setup steps were too many, and some worried about the camera. They also wanted to type what they want, and keep a small window open."
+    "Ten classmates tried version one in class on October 29, and I mostly watched and took notes. It caught slouching before they noticed, and they loved the break options. But the light alone didn't tell them how they moved, twelve setup steps were too many, and some worried about what the camera collects. They also wanted to type what they want, and keep a small window open while they work."
    ]
   ]
  },
  {
-  "n": 11,
-  "title": "Iteration plan",
-  "time": "32 s",
-  "part": "Feedback",
-  "segs": [
-   [
-    {
-     "t": "So I planned three changes. Clearer privacy, with a sensor option, though the sensor can miss small changes. Clearer cues, with a voice and a moving figure, though a voice can interrupt. And simpler controls, with Ask Poise and a mini window, though more features mean more to learn. One request I didn't build yet is a weekly report, because I wanted to get the cue right first."
-    }
-   ]
-  ],
-  "kw": [
-   [
-    "So I planned three changes. Clearer privacy, with a sensor option, though the sensor can miss small changes. Clearer cues, with a voice and a moving figure, though a voice can interrupt. And simpler controls, with Ask Poise and a mini window, though more features mean more to learn. One request I didn't build yet is a weekly report, because I wanted to get the cue right first."
-   ]
-  ]
- },
- {
-  "n": 12,
+  "n": 8,
   "title": "Version two, the app",
-  "time": "49 s",
+  "time": "1 min 8 s",
   "part": "Feedback",
   "segs": [
    [
@@ -302,7 +190,7 @@
    ],
    [
     {
-     "t": "And I made a design system, so every screen looks and feels the same."
+     "t": "And I made a design system, so every screen looks and feels the same. When I tested both versions with the same three people, time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is a weekly report, because I wanted to get the cue right first."
     }
    ]
   ],
@@ -323,30 +211,12 @@
     "Ask Poise lets you type what you want instead of digging through settings."
    ],
    [
-    "And I made a design system, so every screen looks and feels the same."
+    "And I made a design system, so every screen looks and feels the same. When I tested both versions with the same three people, time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is a weekly report, because I wanted to get the cue right first."
    ]
   ]
  },
  {
-  "n": 13,
-  "title": "Then I measured it",
-  "time": "19 s",
-  "part": "Feedback",
-  "segs": [
-   [
-    {
-     "t": "I tested both versions with the same three people, for an hour each at their desks. Time sitting well went from 85 to 90 percent, setup got about 38 percent faster, and switching modes about 28 percent faster."
-    }
-   ]
-  ],
-  "kw": [
-   [
-    "I tested both versions with the same three people, for an hour each at their desks. Time sitting well went from 85 to 90 percent, setup got about 38 percent faster, and switching modes about 28 percent faster."
-   ]
-  ]
- },
- {
-  "n": 14,
+  "n": 9,
   "title": "Live demo",
   "time": "1 min 30 s",
   "part": "Live demo",
@@ -364,38 +234,20 @@
   ]
  },
  {
-  "n": 15,
+  "n": 10,
   "title": "Next steps",
-  "time": "32 s",
+  "time": "40 s",
   "part": "Next steps",
   "segs": [
    [
     {
-     "t": "For Open Studio, I'll finish the printed bar, connect it over Bluetooth, and add an iPad guide. From an occupational therapist's talk, I learned posture affects how we breathe, move and blink, so I want to bring those into the session. I also want to measure it with a RULA-style check, with and without the light bar, and let people share their report with a physical therapist."
+     "t": "For Open Studio, I'll finish the printed bar, connect it over Bluetooth, and set it up with an iPad that shows people how to try it. After that, my next iteration comes from an occupational therapist's talk. Posture affects how we breathe, move and blink, so I want to bring those into the session. I also want to measure it with a RULA-style check, with and without the light bar, and let people share their report with a physical therapist. That's Poise. Thank you for watching."
     }
    ]
   ],
   "kw": [
    [
-    "For Open Studio, I'll finish the printed bar, connect it over Bluetooth, and add an iPad guide. From an occupational therapist's talk, I learned posture affects how we breathe, move and blink, so I want to bring those into the session. I also want to measure it with a RULA-style check, with and without the light bar, and let people share their report with a physical therapist."
-   ]
-  ]
- },
- {
-  "n": 16,
-  "title": "Thank you",
-  "time": "10 s",
-  "part": "Next steps",
-  "segs": [
-   [
-    {
-     "t": "That's Poise. Thanks so much for watching. You can try it yourself at the link below."
-    }
-   ]
-  ],
-  "kw": [
-   [
-    "That's Poise. Thanks so much for watching. You can try it yourself at the link below."
+    "For Open Studio, I'll finish the printed bar, connect it over Bluetooth, and set it up with an iPad that shows people how to try it. After that, my next iteration comes from an occupational therapist's talk. Posture affects how we breathe, move and blink, so I want to bring those into the session. I also want to measure it with a RULA-style check, with and without the light bar, and let people share their report with a physical therapist. That's Poise. Thank you for watching."
    ]
   ]
  }
