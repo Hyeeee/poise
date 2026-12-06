@@ -3421,3 +3421,9 @@ body.embed { cursor: pointer; }
 .slide[data-title="Next steps"] .hy-card h3.ns-title { margin: 0 !important; white-space: nowrap; font-weight: 600; font-size: max(calc(var(--s) * 30), 17px); letter-spacing: -.02em; line-height: 1.2; color: var(--ink); }
 .slide[data-title="Next steps"] .ns-art { margin: calc(var(--s) * 22) 0 calc(var(--s) * 22); }
 .slide[data-title="Next steps"] .ns-desc { margin: 0; font-size: max(calc(var(--s) * 21), 13px); line-height: 1.45; color: var(--ink-2); }
+.slide[data-title="Cardboard light bar"] .hw3-card:last-child .hw3-img img { object-fit: cover; padding: 0; }
+.hw3-img img[src*="v1-build"] { object-position: 50% 35%; }
+.hw3-img img[src*="pt-extra"] { object-position: 50% 78%; }
+.hw3-img img[src*="v1-test"] { object-position: 50% 70%; }
+.hw3-img img[src*="v2-solder"] { object-position: 50% 45%; }
+.hw3-img img[src*="v2-assemble"] { object-position: 50% 62%; }
