@@ -678,7 +678,7 @@ function liveFrame(card, base, routes) {
     if (!open) { if (cur) { cur = ''; run++; fr.src = 'about:blank'; vid.pause(); } return; }
     if (k === cur) return;
     cur = k; const my = ++run;
-    if (await check(i + 1)) { if (my !== run) return; fr.src = 'about:blank'; tap.classList.remove('on'); box.classList.remove('loading'); box.classList.add('has-rec'); v1led.play(i + 1); vid.style.objectPosition = 'center center'; vid.src = `v1rec/${i + 1}.mp4`; vid.currentTime = 0; vid.play().catch(() => {}); return; }
+    if (await check(i + 1)) { if (my !== run) return; fr.src = 'about:blank'; tap.classList.remove('on'); box.classList.remove('loading'); box.classList.add('has-rec'); v1led.play(i + 1); vid.style.objectPosition = 'center center'; vid.src = `v1rec/${i + 1}.mp4?v=2`; vid.currentTime = 0; vid.play().catch(() => {}); return; }
     box.classList.remove('has-rec'); v1led.stop(); vid.removeAttribute('src'); play(k, my);
   };
   sl.addEventListener('step', sync); new MutationObserver(sync).observe(sl, { attributes: true, attributeFilter: ['class', 'data-at'] }); sync();
@@ -841,7 +841,7 @@ function liveFrame(card, base, routes) {
   let cur = -1, run = 0;
   const show = async k => { const my = ++run; const n = +(items[k].dataset.rec || k + 1);
     items.forEach((it, i) => it.classList.toggle('on', i === k));
-    if (await check(n)) { if (my !== run) return; fr.src = 'about:blank'; box.classList.add('has-rec'); v2led.play(n); vid.src = `v2rec/${n}.mp4`; vid.currentTime = 0; vid.play().catch(() => {}); return; }
+    if (await check(n)) { if (my !== run) return; fr.src = 'about:blank'; box.classList.add('has-rec'); v2led.play(n); vid.src = `v2rec/${n}.mp4?v=2`; vid.currentTime = 0; vid.play().catch(() => {}); return; }
     box.classList.remove('has-rec'); v2led.stop(); vid.removeAttribute('src');
     box.classList.add('loading'); const d = items[k].dataset.demo;
     const ready = new Promise(r => { const h = e => { if (e.data && e.data.demoReady) { removeEventListener('message', h); r(); } }; addEventListener('message', h); });
