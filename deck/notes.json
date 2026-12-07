@@ -180,12 +180,12 @@
  {
   "n": 8,
   "title": "Version two, the app",
-  "time": "2 min 46 s",
+  "time": "2 min 30 s",
   "part": "Version 2",
   "segs": [
    [
     {
-     "t": "So here's version two, with six changes that each come from that feedback. First, I redesigned the onboarding and made a design system for every screen, because in version one the screens didn't match each other."
+     "t": "So here's version two, with five changes that each come from that feedback. First, I redesigned the onboarding and made a design system for every screen, because in version one the screens didn't match each other."
     }
    ],
    [
@@ -205,12 +205,7 @@
    ],
    [
     {
-     "t": "Fifth, a mini window in the corner of your screen, because people wanted to keep tracking their posture while working in other tabs."
-    }
-   ],
-   [
-    {
-     "t": "And sixth, Ask Poise. People had a hard time finding settings, so now you can just type what you want. To check these changes, I tested both versions with the same three people. Time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is the weekly report, because I wanted to get the cue right first."
+     "t": "And fifth, a mini window in the corner of your screen, because people wanted to keep tracking their posture while working in other tabs. To check these changes, I tested both versions with the same three people. Time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is the weekly report, because I wanted to get the cue right first."
     },
     {
      "t": "Now let me show you how it works with the light bar. I sit the way I normally work and set my position, and the light is white. Now I lean in toward the screen, and it turns yellow. If I stay there, after about five seconds it turns red. When I sit back, it fades to white again. I never had to stop working."
@@ -219,7 +214,7 @@
   ],
   "kw": [
    [
-    "Version two · six changes from feedback",
+    "Version two · five changes from feedback",
     "1. New onboarding + design system",
     "Screens didn't match"
    ],
@@ -234,10 +229,7 @@
     "4. Easier to notice · figure moves + voice"
    ],
    [
-    "5. Mini window · other tabs"
-   ],
-   [
-    "6. Ask Poise · type what you want",
+    "5. Mini window · other tabs",
     "Test: same 3 people · 85 → 90% · setup 38% faster",
     "Weekly report not built yet",
     "LIVE DEMO: set position · white",
