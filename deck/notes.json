@@ -239,7 +239,7 @@
   "segs": [
    [
     {
-     "t": "After the playtest, I turned the cardboard bar into a real one. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. Then I tested it on the laptop, and it works just like the cardboard version, but now it actually looks like it belongs there."
+     "t": "After the playtest, I turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. Then I tested it on the laptop, and it works just like the cardboard version, but now it actually looks like it belongs there."
     },
     {
      "t": "Let me show you how it works. I sit the way I normally do and set my position, and the light stays white. When I lean in toward the screen, it turns yellow. If I stay there, after about five seconds it turns red. And as soon as I sit back, it fades to white again. I never had to stop working."
