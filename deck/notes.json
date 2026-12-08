@@ -263,20 +263,27 @@
  {
   "n": 10,
   "title": "Next steps",
-  "time": "49 s",
+  "time": "1 min 12 s",
   "part": "Next steps",
   "segs": [
    [
     {
-     "t": "So what's next. For Open Studio, I'll finish the 3D printed bar, connect it over Bluetooth, and set it up with an iPad guide, so people can walk up and try it themselves. For the next iteration, I want to look at the whole body. In class, an occupational therapist talked about how posture changes the way we breathe, move and blink, so I want all three in the session, not just posture. And after this class, I want to turn the session report into something people can bring to a physical therapist, so the advice they get is based on how they really sit every day."
+     "t": "So, what's next? For Open Studio, I want to get the printed bar working over Bluetooth and set it up with an iPad next to it, so people can just walk up and try it."
+    },
+    {
+     "t": "After that, I want Poise to look at more than posture. In class, we had a talk from Michael Tranquilli, an occupational therapist, and what stuck with me was that posture affects the whole body. When we sit still for a long time, we breathe less deeply and move less, and when we stare at a screen, we blink less. So in the next version, I want breathing, movement and blinking to be part of the session, not just how you sit."
+    },
+    {
+     "t": "And after this class, I'd love for people to be able to take their session report to a physical therapist. That way, the advice they get is based on how they actually sit every day, not on what they remember in an appointment."
     }
    ]
   ],
   "kw": [
    [
-    "Open Studio: finish bar, Bluetooth, iPad guide",
-    "Next iteration: whole body · breathe, move, blink",
-    "After class: report for a physical therapist"
+    "Open Studio: printed bar over Bluetooth + iPad next to it",
+    "Next: whole body · Michael Tranquilli (OT) talk",
+    "Breathe, move, blink in the session",
+    "After class: take the report to a physical therapist"
    ]
   ]
  },
@@ -288,7 +295,7 @@
   "segs": [
    [
     {
-     "t": "That's Poise. Thank you so much for watching. You can try it yourself at the link below."
+     "t": "That's Poise. Thank you so much for watching."
     }
    ]
   ],
