@@ -3440,3 +3440,4 @@ body.embed { cursor: pointer; }
 .slide[data-title="3D printed light bar"] .hw3-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--s) * 20); }
 .slide[data-title="3D printed light bar"] .hw3-txt { white-space: normal; }
 .slide[data-title="3D printed light bar"] .hw3-img img[src*="v2-print"] { object-position: 50% 15% !important; }
+.slide[data-title="3D printed light bar"] .hw3-img img[src*="v2-test"] { object-position: 50% 38% !important; }
