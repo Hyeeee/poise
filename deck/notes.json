@@ -271,7 +271,7 @@
      "t": "So, what's next? For Open Studio, I want to get the printed bar working over Bluetooth and set it up with an iPad next to it, so people can just walk up and try it."
     },
     {
-     "t": "After that, I want Poise to look at more than posture. In class, we had a talk from Michael Tranquilli, an occupational therapist, and what stuck with me was that posture affects the whole body. When we sit still for a long time, we breathe less deeply and move less, and when we stare at a screen, we blink less. So in the next version, I want breathing, movement and blinking to be part of the session, not just how you sit."
+     "t": "After that, I want Poise to look at more than posture. In class, we had a talk from Michael, and what stuck with me was that posture affects the whole body. When we sit still for a long time, we breathe less deeply and move less, and when we stare at a screen, we blink less. So in the next version, I plan to bring breathing, movement and blinking into the session, alongside posture."
     },
     {
      "t": "And after this class, I'd love for people to be able to take their session report to a physical therapist. That way, the advice they get is based on how they actually sit every day, not on what they remember in an appointment."
@@ -281,7 +281,7 @@
   "kw": [
    [
     "Open Studio: printed bar over Bluetooth + iPad next to it",
-    "Next: whole body · Michael Tranquilli (OT) talk",
+    "Next: whole body · Michael's talk",
     "Breathe, move, blink in the session",
     "After class: take the report to a physical therapist"
    ]
