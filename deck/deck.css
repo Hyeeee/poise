@@ -3441,3 +3441,4 @@ body.embed { cursor: pointer; }
 .slide[data-title="3D printed light bar"] .hw3-txt { white-space: normal; }
 .slide[data-title="3D printed light bar"] .hw3-img img[src*="v2-print"] { object-position: 50% 15% !important; }
 .slide[data-title="3D printed light bar"] .hw3-img img[src*="v2-test"] { object-position: 50% 38% !important; }
+.slide[data-title="3D printed light bar"] .hw3-img img[src*="v2-test"] { object-position: 50% 30% !important; }
