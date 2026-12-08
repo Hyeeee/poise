@@ -157,12 +157,12 @@
  {
   "n": 7,
   "title": "What the playtest showed",
-  "time": "1 min 4 s",
+  "time": "1 min 6 s",
   "part": "Feedback",
   "segs": [
    [
     {
-     "t": "On October 29, ten classmates tried version one in class, about ten minutes each. I mostly watched and took notes, and watching people use it changed what I thought mattered. On the good side, it caught drift early and gave people control. One person said it caught them slouching before they even noticed, and people liked that the light felt calm, not like an alarm. On the other side, setup was slow, the light was unclear, and the camera felt risky. There were twelve guide steps before they could start, they couldn't tell how they moved from the light alone, and some worried about what the camera collects. They also wanted to type what they want and keep a small window open while they work. So the theme was: let me do it my own way, and keep it always in view."
+     "t": "On October 29, ten classmates tried version one in class, about ten minutes each. I mostly watched and took notes, and watching people use it changed what I thought mattered. On the good side, it caught drift early and gave people control. One person said it caught them slouching before they even noticed, and people liked that the light felt calm, not like an alarm. On the other side, setup was slow, the light was unclear, and the camera felt risky. There were twelve guide steps before they could start, they couldn't tell how they moved from the light alone, and some worried about what the camera collects. They also wanted the app to tell them what to fix, and a small window to keep open while they work. So the theme was: let me do it my own way, and keep it always in view."
     }
    ]
   ],
@@ -172,7 +172,7 @@
     "I watched and took notes",
     "Good: caught slouching early · calm light",
     "Bad: 12 steps, unclear light, camera worry",
-    "Ideas: type what they want, small window",
+    "Ideas: tell me what to fix, small window",
     "Theme: my own way, always in view"
    ]
   ]
@@ -180,7 +180,7 @@
  {
   "n": 8,
   "title": "Version two, the app",
-  "time": "2 min 30 s",
+  "time": "1 min 40 s",
   "part": "Version 2",
   "segs": [
    [
@@ -206,9 +206,6 @@
    [
     {
      "t": "And fifth, a mini window in the corner of your screen, because people wanted to keep tracking their posture while working in other tabs. To check these changes, I tested both versions with the same three people. Time sitting well went from 85 to 90 percent, and setup got about 38 percent faster. One request I didn't build yet is the weekly report, because I wanted to get the cue right first."
-    },
-    {
-     "t": "Now let me show you how it works with the light bar. I sit the way I normally work and set my position, and the light is white. Now I lean in toward the screen, and it turns yellow. If I stay there, after about five seconds it turns red. When I sit back, it fades to white again. I never had to stop working."
     }
    ]
   ],
@@ -231,21 +228,21 @@
    [
     "5. Mini window · other tabs",
     "Test: same 3 people · 85 → 90% · setup 38% faster",
-    "Weekly report not built yet",
-    "LIVE DEMO: set position · white",
-    "Lean in → yellow · stay → red after 5 s",
-    "Sit back → white · never stopped working"
+    "Weekly report not built yet"
    ]
   ]
  },
  {
   "title": "3D printed light bar",
-  "time": "35 s",
+  "time": "1 min 36 s",
   "part": "Version 2",
   "segs": [
    [
     {
      "t": "After the playtest, I turned the cardboard bar into a real one, in four steps. First, I 3D printed one piece that clips onto the laptop lid. Then I soldered the wiring onto a small board, so nothing is loose on a breadboard anymore. Next, I put everything inside the printed body. And last, I tested it on top of the laptop, and the light turns on, just like the cardboard one, but now it sits on the laptop like it belongs there."
+    },
+    {
+     "t": "Now let me show you how it works with the light bar. I sit the way I normally work and set my position, and the light is white. Now I lean in toward the screen, and it turns yellow. If I stay there, after about five seconds it turns red. When I sit back, it fades to white again. I never had to stop working."
     }
    ]
   ],
@@ -255,7 +252,10 @@
     "1. 3D printed one piece that clips on the lid",
     "2. Soldered wiring onto a small board",
     "3. Everything inside the printed body",
-    "4. Tested on the laptop · light turns on"
+    "4. Tested on the laptop · light turns on",
+    "LIVE DEMO: set position · white",
+    "Lean in → yellow · stay → red after 5 s",
+    "Sit back → white · never stopped working"
    ]
   ],
   "n": 9
