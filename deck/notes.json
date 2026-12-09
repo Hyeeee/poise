@@ -237,7 +237,7 @@
   "segs": [
    [
     {
-     "t": "While I was improving the app, I also turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. Then I tested it on my laptop with the app running. At first, the distance readings jumped around, so I had each sensor take three readings and use the middle one, and made the two sensors take turns so one wouldn't pick up the other's echo. I also tuned the distance range to fit my desk. Now it works just like the cardboard version, but it actually looks like it belongs there."
+     "t": "While I was improving the app, I also turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. When I tested it on my laptop, the distance readings jumped around at first, so I smoothed them out and tuned the range to fit my desk. Now it works just like the cardboard version, but it actually looks like it belongs there."
     }
    ]
   ],
@@ -247,7 +247,7 @@
     "1. 3D printed one piece that clips on the lid",
     "2. Soldered wiring onto a small board",
     "3. Everything inside the printed body",
-    "4. Tested: jumpy readings → middle of 3, sensors take turns, tuned range"
+    "4. Tested: smoothed jumpy readings, tuned range"
    ]
   ],
   "n": 9
