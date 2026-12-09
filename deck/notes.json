@@ -232,15 +232,12 @@
  },
  {
   "title": "3D printed light bar",
-  "time": "1 min 31 s",
+  "time": "35 s",
   "part": "Version 2",
   "segs": [
    [
     {
      "t": "While I was improving the app, I also turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. Then I tested it on the laptop, and it works just like the cardboard version, but now it actually looks like it belongs there."
-    },
-    {
-     "t": "Let me show you how it works. I sit the way I normally do and set my position, and the light stays white. When I lean in toward the screen, it turns yellow. If I stay there, after about five seconds it turns red. And as soon as I sit back, it fades to white again. I never had to stop working."
     }
    ]
   ],
@@ -250,10 +247,7 @@
     "1. 3D printed one piece that clips on the lid",
     "2. Soldered wiring onto a small board",
     "3. Everything inside the printed body",
-    "4. Tested on the laptop · light turns on",
-    "LIVE DEMO: set position · white",
-    "Lean in → yellow · stay → red after 5 s",
-    "Sit back → white · never stopped working"
+    "4. Tested on the laptop · light turns on"
    ]
   ],
   "n": 9
@@ -261,7 +255,7 @@
  {
   "n": 10,
   "title": "Next steps",
-  "time": "1 min 6 s",
+  "time": "1 min 12 s",
   "part": "Next steps",
   "segs": [
    [
