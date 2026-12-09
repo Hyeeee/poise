@@ -185,7 +185,7 @@
   "segs": [
    [
     {
-     "t": "Version two has five changes, and each one comes from that feedback. First, I redesigned the onboarding and built a design system, because in version one the screens didn't feel like the same product."
+     "t": "Version two has five changes, and each one comes from that feedback. First, I redesigned the onboarding, and when you choose a voice, there's now a no-voice option for people who'd rather not hear one."
     }
    ],
    [
@@ -212,8 +212,7 @@
   "kw": [
    [
     "Version two · five changes from feedback",
-    "1. New onboarding + design system",
-    "Screens didn't match"
+    "1. New onboarding · no-voice option"
    ],
    [
     "2. Clearer privacy · up front",
