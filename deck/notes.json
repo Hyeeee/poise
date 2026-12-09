@@ -7,7 +7,7 @@
   "segs": [
    [
     {
-     "t": "Hi, I'm Marin, and this is Poise. It's a light bar that sits on top of your laptop, paired with a web app, and it lets you know when your posture starts to drift, without pulling you out of your work. I'll walk you through the problem, what I learned from research, the two versions I built, the feedback in between, and where I'm taking it next."
+     "t": "Hi, I'm Marin, and this is Poise. It's a light bar that sits on top of your laptop, paired with a web app, and it lets you know when your posture starts to drift, without pulling you out of your work. Today, I'll share why I made it, what I found in my research, how it changed from version one to version two, and what I want to do next. Let's start with why I made it."
     }
    ]
   ],
