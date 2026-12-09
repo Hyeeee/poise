@@ -23,7 +23,7 @@
  {
   "n": 2,
   "title": "Six hours a day",
-  "time": "43 s",
+  "time": "46 s",
   "part": "Problem",
   "segs": [
    [
@@ -180,7 +180,7 @@
  {
   "n": 8,
   "title": "Version two, the app",
-  "time": "1 min 39 s",
+  "time": "1 min 18 s",
   "part": "Version 2",
   "segs": [
    [
@@ -205,7 +205,7 @@
    ],
    [
     {
-     "t": "And fifth, there's a mini window in the corner of your screen, so you can keep an eye on your posture while you work in other tabs. To check these changes, I tested both versions with the same three people. Time sitting well went from 85 to 90 percent, and setup was about 38 percent faster. One request I haven't built yet is the weekly report. I wanted to get the cue right first."
+     "t": "And fifth, there's a mini window in the corner of your screen, so you can keep an eye on your posture while you work in other tabs."
     }
    ]
   ],
@@ -226,20 +226,18 @@
     "4. Easier to notice · figure moves + voice"
    ],
    [
-    "5. Mini window · other tabs",
-    "Test: same 3 people · 85 → 90% · setup 38% faster",
-    "Weekly report not built yet"
+    "5. Mini window · other tabs"
    ]
   ]
  },
  {
   "title": "3D printed light bar",
-  "time": "1 min 29 s",
+  "time": "1 min 31 s",
   "part": "Version 2",
   "segs": [
    [
     {
-     "t": "After the playtest, I turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. Then I tested it on the laptop, and it works just like the cardboard version, but now it actually looks like it belongs there."
+     "t": "While I was improving the app, I also turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. Then I tested it on the laptop, and it works just like the cardboard version, but now it actually looks like it belongs there."
     },
     {
      "t": "Let me show you how it works. I sit the way I normally do and set my position, and the light stays white. When I lean in toward the screen, it turns yellow. If I stay there, after about five seconds it turns red. And as soon as I sit back, it fades to white again. I never had to stop working."
@@ -248,7 +246,7 @@
   ],
   "kw": [
    [
-    "Cardboard → real",
+    "Meanwhile: cardboard → finished bar",
     "1. 3D printed one piece that clips on the lid",
     "2. Soldered wiring onto a small board",
     "3. Everything inside the printed body",
