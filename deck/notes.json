@@ -232,12 +232,12 @@
  },
  {
   "title": "3D printed light bar",
-  "time": "55 s",
+  "time": "36 s",
   "part": "Version 2",
   "segs": [
    [
     {
-     "t": "While I was improving the app, I also turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. When I tested it on my laptop, the distance readings jumped around at first, so I smoothed them out and tuned the range to fit my desk. Now it works just like the cardboard version, but it actually looks like it belongs there."
+     "t": "While I was improving the app, I also turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. Then I installed it on my laptop, and it worked well, but the angle was hard to adjust. I plan to improve that in the next iteration."
     }
    ]
   ],
@@ -247,7 +247,7 @@
     "1. 3D printed one piece that clips on the lid",
     "2. Soldered wiring onto a small board",
     "3. Everything inside the printed body",
-    "4. Tested: smoothed jumpy readings, tuned range"
+    "4. Installed on laptop: works, angle hard to adjust → next iteration"
    ]
   ],
   "n": 9
@@ -255,7 +255,7 @@
  {
   "n": 10,
   "title": "Next steps",
-  "time": "1 min 12 s",
+  "time": "1 min 20 s",
   "part": "Next steps",
   "segs": [
    [
@@ -263,7 +263,7 @@
      "t": "Next, before Open Studio, I'll keep using Poise in my own work to check that it runs smoothly over longer sessions. Along the way, I'll make small improvements wherever I notice something, and then set up the station so people can walk up and try it."
     },
     {
-     "t": "For the next iteration, I want Poise to look at more than posture. When Michael visited our class, he explained that posture affects the whole body, not just the neck and back. When we sit still for a long time, we breathe less deeply and move less, and when we stare at a screen, we blink less. So I plan to bring breathing, movement and blinking into the session, alongside posture."
+     "t": "For the next iteration, I want Poise to look at more than posture. When Michael visited our class, he explained that posture affects the whole body, not just the neck and back. When we sit still for a long time, we breathe less deeply and move less, and when we stare at a screen, we blink less. So I plan to bring breathing, movement and blinking into the session, alongside posture. On the hardware side, I plan to redesign the clip so the light bar's angle can be adjusted freely."
     },
     {
      "t": "And after this class, I plan to turn the session report into something people can share with a physical therapist. That way, the advice they get is based on how they actually sit every day, not on what they remember in an appointment."
@@ -275,6 +275,7 @@
     "Before Open Studio: keep testing in my own work, small fixes, then set up",
     "Next: whole body · Michael's talk",
     "Breathe, move, blink in the session",
+    "Hardware: clip so the bar angle adjusts freely",
     "After class: take the report to a physical therapist"
    ]
   ]
