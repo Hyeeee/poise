@@ -237,7 +237,7 @@
   "segs": [
    [
     {
-     "t": "While I was improving the app, I also turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a small board so nothing is loose on a breadboard, and put everything inside the printed body. Then I installed it on my laptop, and it worked well, but the angle was hard to adjust. I plan to improve that in the next iteration."
+     "t": "While I was improving the app, I also turned the cardboard prototype into a finished light bar. I 3D printed a single piece that clips onto the laptop lid, soldered the wiring onto a perfboard so nothing comes loose, and put everything inside the printed body. Then I installed it on my laptop, and it worked well, but the angle was hard to adjust. I plan to improve that in the next iteration."
     }
    ]
   ],
@@ -245,7 +245,7 @@
    [
     "Meanwhile: cardboard → finished bar",
     "1. 3D printed one piece that clips on the lid",
-    "2. Soldered wiring onto a small board",
+    "2. Soldered wiring onto a perfboard",
     "3. Everything inside the printed body",
     "4. Installed on laptop: works, angle hard to adjust → next iteration"
    ]
