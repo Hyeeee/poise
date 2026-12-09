@@ -266,7 +266,7 @@
   "segs": [
    [
     {
-     "t": "Next, for Open Studio, I'll connect the printed bar over Bluetooth and set it up with an iPad next to it, so people can just walk up and try it."
+     "t": "Next, before Open Studio, I'll keep using Poise in my own work to check that it runs smoothly over longer sessions. Along the way, I'll make small improvements wherever I notice something, and then set up the station so people can walk up and try it."
     },
     {
      "t": "After that, I want Poise to look at more than posture. In class, we had a talk from Michael, and what stuck with me was that posture affects the whole body. When we sit still for a long time, we breathe less deeply and move less, and when we stare at a screen, we blink less. So in the next version, I plan to bring breathing, movement and blinking into the session, alongside posture."
@@ -278,7 +278,7 @@
   ],
   "kw": [
    [
-    "Open Studio: printed bar over Bluetooth + iPad next to it",
+    "Before Open Studio: keep testing in my own work, small fixes, then set up",
     "Next: whole body · Michael's talk",
     "Breathe, move, blink in the session",
     "After class: take the report to a physical therapist"
