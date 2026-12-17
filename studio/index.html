@@ -26,7 +26,7 @@ h1{font-weight:500;font-size:max(calc(var(--s)*104),40px);line-height:1.04;lette
 h1 span{display:block;color:var(--ink);opacity:.42}
 ol{flex:none;opacity:.58;list-style:none;padding:0;display:grid;gap:max(calc(var(--s)*44),20px)}
 li{display:grid;grid-template-columns:auto 1fr;gap:max(calc(var(--s)*24),12px);align-items:start}
-li svg{width:max(calc(var(--s)*36),20px);margin-top:calc(var(--s)*3);height:auto;display:block}
+li i{font-style:normal;font-weight:500;font-size:max(calc(var(--s)*32),17px);line-height:1.4;letter-spacing:-.015em;font-variant-numeric:tabular-nums;min-width:1.6em}
 li b{display:block;font-weight:500;font-size:max(calc(var(--s)*32),17px);letter-spacing:-.015em;margin-bottom:calc(var(--s)*4)}
 li p{font-size:max(calc(var(--s)*24),14px);color:rgba(20,20,18,.85);line-height:1.4;white-space:nowrap}
 @media(orientation:portrait){.mid{flex-direction:column;align-items:flex-start}.agent{width:min(50vw,30vh);order:-1}}
@@ -41,9 +41,9 @@ li p{font-size:max(calc(var(--s)*24),14px);color:rgba(20,20,18,.85);line-height:
 <div class="mid">
 <div class="left"><h1>Sit and work.<span>The light watches<br>your posture.</span></h1>
 <ol>
-<li><svg viewBox="0 0 52 52" aria-label="1"><mask id="m1"><rect width="52" height="52" fill="#fff"/><text x="26" y="26" dy=".35em" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-weight="600" font-size="22" fill="#000">1</text></mask><circle cx="26" cy="26" r="26" fill="#141412" mask="url(#m1)"/></svg><div><b>Work as usual</b><p>Type, read or study like you normally would.</p></div></li>
-<li><svg viewBox="0 0 52 52" aria-label="2"><mask id="m2"><rect width="52" height="52" fill="#fff"/><text x="26" y="26" dy=".35em" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-weight="600" font-size="22" fill="#000">2</text></mask><circle cx="26" cy="26" r="26" fill="#141412" mask="url(#m2)"/></svg><div><b>Watch the light</b><p>Slouch for about five minutes and the LED changes.</p></div></li>
-<li><svg viewBox="0 0 52 52" aria-label="3"><mask id="m3"><rect width="52" height="52" fill="#fff"/><text x="26" y="26" dy=".35em" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-weight="600" font-size="22" fill="#000">3</text></mask><circle cx="26" cy="26" r="26" fill="#141412" mask="url(#m3)"/></svg><div><b>Try Break mode</b><p>Switch to Break mode for stretches and a game.</p></div></li>
+<li><i>01</i><div><b>Work as usual</b><p>Type, read or study like you normally would.</p></div></li>
+<li><i>02</i><div><b>Watch the light</b><p>Slouch for about five minutes and the LED changes.</p></div></li>
+<li><i>03</i><div><b>Try Break mode</b><p>Switch to Break mode for stretches and a game.</p></div></li>
 </ol></div>
 <div class="agent" aria-hidden="true"></div>
 
