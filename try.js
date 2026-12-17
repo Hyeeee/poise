@@ -16,7 +16,7 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .coach { top: 24px; width: min(760px, calc(100vw - 48px)); border-radius: 30px; padding: 26px 32px; }
 .coach { overflow: visible !important; }
 /* Session report: the card moves up and gets a little smaller so the guide fits under it. */
-body.demo-report .report { align-items: start; padding-top: 20px; }
+body.demo-report .report { align-items: center; padding-bottom: 250px; }
 body.demo-report .report-card { zoom: .84; }
 body.demo-report .report-actions { display: none !important; }
 .coach.low { top: auto; bottom: 20px; transform: translateX(-50%); }
@@ -202,7 +202,7 @@ const STEPS = {
     // The report's own buttons are hidden; the guide below it says what to do next.
     enter() {
       document.body.classList.add('demo-report');
-      show({ n: 5, title: 'This is your session report.', sub: 'How long you sat well, and what pulled you out of position.', row: `<button id="try-tobreak">Take a break</button>` });
+      show({ n: 5, title: 'This is your session report.', sub: 'A sample of a full 25 minute session: how well you sat and what pulled you off.', row: `<button id="try-tobreak">Take a break</button>` });
       $('try-tobreak').onclick = () => $('report-break')?.click();
     },
     tick(now) {

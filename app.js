@@ -1389,7 +1389,7 @@ async function endSession(reason) {
   if (ending) return;
   ending = true;
   timerRunning = false; renderPause();
-  const r = posture.summary();
+  const r = DEMO ? demoSummary() : posture.summary();
   posture.clear();
   if (reason === 'end') { light('idle'); }
   // Always say out loud that the session is over (works with the mini window open, too).
@@ -1916,6 +1916,36 @@ $('pip').onclick = togglePip;
 }
 
 // ---------- Open studio walkthrough ----------
+// A full 25 minute sample session for the walkthrough's report, so visitors see what a real one
+// looks like (a few seconds of their own data is too short to show anything). The guide says it is a sample.
+function demoSummary() {
+  const step = 5000, n = 300, samples = [];
+  const drifts = [
+    { at: 38, len: 16, peak: 46, cause: 'forward' },
+    { at: 92, len: 9, peak: 30, cause: 'shoulders', dir: 'left' },
+    { at: 141, len: 24, peak: 68, cause: 'slouch' },
+    { at: 205, len: 12, peak: 52, cause: 'forward' },
+    { at: 258, len: 7, peak: 28, cause: 'side', dir: 'right' },
+  ];
+  const time = { good: 0, amber: 0, red: 0 }, count = {};
+  for (let i = 0; i < n; i++) {
+    let d = 3 + 2.5 * Math.sin(i * .9) + 1.5 * Math.sin(i * .23), cause = null, dir;
+    for (const e of drifts) {
+      const k = (i - e.at) / e.len;
+      if (k >= 0 && k <= 1) { d = Math.max(d, e.peak * Math.sin(Math.PI * Math.min(1, k * 1.25))); cause = e.cause; dir = e.dir; }
+    }
+    d = Math.max(0, Math.round(d));
+    const state = d >= 50 ? 'red' : d >= 22 ? 'amber' : 'white';
+    time[state === 'white' ? 'good' : state] += step;
+    if (cause && d >= 22) count[cause] = (count[cause] || 0) + 1;
+    samples.push({ t: i * step, d, state, ...(cause && d >= 6 ? { cause, dir } : {}) });
+  }
+  const total = time.good + time.amber + time.red, cn = Object.values(count).reduce((a, b) => a + b, 0);
+  const LABEL = { forward: 'Leaning forward', shoulders: 'Uneven shoulders', slouch: 'Slouching back', side: 'Tilting to one side' };
+  const TIP = { forward: ['Your head drifted forward and down, toward the screen.', 'Upper-back release'], shoulders: ['One shoulder dropped lower than the other.', 'Shoulder release'], slouch: ['Your shoulders sank as you slid down in the chair.', 'Chest opener'], side: ['Your head leaned off to one side.', 'Neck release'] };
+  const causes = Object.entries(count).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ key: k, share: Math.round(v / cn * 100), label: LABEL[k], tip: TIP[k][0], stretch: TIP[k][1] }));
+  return { minutes: 25, tracked: total, aligned: Math.round(time.good / total * 100), avgRecover: 8400, longest: 9 * 60000, drifts: drifts.length, reds: 2, causes, samples };
+}
 if (DEMO) {
   window.__poise = {
     ...assistantCtx, start, calibrate, setScreen, begin, endBreak,
