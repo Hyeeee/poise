@@ -13,7 +13,9 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -28px rgba(60,66,52,.45); transition: opacity .35s; }
 .coach { top: 24px; width: min(760px, calc(100vw - 48px)); border-radius: 30px; padding: 26px 32px; }
-.coach.mid { top: 50%; transform: translate(-50%, -50%); }   /* steps without the note screen sit in the middle */
+.coach.mid { top: 50%; transform: translate(-50%, -50%); }
+.coach.pop { animation: coach-in .5s cubic-bezier(.22,.7,.2,1); }
+@keyframes coach-in { from { opacity: 0; scale: .96; } to { opacity: 1; scale: 1; } }   /* steps without the note screen sit in the middle */
 .coach .step { font-size: 14px; color: rgba(20,20,18,.5); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
 .coach h2 { margin: 0; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; font-size: 32px; }
 .coach .sub { margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: rgba(20,20,18,.62); }
@@ -45,7 +47,7 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .worksheet .entry input { flex: 1; border: 0; outline: none; background: none; font: inherit; color: #141412; min-width: 0; }
 .worksheet .entry input::placeholder { color: rgba(20,20,18,.38); }
 .worksheet kbd { font: 500 13px Inter, -apple-system, sans-serif; color: rgba(20,20,18,.55); border: 1px solid rgba(20,20,18,.18); border-bottom-width: 2px; border-radius: 7px; padding: 4px 8px; background: #fff; }
-@media (prefers-reduced-motion: reduce) { .coach { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .coach { transition: none; } .coach.pop { animation: none; } }
 `;
 document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
 document.body.classList.add('demo');
@@ -74,6 +76,7 @@ const dots = n => `<span class="dots">${Array.from({ length: TOTAL }, (_, i) => 
 function show({ n = 0, title, sub = '', row = '' }) {
   // In the middle of the screen, except while the note screen or the break is showing (then it sits on top).
   coach.classList.toggle('mid', sheet.hidden && !['inbreak'].includes(stepId));
+  coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p><div class="row">${row}${dots(n)}</div>`;
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
@@ -126,7 +129,7 @@ const STEPS = {
       mark = 0;
     },
     // Moves on once something is written and Enter is pressed (or after 30 s, so nobody gets stuck).
-    tick(now) { lamp(); if (mark && now - mark > 1500) go('drift'); else if (!mark && now - since > 30000) go('drift'); },
+    tick(now) { lamp(); if ((mark && now - mark > 1200) || (!mark && now - since > 30000)) { sheet.hidden = true; go('drift'); } },
   },
   drift: {
     n: 3,
