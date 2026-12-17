@@ -8,6 +8,7 @@ const $ = id => document.getElementById(id);
 
 // ---------- Styles ----------
 const css = `
+html:has(body.demo), body.demo { overflow: hidden !important; }
 body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo #ask-form, body.demo #welcome { display: none !important; }
 .coach { position: fixed; z-index: 90; left: 50%; transform: translateX(-50%); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #141412;
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
@@ -98,8 +99,11 @@ const dots = n => `<span class="dots">${Array.from({ length: TOTAL }, (_, i) => 
 // (a button, a countdown or the light) with the progress dots on the right.
 function show({ n = 0, title, sub = '', row = '' }) {
   // In the middle of the screen, except while the note screen or the break is showing (then it sits on top).
-  coach.classList.toggle('mid', sheet.hidden && !['inbreak'].includes(stepId));
-  coach.classList.toggle('under', !sheet.hidden);
+  // Middle of the screen for each new instruction (also over the browser while you slouch, so it is noticed);
+  // bottom left only while typing in the note, so the note and the mini window stay clear.
+  const mid = stepId !== 'inbreak' && (sheet.hidden || ['drift', 'back'].includes(stepId));
+  coach.classList.toggle('mid', mid);
+  coach.classList.toggle('under', !sheet.hidden && !mid);
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
   coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p><div class="row">${row}${dots(n)}</div>`;
@@ -141,7 +145,7 @@ const STEPS = {
         // The mini window can only open from a click, so this button opens it.
         try { await P.openPip(); } catch {}
         sheet.hidden = false;
-        setTimeout(() => $('try-note')?.focus(), 50);
+        setTimeout(() => { $('try-note')?.focus({ preventScroll: true }); scrollTo(0, 0); }, 50);
         go('typing');
       };
     },
@@ -154,11 +158,11 @@ const STEPS = {
       mark = 0;
     },
     // Moves on once something is written and Enter is pressed (or after 30 s, so nobody gets stuck).
-    tick(now) { lamp(); if ((mark && now - mark > 1200) || (!mark && now - since > 30000)) { sheet.hidden = true; go('drift'); } },
+    tick(now) { lamp(); if ((mark && now - mark > 1200) || (!mark && now - since > 30000)) { go('drift'); } },
   },
   drift: {
     n: 3,
-    enter() { show({ n: 3, title: 'Now slouch or lean in, and hold it.', sub: 'Keep the pose for about 5 seconds and watch the light bar turn red.', row: `${lampRow('')}<span class="meter"><i id="try-meter"></i></span>` }); mark = 0; },
+    enter() { show({ n: 3, title: 'Now slouch or lean in, and hold it.', sub: 'Hold it for about 5 seconds. Watch the small window and the light bar.', row: `${lampRow('')}<span class="meter"><i id="try-meter"></i></span>` }); mark = 0; },
     tick(now) {
       lamp();
       const d = P.driftMs(), m = $('try-meter');
