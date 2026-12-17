@@ -9,6 +9,10 @@ const $ = id => document.getElementById(id);
 // ---------- Styles ----------
 const css = `
 html:has(body.demo), body.demo { overflow: hidden !important; }
+/* Only the guide on the studio screen: the app's own bars, panels and chips stay hidden
+   (Break mode shows its panels again, since the visitor uses them). */
+body.demo-quiet #studio > :not(video):not(canvas):not(.veil):not(#lightbar) { visibility: hidden !important; }
+body.demo-quiet #toast { display: none !important; }
 body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo #ask-form, body.demo #welcome { display: none !important; }
 .coach { position: fixed; z-index: 90; left: 50%; transform: translateX(-50%); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #141412;
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
@@ -319,6 +323,7 @@ function go(id) {
   stepId = id; step = STEPS[id]; since = performance.now(); mark = 0;
   pipGlow(['typing', 'drift', 'back'].includes(id) ? (id === 'typing' ? 'calm' : 'alert') : false);
   coach.style.display = ''; document.body.classList.remove('demo-report');
+  document.body.classList.toggle('demo-quiet', id !== 'inbreak');
   step.enter();
 }
 
