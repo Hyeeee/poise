@@ -29,6 +29,8 @@ import { BreathFigure, drawFigure } from './figure.js';
 import { session as posture, showReport, breakLog, showBreakReport, POSTURE_SAY } from './report.js';
 
 const $ = id => document.getElementById(id);
+// Open studio: /?demo runs the guided walkthrough (try.js) on top of the normal app.
+const DEMO = new URLSearchParams(location.search).has('demo');
 const text = (id, value) => { $(id).textContent = value; };
 const camera = $('camera'), canvas = $('skeleton'), ctx = canvas.getContext('2d');
 
@@ -48,7 +50,7 @@ let stats = { green: 0, amber: 0, red: 0 }, lastStatTick = 0;
 let port, writer, lastSerial = '', lastSerialTime = 0, serialBusy = false, toastTimeout;
 
 const threshold = () => SENSITIVITY[store.work().sensitivity].threshold;
-const strongDelay = () => store.work().delay * 1000;
+const strongDelay = () => DEMO ? 2000 : store.work().delay * 1000;
 
 // ---------- Output: light bar, toast, chime ----------
 // state: green | amber | red | idle | white. rgb (optional) sends an exact blended color to the bar.
@@ -509,7 +511,7 @@ function sensorShift() {
 //  4. Back in position for 1 s → green for a moment, then white again.
 const GRACE_MS = () => strongDelay();                  // exactly the delay the person chose (3, 5 or 10 s)
 const FADE_MS = 2000, SETTLE_MS = 300;   // wait only 0.3 s after you sit back before the light returns to white
-const RED_AFTER_MS = () => Math.max(8000, strongDelay() * 2);   // red comes later for gentler settings
+const RED_AFTER_MS = () => DEMO ? 1500 : Math.max(8000, strongDelay() * 2);   // red comes later for gentler settings
 const WHITE = [140, 140, 130], PALE = [255, 205, 60], YELLOW = [255, 130, 0], RED = [255, 0, 0];
 // Screen versions of the same steps: neutral → pale yellow → warm yellow → soft red.
 // On screen, sitting well is a soft green (the LED stays white), so the card always shows your state.
@@ -1453,6 +1455,7 @@ async function begin(withCamera, skipSetup = false) {
 // The studio guide waits until the first reference is set, so people can start right away.
 let tourPending = false;
 async function maybeTour() {
+  if (DEMO) { tourPending = false; return; }
   if (!tourPending) return;
   tourPending = false;
   const wasRunning = timerRunning;
@@ -1623,7 +1626,7 @@ async function endBreak() {
   endingBreak = false;
   if (choice === 'again' && r?.kind === 'breathe') { setScreen('work'); if (active && visible(landmarks, [0, 11, 12])) calibrate(); else toast('Turn on your camera to save a new reference'); }
   else if (choice === 'again') setScreen('break');
-  else if (choice === 'focus') setScreen('work');
+  else if (choice === 'focus' || DEMO) setScreen('work');   // the walkthrough never leaves the studio
   else { stop(); closeThread(); $('studio').hidden = true; $('welcome').hidden = false; }
 }
 $('calibrate').onclick = calibrate;
@@ -1887,4 +1890,19 @@ $('pip').onclick = togglePip;
       if (next !== dark) { dark = next; logo.classList.toggle('on-dark', dark); }
     } catch {}
   }, 500);
+}
+
+// ---------- Open studio walkthrough ----------
+if (DEMO) {
+  window.__poise = {
+    ...assistantCtx, start, calibrate, setScreen, begin, endBreak,
+    active: () => active, hasRef, present: () => !!landmarks,
+    state: () => lastState, driftMs: () => driftSince ? performance.now() - driftSince : 0,
+    graceMs: () => GRACE_MS(), redMs: () => GRACE_MS() + RED_AFTER_MS() + FADE_MS,
+    pipOpen: () => !!(pipWin && !pipWin.closed), closePip: () => { if (pipWin && !pipWin.closed) pipWin.close(); },
+    clearRef: () => { reference = null; driftSince = 0; syncRef(); },
+    noTour: () => { tourPending = false; },
+    breakTourAgain: () => { breakToured = false; },
+  };
+  import('./try.js');
 }
