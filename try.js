@@ -39,6 +39,7 @@ body.demo-report .report-actions { display: none !important; }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
 .coach.mid.over { top: calc(50% + 70px); }
 .coach.brkpos { top: 24px; left: calc((100vw - min(500px, 40vw) - 40px) / 2); width: min(460px, calc(60vw - 80px)); }
+.coach.focusleft { left: 72px; top: 50%; transform: translateY(-50%); }   /* slouch steps over the browser: left, away from the mini window */
 .coach.side { left: auto; right: 24px; top: 40%; transform: translateY(-50%); width: min(420px, calc(100vw - 48px)); }   /* over the browser: a little lower, so the note's input stays visible */
 /* While the browser screen is open the guide floats over it at the bottom left, so the mini window (bottom right) stays clear. */
 .coach.under { top: auto; bottom: 24px; left: 24px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 70px -24px rgba(40,44,36,.5), 0 0 0 1px rgba(20,20,18,.06); transform: none; width: min(760px, calc(100vw - 440px)); min-width: min(560px, calc(100vw - 40px)); }
@@ -172,6 +173,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('over', !sheet.hidden);
   coach.classList.toggle('side', stepId === 'typing');
   coach.classList.toggle('brkpos', stepId === 'inbreak');
+  coach.classList.toggle('focusleft', ['drift', 'back'].includes(stepId));
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
