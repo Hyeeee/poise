@@ -12,9 +12,10 @@
 :root{--s:calc(min(100vw,177.78vh)/1920);--ink:#141412;--paper:#f7f6f2;--serif:'Newsreader','Iowan Old Style',Georgia,serif;--ui:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 --padx:max(calc(var(--s)*110),28px);--t-xs:max(calc(var(--s)*19),12px);--t-s:max(calc(var(--s)*22),13px);color-scheme:light}
 *{box-sizing:border-box;min-width:0;margin:0}
-html,body{height:100%;overflow:hidden}
+html,body{height:100%;min-height:100lvh;overflow:hidden}
+html{background:#dceee2}
 body{background:var(--paper);color:var(--ink);font:var(--t-s)/1.4 var(--ui);-webkit-font-smoothing:antialiased}
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#bg{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;z-index:0}
 main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
 padding:calc(env(safe-area-inset-top,0px) + var(--padx)) max(var(--padx),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + var(--padx)) max(var(--padx),env(safe-area-inset-left,0px))}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -338,7 +339,7 @@ const u=k=>gl.getUniformLocation(pr,k),uR=u('R'),uT=u('T'),uC=[u('C1'),u('C2')],
 const P={green:[128,206,150],sage:[170,210,160],leaf:[150,214,120],mint:[150,222,200],teal:[120,200,196],blue:[120,182,222],sky:[160,204,236],periwinkle:[150,168,230],yellow:[246,214,110],butter:[248,226,150],lemon:[236,222,96],orange:[242,150,90],apricot:[246,184,120],peach:[246,190,160],red:[236,120,110],coral:[240,140,120],rose:[236,160,168]};
 const PAIRS=[['green','blue'],['blue','butter'],['yellow','green'],['leaf','apricot'],['green','orange'],['orange','red'],['coral','yellow'],['red','butter'],['lemon','sky'],['yellow','blue'],['sky','mint'],['blue','green'],['mint','peach'],['teal','yellow'],['periwinkle','rose'],['rose','apricot'],['peach','sage'],['sage','periwinkle'],['apricot','teal']].map(p=>p.map(k=>P[k].map(v=>v/255)));
 const STEP=16,W=[.975,.975,.968],mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),ease=k=>k*k*(3-2*k),cur=[[...PAIRS[0][0]],[...PAIRS[0][1]]];
-const rs=()=>{cv.width=innerWidth*.6;cv.height=innerHeight*.6;gl.viewport(0,0,cv.width,cv.height)};rs();addEventListener('resize',rs);
+const rs=()=>{const r=cv.getBoundingClientRect();cv.width=Math.max(innerWidth,r.width)*.6;cv.height=Math.max(innerHeight,r.height)*.6;gl.viewport(0,0,cv.width,cv.height)};rs();addEventListener('resize',rs);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();gl.uniform1f(uL,0);
 const frame=now=>{const s=still?0:(now-t0)/1000,n=Math.floor(s/STEP),k=ease(Math.min(1,Math.max(0,(s/STEP-n-.62)/.38))),A=PAIRS[n%PAIRS.length],B=PAIRS[(n+1)%PAIRS.length];
 for(let i=0;i<2;i++){const g=k<.5?mix(A[i],W,k*2):mix(W,B[i],(k-.5)*2);for(let j=0;j<3;j++)cur[i][j]+=(g[j]-cur[i][j])*.03;gl.uniform3f(uC[i],...cur[i])}
