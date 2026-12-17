@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Poise open studio</title>
+<meta name="claude:search" content="A full-screen iPad display page for the Poise light bar at an open studio, styled like the Poise case study cover. A moving colour gradient sits behind a short title, with three numbered steps for trying Poise at the demo laptop on the right.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap">
+<style>
+:root{--s:calc(min(100vw,177.78vh)/1920);--ink:#141412;--paper:#f7f6f2;--serif:'Newsreader','Iowan Old Style',Georgia,serif;--ui:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+--padx:max(calc(var(--s)*110),28px);--t-xs:max(calc(var(--s)*19),12px);--t-s:max(calc(var(--s)*22),13px);color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font:var(--t-s)/1.4 var(--ui);-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
+padding:calc(env(safe-area-inset-top,0px) + max(calc(var(--s)*52),24px)) max(var(--padx),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + max(calc(var(--s)*52),24px)) max(var(--padx),env(safe-area-inset-left,0px))}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.logo{font:500 max(calc(var(--s)*54),28px)/1 var(--serif);letter-spacing:-.03em;-webkit-text-stroke:.4px currentColor}
+.tag{text-align:right;font-size:var(--t-s);line-height:1.35;color:rgba(20,20,18,.72)}
+.mid{margin:auto 0;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:max(calc(var(--s)*100),40px);align-items:center}
+.left{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:max(calc(var(--s)*110),40px)}
+.agent{position:relative;color:#1e1f1c;display:inline-block;width:max(calc(var(--s)*150),84px);aspect-ratio:1;margin-left:calc(var(--s)*-14)}
+.agent canvas{position:absolute;inset:0;width:100%;height:100%}
+h1{font-weight:500;font-size:max(calc(var(--s)*104),40px);line-height:1.04;letter-spacing:-.03em}
+h1 span{display:block;color:var(--ink);opacity:.42}
+ol{flex:none;list-style:none;padding:0;display:grid;gap:max(calc(var(--s)*44),20px)}
+li{display:grid;grid-template-columns:auto 1fr;gap:max(calc(var(--s)*24),12px);align-items:start}
+li svg{width:max(calc(var(--s)*48),26px);margin-top:calc(var(--s)*4);height:auto;display:block}
+li b{display:block;font-weight:500;font-size:max(calc(var(--s)*38),19px);letter-spacing:-.015em;margin-bottom:calc(var(--s)*4)}
+li p{font-size:max(calc(var(--s)*26),15px);color:rgba(20,20,18,.7);line-height:1.4;white-space:nowrap}
+@media(orientation:portrait){.mid{flex-direction:column;align-items:flex-start}.agent{width:min(50vw,30vh);order:-1}}
+@media(max-width:900px){li p{white-space:normal}}
+@media(max-width:600px),(max-height:560px){html,body{overflow:auto}main{height:auto;min-height:100%}.mid{margin:40px 0;flex-direction:column;align-items:flex-start}}
+.agent{position:relative;color:#1e1f1c;flex:none;width:min(34vw,58vh);aspect-ratio:1;margin-right:calc(var(--s)*40)}
+.agent canvas{position:absolute;inset:0;width:100%;height:100%}
+.foot{display:flex;justify-content:space-between;gap:16px;font-size:max(calc(var(--s)*24),14px);color:rgba(20,20,18,.6)}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+<div class="head"><p class="logo">poise</p></div>
+<div class="mid">
+<div class="left"><h1>Sit and work.<span>The light watches<br>your posture.</span></h1>
+<ol>
+<li><svg viewBox="0 0 52 52" aria-label="1"><mask id="m1"><rect width="52" height="52" fill="#fff"/><text x="26" y="26" dy=".35em" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-weight="600" font-size="22" fill="#000">1</text></mask><circle cx="26" cy="26" r="26" fill="#141412" mask="url(#m1)"/></svg><div><b>Work as usual</b><p>Type, read or study like you normally would.</p></div></li>
+<li><svg viewBox="0 0 52 52" aria-label="2"><mask id="m2"><rect width="52" height="52" fill="#fff"/><text x="26" y="26" dy=".35em" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-weight="600" font-size="22" fill="#000">2</text></mask><circle cx="26" cy="26" r="26" fill="#141412" mask="url(#m2)"/></svg><div><b>Watch the light</b><p>Slouch for about five minutes and the LED changes.</p></div></li>
+<li><svg viewBox="0 0 52 52" aria-label="3"><mask id="m3"><rect width="52" height="52" fill="#fff"/><text x="26" y="26" dy=".35em" text-anchor="middle" font-family="Inter,-apple-system,sans-serif" font-weight="600" font-size="22" fill="#000">3</text></mask><circle cx="26" cy="26" r="26" fill="#141412" mask="url(#m3)"/></svg><div><b>Try Break mode</b><p>Switch to Break mode for stretches and a game.</p></div></li>
+</ol></div>
+<div class="agent" aria-hidden="true"></div>
+
+</div>
+<footer class="foot"><span>Marin Chung</span><span>Open Studio, December 18</span></footer>
+</main>
+<script>{
+// Poise's presence: a cloud of dots that drifts between formations and reacts to what is happening.
+// Mount on any element with class "agent". The host's classes drive behaviour:
+//   .speaking  pulses with the voice      .thinking  spins and gathers
+//   .listening opens up and leans in      .in        expands (breathing)
+// data-mood="green|amber|red|idle" changes how calm it is. data-shape pins one formation.
+
+const TAU = Math.PI * 2;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Each formation returns N points in a unit space (-1..1), z used for depth.
+// Every formation is a 3D solid with evenly spaced points, so rotation keeps the grid aligned.
+function grid(n, rows, fn) {
+  const cols = Math.ceil(n / rows), out = [];
+  for (let r = 0; r < rows && out.length < n; r++)
+    for (let c = 0; c < cols && out.length < n; c++) out.push(fn(r / Math.max(1, rows - 1), c / cols, r, c));
+  return out;
+}
+const rowsFor = n => Math.max(3, Math.round(Math.sqrt(n / 2)));
+const SHAPES = {
+  cylinder(n) { return grid(n, rowsFor(n), (v, u) => { const a = u * TAU; return [Math.cos(a) * .72, -.78 + v * 1.56, Math.sin(a) * .72]; }); },
+  sphere(n) {
+    const g = Math.PI * (3 - Math.sqrt(5));
+    return Array.from({ length: n }, (_, i) => {
+      const y = 1 - (i / (n - 1)) * 2, r = Math.sqrt(1 - y * y), a = g * i;
+      return [Math.cos(a) * r * .9, y * .9, Math.sin(a) * r * .9];
+    });
+  },
+  torus(n) { return grid(n, rowsFor(n), (v, u, r, c) => { const a = u * TAU, b = (r / rowsFor(n)) * TAU; const R = .62 + .26 * Math.cos(b); return [Math.cos(a) * R, .26 * Math.sin(b), Math.sin(a) * R]; }); },
+  vase(n) { return grid(n, rowsFor(n), (v, u, r) => { const a = u * TAU + r * .2, rad = .38 + .4 * Math.sin(v * Math.PI); return [Math.cos(a) * rad, -.8 + v * 1.6, Math.sin(a) * rad]; }); },
+  cone(n) { return grid(n, rowsFor(n), (v, u, r) => { const a = u * TAU + r * .25, rad = .3 + .56 * v; return [Math.cos(a) * rad, -.82 + v * 1.64, Math.sin(a) * rad]; }); },
+  helix(n) {
+    return Array.from({ length: n }, (_, i) => {
+      const s = i % 2, t = Math.floor(i / 2) / Math.ceil(n / 2), a = t * TAU * 2 + s * Math.PI;
+      return [Math.cos(a) * .62, -.85 + t * 1.7, Math.sin(a) * .62];
+    });
+  },
+  // A coiled spring: one continuous line wound around the body's axis.
+  spring(n) {
+    return Array.from({ length: n }, (_, i) => {
+      const t = i / (n - 1), a = t * TAU * 5.5;
+      return [Math.cos(a) * .58, -.82 + t * 1.64, Math.sin(a) * .58];
+    });
+  },
+  // A flattened pebble: the sphere after a long breath out.
+  pebble(n) { return SHAPES.sphere(n).map(([x, y, z]) => [x * 1.05, y * .5, z * 1.05]); },
+  // An hourglass: a slow breath, wide at the top and bottom, narrow at the waist.
+  hourglass(n) { return grid(n, rowsFor(n), (v, u, r) => { const a = u * TAU + r * .3, rad = .22 + .52 * Math.abs(v * 2 - 1); return [Math.cos(a) * rad, -.8 + v * 1.6, Math.sin(a) * rad]; }); },
+  // A ring that ripples up and down: balance.
+  wave(n) {
+    // Three rings stacked like a ribbon, all following the same slow ripple.
+    const rows = 3, per = Math.ceil(n / rows);
+    return Array.from({ length: n }, (_, i) => {
+      const r = Math.floor(i / per), a = (i % per) / per * TAU + r * .12;
+      return [Math.cos(a) * .8, .24 * Math.sin(a * 3) + (r - 1) * .22, Math.sin(a) * .8];
+    });
+  },
+  // A double helix, two strands wound together: health, life.
+  // A double helix, two strands wound together: health, life.
+  // Only about two thirds of the dots show here (the rest fade out and ride along), so the spacing matches the other shapes.
+  dna(n) {
+    const m = Math.ceil(n * .64);
+    return Array.from({ length: n }, (_, i) => {
+      const j = i % m, s = j % 2, t = Math.floor(j / 2) / Math.ceil(m / 2), a = t * TAU * 1.6 + s * Math.PI;
+      return [Math.cos(a) * .5, -.86 + t * 1.72, Math.sin(a) * .5, i >= m ? 0 : 1];
+    });
+  },
+};
+// The sphere is home: Poise moves through five symbols, then returns to it and loops.
+const ORDER = ['sphere', 'spring', 'hourglass', 'dna', 'pebble'];   // 'wave' (rippling rings) taken out
+const MOOD_SHAPE = { green: 'sphere', amber: 'spring', red: 'hourglass' };
+
+// Hand-drawn dots. Every dot gets a few slightly different, nearly round outlines, like the same
+// circle inked more than once, and slowly melts between them so it feels drawn and alive.
+function inkBlob(rot = Math.random() * TAU) {
+  const n = 8, sq = .93 + Math.random() * .14;
+  return Array.from({ length: n }, (_, i) => {
+    const a = i / n * TAU, r = 1 + (Math.random() - .5) * .14;
+    const x = Math.cos(a) * r * sq, y = Math.sin(a) * r / sq;
+    return [x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot)];
+  });
+}
+// Draw a closed, smooth outline through the midpoints of the wobbly polygon.
+function blobPath(ctx, pts, x, y, r) {
+  const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], n = pts.length;
+  ctx.beginPath();
+  let s = m(pts[n - 1], pts[0]);
+  ctx.moveTo(x + s[0] * r, y + s[1] * r);
+  for (let i = 0; i < n; i++) {
+    const c = pts[i], e = m(c, pts[(i + 1) % n]);
+    ctx.quadraticCurveTo(x + c[0] * r, y + c[1] * r, x + e[0] * r, y + e[1] * r);
+  }
+  ctx.closePath();
+}
+
+const agents = new Set();
+let raf = 0, pointer = { x: -1e4, y: -1e4 };
+addEventListener('pointermove', e => { pointer = { x: e.clientX, y: e.clientY }; }, { passive: true });
+
+class Agent {
+  constructor(host) {
+    this.host = host;
+    this.canvas = document.createElement('canvas');
+    host.prepend(this.canvas);
+    this.ctx = this.canvas.getContext('2d');
+    this.size = host.clientWidth || parseFloat(getComputedStyle(host).width) || 100;
+    const small = this.size < 60;
+    this.n = Number(host.dataset.dots) || (small ? 12 : this.size < 140 ? 32 : 84);
+    this.dot = Number(host.dataset.dot) || Math.max(1, this.size / (small ? 16 : 72));
+    this.shapeIndex = 0;
+    this.target = this.build(host.dataset.shape || ORDER[this.shapeIndex]);
+    this.pts = this.target.map(p => ({ x: p[0] * .2, y: p[1] * .2, z: 0, vx: 0, vy: 0, seed: Math.random() * TAU, vis: 1, ring: false, ink: (r => [inkBlob(r), inkBlob(r)])(Math.random() * TAU) }));
+    this.spin = Math.random() * TAU;
+    this.next = performance.now() + 9000;
+    this.scale = 1; this.energy = 0;
+    this.resize();
+    new ResizeObserver(() => this.resize()).observe(host);
+  }
+  build(name) {
+    this.shape = name;
+    const pts = SHAPES[name](this.n);
+    // Order points by angle so morphs travel around the form instead of crossing it.
+    return pts.map(p => ({ p, k: (p[3] === 0 ? 1e4 : 0) + Math.round((p[1] + 1) * 6) * 10 + (Math.atan2(p[2], p[0]) + Math.PI) })).sort((a, b) => a.k - b.k).map(o => o.p);
+  }
+  morph(name) { if (name && name !== this.shape) this.target = this.build(name); }
+  resize() {
+    const r = this.host.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    if (!r.width) return;
+    this.size = Math.min(r.width, r.height) || r.width;
+    if (!this.host.dataset.dot) this.dot = Math.max(1, this.size / (this.size < 60 ? 16 : 72));
+    this.canvas.width = r.width * dpr; this.canvas.height = r.height * dpr;
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.w = r.width; this.h = r.height;
+  }
+  frame(now, dt) {
+    const h = this.host, cl = h.classList;
+    if (!h.isConnected) { agents.delete(this); return; }
+    if (h.offsetParent === null && getComputedStyle(h).position !== 'fixed') return;
+    if (!this.w) { this.resize(); if (!this.w) return; }
+    const mood = h.dataset.mood;
+    const speaking = cl.contains('speaking'), thinking = cl.contains('thinking'), listening = cl.contains('listening');
+
+    // Choose a formation.
+    if (h.dataset.shape) this.morph(h.dataset.shape);
+    else if (mood && MOOD_SHAPE[mood]) this.morph(MOOD_SHAPE[mood]);
+    else if (thinking) this.morph('sphere');
+    else if (now > this.next) {
+      this.shapeIndex = (this.shapeIndex + 1) % ORDER.length;
+      this.morph(ORDER[this.shapeIndex]);
+      this.next = now + (this.shape === 'sphere' ? 9000 : 7000);
+    }
+
+    const wantScale = (cl.contains('in') ? 1.32 : 1) * (listening ? 1.12 : 1) * (mood === 'red' ? .86 : 1);
+    this.scale += (wantScale - this.scale) * Math.min(1, dt * (cl.contains('in') ? .7 : 4));
+    const wantEnergy = speaking ? 1 : thinking ? .7 : listening ? .5 : mood === 'amber' ? .45 : mood === 'red' ? .8 : .12;
+    this.energy += (wantEnergy - this.energy) * Math.min(1, dt * 3);
+    // A pinned sphere has no shape changes to look alive, so it turns a bit faster and breathes.
+    const pinned = !!h.dataset.shape;
+    this.spin += dt * ((pinned ? .55 : .12) + this.energy * (thinking ? 2.2 : .6));
+    const breathe = pinned && !reduced ? 1 + .03 * Math.sin(now / 900) : 1;   // applied per frame, never stored
+
+    const { ctx, w, hgt = this.h } = { ctx: this.ctx, w: this.w, hgt: this.h };
+    ctx.clearRect(0, 0, w, hgt);
+    const cx = w / 2, cy = hgt / 2, R = (this.size / 2 - this.dot * 2) * .8;
+    const rect = this.canvas.getBoundingClientRect();
+    const mx = pointer.x - rect.left, my = pointer.y - rect.top;
+    const cos = Math.cos(this.spin), sin = Math.sin(this.spin);
+    const tilt = .38, ct = Math.cos(tilt), st = Math.sin(tilt);
+    const ink = getComputedStyle(h).color || '#2b2c29';
+    ctx.fillStyle = ink; ctx.strokeStyle = ink; ctx.lineJoin = 'round';
+    const paper = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim() || '#f7f5ef';
+
+    const speakPulse = speaking ? .06 * Math.sin(now / 90) + .05 * Math.sin(now / 37) : 0;
+    const k = reduced ? 1 : Math.min(1, dt * 1.6);
+
+    for (let i = 0; i < this.pts.length; i++) {
+      const p = this.pts[i], t = this.target[i];
+      // Rotate target around Y, then tilt toward the viewer.
+      let x = t[0] * cos + t[2] * sin, z = -t[0] * sin + t[2] * cos, y = t[1];
+      const y2 = y * ct - z * st, z2 = y * st + z * ct;
+      const wob = this.energy * .06 * Math.sin(now / 420 + y * 3) + speakPulse;
+      let tx = cx + x * R * this.scale * breathe * (1 + wob), ty = cy + y2 * R * this.scale * breathe * (1 + wob);
+      // Drift.
+      ty += Math.sin(now / 1600) * R * .02;
+      // Spring toward target, with damping.
+      const px = cx + p.x * R, py = cy + p.y * R;
+      p.vx = (p.vx + (tx - px) * k * 6) * .72;
+      p.vy = (p.vy + (ty - py) * k * 6) * .72;
+      let nx = px + p.vx * dt * 10, ny = py + p.vy * dt * 10;
+      // Shy away from the pointer.
+      const dx = nx - mx, dy = ny - my, d2 = dx * dx + dy * dy, reach = R * .45;
+      if (d2 < reach * reach && !reduced && !pinned) { const d = Math.sqrt(d2) || 1, f = (1 - d / reach) * R * .07; nx += dx / d * f; ny += dy / d * f; }
+      p.x = (nx - cx) / R; p.y = (ny - cy) / R; p.z += (z2 - p.z) * k;
+      const depth = (p.z + 1) / 2;
+      p.vis += ((t[3] ?? 1) - p.vis) * Math.min(1, dt * 2.5);   // dots a formation doesn't use fade away
+      if (p.vis < .02) continue;
+      ctx.globalAlpha = (.35 + .65 * (1 - depth * .8)) * p.vis;   // front dots full ink, back ones fainter
+      const r = this.dot * .82 * (.75 + (1 - depth) * .45);
+      // Each dot slowly melts between two of its hand-drawn outlines (no flicker), and floats a hair on its own.
+      const w = reduced ? 0 : .5 + .5 * Math.sin(now / 750 + p.seed);
+      const a = p.ink[0], b = p.ink[1], shape = a.map((q, j) => { const o = b[j % b.length]; return [q[0] + (o[0] - q[0]) * w, q[1] + (o[1] - q[1]) * w]; });
+      const fx = reduced ? 0 : Math.sin(now / 2300 + p.seed * 3) * r * .35, fy = reduced ? 0 : Math.cos(now / 2700 + p.seed * 2) * r * .35;
+      blobPath(ctx, shape, nx + fx, ny + fy, r);
+      // Some dots are inked rings (pale inside, like the avatar's limbs); the rest are solid ink.
+      if (p.ring && r > 2.2) {
+        ctx.fillStyle = paper; ctx.fill(); ctx.fillStyle = ink;
+        ctx.lineWidth = Math.max(1, r * .42); ctx.stroke();
+      } else ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  agents.forEach(a => a.frame(now, dt));
+  raf = agents.size ? requestAnimationFrame(loop) : 0;
+}
+
+function mountAgents(root = document) {
+  root.querySelectorAll('.agent').forEach(el => {
+    if (el._agent) return;
+    el._agent = new Agent(el);
+    agents.add(el._agent);
+  });
+  if (!raf) raf = requestAnimationFrame(loop);
+}
+
+mountAgents();
+const FRAG=`precision highp float;
+uniform vec2 R; uniform float T; uniform vec3 C1; uniform vec3 C2; uniform vec3 C3; uniform float L; uniform float BAL;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+// a soft glow: an oval that is round near its core and stretches out into a long soft band
+float glow(vec2 p,vec2 c,float r,float ang,float st){
+ vec2 d=p-c; float cs=cos(ang),sn=sin(ang); d=vec2(cs*d.x+sn*d.y,-sn*d.x+cs*d.y);
+ d.x/=r*st; d.y/=r; return exp(-dot(d,d)*.8);   // wider tail
+}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R; float a=R.x/R.y; vec2 p=vec2(uv.x*a,uv.y);
+ float t=T*.22;
+ vec3 base=vec3(.975,.975,.968);
+ // Shapes keep changing on their own slow clocks: a round glow stretches into a long oval,
+ // bends into a swoosh, splits into two lobes, then gathers back into a round glow.
+ float s1=.5+.5*sin(t*.9), s2=.5+.5*sin(t*.73+2.1), s3=.5+.5*sin(t*.61+4.2);   // shape clocks: a change every few seconds
+ // main glow (bends when s2 is high, so it reads as a curve rather than an oval)
+ // wanders up, down and sideways across the screen
+ vec2 c1=vec2(a*(.42+.24*sin(t*.5)+.08*sin(t*1.3+1.)), .45+.25*sin(t*.41+1.2)+.06*cos(t*1.1));
+ // mostly a wide band that bends into an arc and back (rarely fully round)
+ vec2 q1=p; q1.y-=(.10+.20*s2)*sin((p.x-c1.x)*2.2+t*.8);
+ float f1=glow(q1,c1,.30+.08*(1.-s1),-.3+.5*sin(t*.31),1.7+1.6*s1);
+ // second big glow: always a large soft field, turning and stretching
+ vec2 c2=vec2(a*(.62+.22*cos(t*.43+2.)), .55+.24*cos(t*.37+.4));
+ float f2=glow(p,c2,.32+.08*s3,.8+.9*cos(t*.29),1.6+1.2*(1.-s3));
+ // third: a big lobe that swells out of the main glow and folds back in (no small spots)
+ vec2 c3=c1+vec2(cos(t*.45),sin(t*.55))*(.12+.22*s3)*vec2(a*.5,1.);
+ float fs=glow(p,c3,.30+.08*s2,t*.2,1.+.8*s1)*.8;
+ // BAL changes how much room each colour gets: low = the first colour fills the shape with a small
+ // core of the second; high = the second spreads wide and the first is only a thin rim.
+ vec3 H=C1, K=C2;
+ // the whole page carries a faint tint of the first colour, so white is never flat
+ vec3 col=mix(base,H,.10);
+ col=mix(col,H,pow(f2,.75)*.62);   // soft, wide falloff: no visible edge
+ col=mix(col,H,pow(f1,.7)*.85);
+ // core colour sits off-centre inside the band and slides along it, so it never reads as a target
+ vec2 cc=c1+vec2(a*.12*sin(t*.7),.06*cos(t*.9));
+ vec2 qc=q1; float fc=glow(qc,cc,(.14+.06*s3)+.24*BAL,-.3+.5*sin(t*.31),1.5+1.2*s1)*smoothstep(.05,.5,f1);
+ col=mix(col,K,pow(fc,.9)*.85);
+ col=mix(col,K,pow(fs,.9)*(.3+.5*BAL));
+ float amt=clamp(max(max(f1,f2*.8),fs),0.,1.);
+ col+=vec3(.025)*L;
+ // still grain (no flicker), gathered in the colour and fading toward the white
+ float g=h(floor(gl_FragCoord.xy))-.5;
+ col+=g*(.025+.03*amt);   // fine grain over everything, a bit denser in the colour
+ gl_FragColor=vec4(col,1.);
+}`;
+const cv=document.getElementById('bg'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+if(gl){const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const u=k=>gl.getUniformLocation(pr,k),uR=u('R'),uT=u('T'),uC=[u('C1'),u('C2')],uL=u('L'),uB=u('BAL');
+const P={green:[128,206,150],sage:[170,210,160],leaf:[150,214,120],mint:[150,222,200],teal:[120,200,196],blue:[120,182,222],sky:[160,204,236],periwinkle:[150,168,230],yellow:[246,214,110],butter:[248,226,150],lemon:[236,222,96],orange:[242,150,90],apricot:[246,184,120],peach:[246,190,160],red:[236,120,110],coral:[240,140,120],rose:[236,160,168]};
+const PAIRS=[['green','blue'],['blue','butter'],['yellow','green'],['leaf','apricot'],['green','orange'],['orange','red'],['coral','yellow'],['red','butter'],['lemon','sky'],['yellow','blue'],['sky','mint'],['blue','green'],['mint','peach'],['teal','yellow'],['periwinkle','rose'],['rose','apricot'],['peach','sage'],['sage','periwinkle'],['apricot','teal']].map(p=>p.map(k=>P[k].map(v=>v/255)));
+const STEP=16,W=[.975,.975,.968],mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),ease=k=>k*k*(3-2*k),cur=[[...PAIRS[0][0]],[...PAIRS[0][1]]];
+const rs=()=>{cv.width=innerWidth*.6;cv.height=innerHeight*.6;gl.viewport(0,0,cv.width,cv.height)};rs();addEventListener('resize',rs);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();gl.uniform1f(uL,0);
+const frame=now=>{const s=still?0:(now-t0)/1000,n=Math.floor(s/STEP),k=ease(Math.min(1,Math.max(0,(s/STEP-n-.62)/.38))),A=PAIRS[n%PAIRS.length],B=PAIRS[(n+1)%PAIRS.length];
+for(let i=0;i<2;i++){const g=k<.5?mix(A[i],W,k*2):mix(W,B[i],(k-.5)*2);for(let j=0;j<3;j++)cur[i][j]+=(g[j]-cur[i][j])*.03;gl.uniform3f(uC[i],...cur[i])}
+gl.uniform1f(uB,still?.3:Math.min(1,Math.max(0,.5+.55*Math.sin(s*.19)+.25*Math.sin(s*.53+1.3))));
+gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,s+10);gl.drawArrays(gl.TRIANGLES,0,3);if(!still)requestAnimationFrame(frame)};
+requestAnimationFrame(frame)}
+}</script></body></html>
