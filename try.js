@@ -38,7 +38,20 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .worksheet { position: fixed; inset: 0; z-index: 80; display: grid; align-items: start; padding: 20px 20px 0;
   background: linear-gradient(180deg, #f1f0eb, #e9e8e1); font-family: Inter, -apple-system, sans-serif; color: #141412; }
 .worksheet[hidden] { display: none; }
-.worksheet .page { width: 100%; height: calc(100vh - 290px); background: #fff; border-radius: 18px; box-shadow: 0 30px 80px -40px rgba(40,44,36,.35), 0 0 0 1px rgba(20,20,18,.06);
+.worksheet .win { width: 100%; height: calc(100vh - 290px); display: flex; flex-direction: column; background: #fff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 30px 80px -36px rgba(40,44,36,.45), 0 0 0 1px rgba(20,20,18,.12); }
+.worksheet .chrome { display: flex; align-items: center; gap: 18px; height: 52px; padding: 0 16px; background: #f6f5f2; border-bottom: 1px solid rgba(20,20,18,.08); flex: none; }
+.worksheet .lights { display: flex; gap: 8px; }
+.worksheet .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: 0 0 0 .5px rgba(0,0,0,.15) inset; }
+.worksheet .lights i:nth-child(2) { background: #febc2e; } .worksheet .lights i:nth-child(3) { background: #28c840; }
+.worksheet .nav { display: flex; gap: 14px; color: rgba(20,20,18,.45); } .worksheet .nav.right { margin-left: auto; }
+.worksheet .nav svg, .worksheet .url svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.worksheet .url { flex: 0 1 520px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 7px; height: 34px; border-radius: 10px; background: rgba(20,20,18,.06); font-size: 14px; color: rgba(20,20,18,.75); }
+.worksheet .url svg { width: 13px; height: 13px; color: rgba(20,20,18,.45); }
+.worksheet .tabs { display: flex; gap: 2px; padding: 6px 10px 0; background: #ecebe7; border-bottom: 1px solid rgba(20,20,18,.08); flex: none; }
+.worksheet .tab { flex: 0 1 220px; padding: 8px 14px; font-size: 13px; color: rgba(20,20,18,.55); border-radius: 9px 9px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.worksheet .tab.on { background: #fff; color: #141412; }
+.worksheet .page { flex: 1; min-height: 0; background: #fff;
   padding: clamp(36px, 6vh, 72px) clamp(40px, 12vw, 220px); display: flex; flex-direction: column; gap: 18px; overflow: auto; }
 .worksheet .doc { font-size: 14px; color: rgba(20,20,18,.45); }
 .worksheet h3 { margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -.02em; }
@@ -64,9 +77,17 @@ document.body.append(coach);
 const sheet = document.createElement('div');
 sheet.className = 'worksheet';
 sheet.hidden = true;
-sheet.innerHTML = `<div class="page"><span class="doc">Notes</span><h3>This week</h3>
+// Looks like a browser window with a notes page open, so it feels like real work.
+sheet.innerHTML = `<div class="win"><div class="chrome">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <span class="nav"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+    <span class="url"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>notes.page/this-week</span>
+    <span class="nav right"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+  </div>
+  <div class="tabs"><span class="tab on">This week</span><span class="tab">Inbox</span><span class="tab">Reading list</span></div>
+  <div class="page"><span class="doc">Notes</span><h3>This week</h3>
   <ul class="todo" id="try-list"></ul>
-  <label class="entry"><span class="box"></span><input id="try-note" autocomplete="off" placeholder="Type something you want to do this week"><kbd>Enter ↵</kbd></label></div>`;
+  <label class="entry"><span class="box"></span><input id="try-note" autocomplete="off" placeholder="Type something you want to do this week"><kbd>Enter ↵</kbd></label></div></div>`;
 document.body.append(sheet);
 
 // ---------- Steps ----------
