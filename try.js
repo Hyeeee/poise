@@ -38,8 +38,13 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
   padding: 40px 48px; display: flex; flex-direction: column; gap: 14px; }
 .worksheet .doc { font-size: 14px; color: rgba(20,20,18,.45); }
 .worksheet h3 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
-.worksheet textarea { flex: 1; border: 0; resize: none; outline: none; font: 400 19px/1.6 Inter, -apple-system, sans-serif; color: #141412; background: none; }
-.worksheet textarea::placeholder { color: rgba(20,20,18,.35); }
+.worksheet .todo { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.worksheet .todo li, .worksheet .entry { display: flex; align-items: center; gap: 14px; font: 400 20px/1.4 Inter, -apple-system, sans-serif; }
+.worksheet .box { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(20,20,18,.3); flex: none; }
+.worksheet .entry { border-radius: 14px; padding: 12px 14px; margin: 0 -14px; background: #f4f3ee; box-shadow: 0 0 0 2px #7fae8e inset; }
+.worksheet .entry input { flex: 1; border: 0; outline: none; background: none; font: inherit; color: #141412; min-width: 0; }
+.worksheet .entry input::placeholder { color: rgba(20,20,18,.38); }
+.worksheet kbd { font: 500 13px Inter, -apple-system, sans-serif; color: rgba(20,20,18,.55); border: 1px solid rgba(20,20,18,.18); border-bottom-width: 2px; border-radius: 7px; padding: 4px 8px; background: #fff; }
 @media (prefers-reduced-motion: reduce) { .coach { transition: none; } }
 `;
 document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
@@ -55,8 +60,9 @@ document.body.append(coach);
 const sheet = document.createElement('div');
 sheet.className = 'worksheet';
 sheet.hidden = true;
-sheet.innerHTML = `<div class="page"><span class="doc">Notes</span><h3>Untitled note</h3>
-  <textarea id="try-note" placeholder="Type anything. A to-do list, a message to a friend, what you had for lunch."></textarea></div>`;
+sheet.innerHTML = `<div class="page"><span class="doc">Notes</span><h3>This week</h3>
+  <ul class="todo" id="try-list"></ul>
+  <label class="entry"><span class="box"></span><input id="try-note" autocomplete="off" placeholder="Type something you want to do this week"><kbd>Enter ↵</kbd></label></div>`;
 document.body.append(sheet);
 
 // ---------- Steps ----------
@@ -115,8 +121,12 @@ const STEPS = {
   },
   typing: {
     n: 2,
-    enter() { show({ n: 2, title: 'Type anything for a few seconds.', sub: 'The small window shows your posture while you work. The light bar stays white.', row: lampRow('Light is white') }); },
-    tick(now) { lamp(); if (now - since > 9000) go('drift'); },
+    enter() {
+      show({ n: 2, title: 'Write one thing you want to do this week.', sub: 'Type it in the note below and press Enter. Poise keeps watching from the small window.', row: lampRow('Light is white while you sit well') });
+      mark = 0;
+    },
+    // Moves on once something is written and Enter is pressed (or after 30 s, so nobody gets stuck).
+    tick(now) { lamp(); if (mark && now - mark > 1500) go('drift'); else if (!mark && now - since > 30000) go('drift'); },
   },
   drift: {
     n: 3,
@@ -160,6 +170,16 @@ const STEPS = {
   },
 };
 
+// Enter in the note: add it to the list as a to-do, then move on to the next step.
+$('try-note').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.isComposing) return;
+  e.preventDefault();
+  const v = e.target.value.trim(); if (!v) return;
+  const li = document.createElement('li'); li.innerHTML = '<span class="box"></span>'; li.append(v);
+  $('try-list').append(li); e.target.value = '';
+  if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); if (t) t.textContent = 'Nice. Keep sitting like this.'; if (u) u.textContent = 'Next, you will see what happens when you slouch.'; }
+});
+
 function lamp() {
   const l = $('try-lamp'); if (!l) return;
   const s = P.state(); l.dataset.s = s === 'red' ? 'red' : s === 'amber' ? 'amber' : 'white';
@@ -172,7 +192,7 @@ function go(id) {
 
 // Visitor left: put everything back the way it was for the next person.
 function reset() {
-  sheet.hidden = true; $('try-note').value = '';
+  sheet.hidden = true; $('try-note').value = ''; $('try-list').innerHTML = '';
   P.closePip();
   if (!$('report').hidden) $('report-break')?.click();
   if (P.screen() === 'break') P.setScreen('work');
