@@ -93,7 +93,7 @@ document.body.append(sheet);
 
 // ---------- Steps ----------
 // n = step number shown to the visitor (1 to 5).
-const TOTAL = 5;
+const TOTAL = 6;
 const dots = n => `<span class="dots">${Array.from({ length: TOTAL }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
 // Every step uses the same card in the same place: step label, title, one line, then one row
 // (a button, a countdown or the light) with the progress dots on the right.
@@ -101,7 +101,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   // In the middle of the screen, except while the note screen or the break is showing (then it sits on top).
   // Middle of the screen for each new instruction (also over the browser while you slouch, so it is noticed);
   // bottom left only while typing in the note, so the note and the mini window stay clear.
-  const mid = stepId !== 'inbreak' && (sheet.hidden || ['drift', 'back'].includes(stepId));
+  const mid = !['inbreak', 'inreport'].includes(stepId) && (sheet.hidden || ['drift', 'back'].includes(stepId));
   coach.classList.toggle('mid', mid);
   coach.classList.toggle('under', !sheet.hidden && !mid);
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
@@ -179,21 +179,39 @@ const STEPS = {
       lamp();
       const ok = P.state() === 'white' && !P.driftMs();
       const note = $('try-lampnote'); if (note) note.textContent = ok ? 'Back to white' : 'Sit up straight';
-      if (ok) { if (!mark) mark = now; if (now - mark > 1800) go('brk'); } else mark = 0;
+      if (ok) { if (!mark) mark = now; if (now - mark > 1800) go('report'); } else mark = 0;
     },
   },
-  brk: {
+  report: {
     n: 5,
     enter() {
       sheet.hidden = true; P.closePip();
-      show({ n: 5, title: 'Last one. Take a break.', sub: 'When a focus session ends, Poise moves you a little. Stretch, breathe or play a short game.', row: `<button id="try-break">Try Break mode</button>` });
+      show({ n: 5, title: 'Now end the session.', sub: 'Poise kept track of how you sat. Press End session to see your report.', row: `<button id="try-end">End session</button>` });
+      $('try-end').onclick = () => { go('inreport'); P.endSession(); };
+    },
+    tick() {},
+  },
+  inreport: {
+    n: 5,
+    // The report card explains itself; the guide steps out of the way until it closes.
+    enter() { coach.style.display = 'none'; },
+    tick(now) {
+      if (now - since < 800 || !$('report').hidden) return;
+      go(P.screen() === 'break' ? 'inbreak' : 'brk');
+    },
+  },
+  brk: {
+    n: 6,
+    enter() {
+      sheet.hidden = true; P.closePip();
+      show({ n: 6, title: 'Last one. Take a break.', sub: 'When a focus session ends, Poise moves you a little. Stretch, breathe or play a short game.', row: `<button id="try-break">Try Break mode</button>` });
       $('try-break').onclick = () => { P.breakTourAgain(); P.setScreen('break'); go('inbreak'); };
     },
     tick() {},
   },
   inbreak: {
-    n: 5,
-    enter() { show({ n: 5, title: 'Follow along.', sub: 'Tap End break whenever you are done.' }); },
+    n: 6,
+    enter() { show({ n: 6, title: 'Follow along.', sub: 'Tap End break whenever you are done.' }); },
     tick(now) { if (now - since > 1500 && P.screen() === 'work' && $('report').hidden) go('done'); },
   },
   done: {
@@ -219,6 +237,7 @@ function lamp() {
 
 function go(id) {
   stepId = id; step = STEPS[id]; since = performance.now(); mark = 0;
+  coach.style.display = '';
   step.enter();
 }
 

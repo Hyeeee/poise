@@ -1401,6 +1401,8 @@ async function endSession(reason) {
   else if (choice === 'new') {
     setScreen('work');
     if (hasRef()) { posture.reset(); timerRunning = true; timerLast = performance.now(); renderPause(); }
+  } else if (DEMO) {
+    setScreen('work');   // the walkthrough never leaves the studio
   } else {
     reel.stop(); stopBreathe(); stop(); closeThread();
     $('studio').hidden = true; $('welcome').hidden = false;
