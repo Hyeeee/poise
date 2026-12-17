@@ -508,7 +508,7 @@ function sensorShift() {
 //     it blends from yellow to red over another 6 s.
 //  4. Back in position for 1 s → green for a moment, then white again.
 const GRACE_MS = () => strongDelay();                  // exactly the delay the person chose (3, 5 or 10 s)
-const FADE_MS = 2000, SETTLE_MS = 1000;
+const FADE_MS = 2000, SETTLE_MS = 300;   // wait only 0.3 s after you sit back before the light returns to white
 const RED_AFTER_MS = () => Math.max(8000, strongDelay() * 2);   // red comes later for gentler settings
 const WHITE = [140, 140, 130], PALE = [255, 205, 60], YELLOW = [255, 130, 0], RED = [255, 0, 0];
 // Screen versions of the same steps: neutral → pale yellow → warm yellow → soft red.
