@@ -37,7 +37,7 @@ body.demo-report .report-actions { display: none !important; }
 @keyframes ring-pulse { 50% { box-shadow: 0 0 0 10px rgba(224,103,92,.6), 0 0 48px 22px rgba(224,103,92,.3); } }
 @media (prefers-reduced-motion: reduce) { .pip-ring { animation: none; } }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
-.coach.mid.over { top: calc(50% + 70px); }
+.coach.mid.over { top: calc(50% + 120px); }
 .coach.brkpos { top: 24px; left: calc((100vw - min(500px, 40vw) - 40px) / 2); width: min(460px, calc(60vw - 80px)); }
 .coach.focusleft { left: 72px; top: 50%; transform: translateY(-50%); }   /* slouch steps over the browser: left, away from the mini window */
 .coach.side { left: auto; right: 24px; top: 40%; transform: translateY(-50%); width: min(420px, calc(100vw - 48px)); }   /* over the browser: a little lower, so the note's input stays visible */
@@ -100,12 +100,13 @@ body.demo-report .report-actions { display: none !important; }
 .worksheet .item em, .worksheet .item small { grid-column: 1 / -1; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .worksheet .item small { color: rgba(0,0,0,.5); font-size: 13px; }
 .worksheet .item.on { background: #4f7fd9; color: #fff; } .worksheet .item.on .when, .worksheet .item.on small { color: rgba(255,255,255,.8); }
-.worksheet .msg { padding: 28px clamp(28px, 4vw, 56px); max-width: 760px; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
-.worksheet .msg h3 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+/* keep the email compact at the top, so the guide in the middle never covers the reply box */
+.worksheet .msg { gap: 12px !important; padding: 20px clamp(28px, 4vw, 56px); max-width: 760px; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+.worksheet .msg h3 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
 .worksheet .from { display: flex; gap: 12px; align-items: center; margin: 0; font-size: 14px; color: rgba(0,0,0,.55); line-height: 1.35; }
 .worksheet .from b { color: #141412; font-weight: 600; }
 .worksheet .from i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #e7b45b; color: #fff; font: 600 16px -apple-system, Inter, sans-serif; font-style: normal; }
-.worksheet .body { margin: 0; font-size: 18px; line-height: 1.55; }
+.worksheet .body { margin: 0; font-size: 16px; line-height: 1.55; }
 .worksheet .reply { display: flex; gap: 10px; align-items: flex-end; padding: 12px; border-radius: 14px; background: #f4f3ee; box-shadow: 0 0 0 2px #7fae8e inset; }
 .worksheet .reply textarea { flex: 1; resize: none; border: 0; outline: none; background: none; font: 400 17px/1.45 -apple-system, Inter, sans-serif; color: #141412; padding: 6px 4px; }
 .worksheet .reply textarea::placeholder { color: rgba(0,0,0,.38); }
@@ -171,9 +172,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('mid', mid);
   coach.classList.toggle('under', !sheet.hidden && !mid);
   coach.classList.toggle('over', !sheet.hidden);
-  coach.classList.toggle('side', stepId === 'typing');
   coach.classList.toggle('brkpos', stepId === 'inbreak');
-  coach.classList.toggle('focusleft', ['drift', 'back'].includes(stepId));
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
