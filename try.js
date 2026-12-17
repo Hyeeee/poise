@@ -13,7 +13,7 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .coach { position: fixed; z-index: 90; left: 50%; transform: translateX(-50%); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #141412;
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -28px rgba(60,66,52,.45); transition: opacity .35s; }
-.coach { top: 24px; width: min(760px, calc(100vw - 48px)); border-radius: 30px; padding: 26px 32px; }
+.coach { top: 24px; width: min(540px, calc(100vw - 48px)); border-radius: 30px; padding: 34px 36px 36px; }
 .coach { overflow: visible !important; }
 /* Session report: the card moves up and gets a little smaller so the guide fits under it. */
 body.demo-report .report { align-items: center; padding-bottom: 250px; }
@@ -25,25 +25,32 @@ body.demo-report .report-actions { display: none !important; }
 @keyframes ring-pulse { 50% { box-shadow: 0 0 0 10px rgba(224,103,92,.6), 0 0 48px 22px rgba(224,103,92,.3); } }
 @media (prefers-reduced-motion: reduce) { .pip-ring { animation: none; } }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
+.coach.mid.over { top: calc(50% + 70px); }   /* over the browser: a little lower, so the note's input stays visible */
 /* While the browser screen is open the guide floats over it at the bottom left, so the mini window (bottom right) stays clear. */
 .coach.under { top: auto; bottom: 24px; left: 24px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 70px -24px rgba(40,44,36,.5), 0 0 0 1px rgba(20,20,18,.06); transform: none; width: min(760px, calc(100vw - 440px)); min-width: min(560px, calc(100vw - 40px)); }
 .coach.pop { animation: coach-in .5s cubic-bezier(.22,.7,.2,1); }
 @keyframes coach-in { from { opacity: 0; scale: .96; } to { opacity: 1; scale: 1; } }   /* steps without the note screen sit in the middle */
-.coach .step { font-size: 14px; color: rgba(20,20,18,.5); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+.coach .top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; }
+.coach .step { font-size: 14px; color: rgba(20,20,18,.5); margin: 0; font-variant-numeric: tabular-nums; }
 .coach h2 { margin: 0; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; font-size: 32px; }
-.coach .sub { margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: rgba(20,20,18,.62); }
-.coach .row { display: flex; align-items: center; gap: 14px; margin-top: 18px; min-height: 48px; }
-.coach .row button { font: 500 17px/1 Inter, -apple-system, sans-serif !important; border: 0 !important; border-radius: 999px !important; padding: 15px 28px !important; height: auto !important; min-height: 48px; width: auto !important; background: #141412 !important; color: #fbfbf9 !important; cursor: pointer; box-shadow: none !important; }
+.coach .sub { margin: 10px 0 0; font-size: 17px; line-height: 1.45; color: rgba(20,20,18,.62); }
+.coach .row { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; min-height: 48px; }
+.coach .row .meter { flex-basis: 100%; order: 2; }
+.coach .row button { font: 500 17px/1 Inter, -apple-system, sans-serif !important; border: 0 !important; border-radius: 999px !important; padding: 18px 28px !important; height: auto !important; min-height: 58px; width: 100% !important; font-size: 18px !important; background: #141412 !important; color: #fbfbf9 !important; cursor: pointer; box-shadow: none !important; }
 .coach .row button:disabled { opacity: .5; }
 .coach button:focus-visible { outline: 3px solid #7fae8e; outline-offset: 3px; }
 .coach .count { font-size: 40px; font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .coach .meter { flex: 1; height: 6px; border-radius: 99px; background: rgba(20,20,18,.1); overflow: hidden; }
 .coach .meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #e9e6dc, #c97b6c); transition: width .2s linear; }
+.coach .hand { position: absolute; right: 22%; bottom: -18px; width: 34px; height: 34px; pointer-events: none; animation: tap 1.6s ease-in-out infinite; }
+.coach .hand svg { width: 100%; height: 100%; fill: #fff; stroke: #141412; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
+@keyframes tap { 0%, 100% { transform: translate(18px, 16px); } 45% { transform: translate(0, 0); } 55% { transform: translate(0, 0) scale(.86); } 65% { transform: translate(0, 0); } }
+@media (prefers-reduced-motion: reduce) { .coach .hand { animation: none; } }
 .coach .lamp { width: 22px; height: 22px; border-radius: 50%; flex: none; background: #f3f1ea; box-shadow: 0 0 0 1px rgba(20,20,18,.12) inset, 0 0 18px 2px rgba(243,241,234,.9); transition: background .4s, box-shadow .4s; }
 .coach .lamp[data-s="amber"] { background: #e8b458; box-shadow: 0 0 0 1px rgba(20,20,18,.1) inset, 0 0 20px 3px rgba(232,180,88,.7); }
 .coach .lamp[data-s="red"] { background: #d9645a; box-shadow: 0 0 0 1px rgba(20,20,18,.1) inset, 0 0 22px 4px rgba(217,100,90,.7); }
 .coach .lampnote { font-size: 15px; color: rgba(20,20,18,.6); }
-.coach .dots { display: flex; gap: 6px; margin-left: auto; }
+.coach .dots { display: flex; gap: 6px; }
 .coach .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(20,20,18,.15); }
 .coach .dots i.on { background: #141412; }
 .worksheet { position: fixed; inset: 0; z-index: 80; display: flex; padding: 0;
@@ -129,10 +136,13 @@ function show({ n = 0, title, sub = '', row = '' }) {
   const mid = !['inbreak', 'inreport'].includes(stepId);   // every guide sits in the middle of the screen
   coach.classList.toggle('mid', mid);
   coach.classList.toggle('under', !sheet.hidden && !mid);
+  coach.classList.toggle('over', !sheet.hidden);
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
-  coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p>${row || n ? `<div class="row">${row}${n ? dots(n) : ''}</div>` : ''}`;
+  // A pointer taps the button, so it is obvious what to press.
+  const hand = /<button/.test(row) ? '<span class="hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.7L9.5 18z"/></svg></span>' : '';
+  coach.innerHTML = `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p>${n ? dots(n) : ''}</div><h2>${title}</h2><p class="sub">${sub}</p>${row ? `<div class="row">${row}${hand}</div>` : ''}`;
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
 
@@ -188,7 +198,7 @@ const STEPS = {
   },
   drift: {
     n: 3,
-    enter() { show({ n: 3, title: 'Now slouch or lean in, and hold it.', sub: 'Hold it for about 5 seconds. Watch the glowing small window and the light bar.', row: `${lampRow('')}<span class="meter"><i id="try-meter"></i></span>` }); mark = 0; },
+    enter() { show({ n: 3, title: 'Slouch or lean in, and hold it.', sub: 'Hold it for about 5 seconds. Watch the glowing small window and the light bar.', row: `${lampRow('')}<span class="meter"><i id="try-meter"></i></span>` }); mark = 0; },
     tick(now) {
       lamp();
       const d = P.driftMs(), m = $('try-meter');
