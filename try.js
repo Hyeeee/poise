@@ -16,16 +16,21 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .coach { top: 24px; width: min(540px, calc(100vw - 48px)); border-radius: 30px; padding: 34px 36px 36px; }
 .coach { overflow: visible !important; }
 /* Session report: the card moves up and gets a little smaller so the guide fits under it. */
-body.demo-report .report { align-items: center; padding-bottom: 250px; }
-body.demo-report .report-card { zoom: .84; }
+body.demo-report .report { place-items: center; justify-content: center; padding: 16px 16px 200px; }
+body.demo-report .report-card { zoom: min(1.05, calc((100vh - 250px) / 620px)); }
+.coach.low { padding: 22px 28px; } .coach.low .sub { display: none; } .coach.low .row { margin-top: 14px; } .coach.low h2 { font-size: 24px; }
+.coach.low { width: min(460px, calc(100vw - 48px)); }
 body.demo-report .report-actions { display: none !important; }
 .coach.low { top: auto; bottom: 20px; transform: translateX(-50%); }
 .pip-ring { position: fixed; z-index: 95; pointer-events: none; border-radius: 14px;
   box-shadow: 0 0 0 6px rgba(224,103,92,.95), 0 0 34px 14px rgba(224,103,92,.55); animation: ring-pulse 1.1s ease-in-out infinite; }
+.pip-ring[data-mode="calm"] { box-shadow: 0 0 0 6px rgba(127,174,142,.95), 0 0 34px 14px rgba(127,174,142,.55); animation-name: ring-calm; }
+@keyframes ring-calm { 50% { box-shadow: 0 0 0 10px rgba(127,174,142,.6), 0 0 48px 22px rgba(127,174,142,.3); } }
 @keyframes ring-pulse { 50% { box-shadow: 0 0 0 10px rgba(224,103,92,.6), 0 0 48px 22px rgba(224,103,92,.3); } }
 @media (prefers-reduced-motion: reduce) { .pip-ring { animation: none; } }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
-.coach.mid.over { top: calc(50% + 70px); }   /* over the browser: a little lower, so the note's input stays visible */
+.coach.mid.over { top: calc(50% + 70px); }
+.coach.side { left: auto; right: 24px; top: 40%; transform: translateY(-50%); width: min(420px, calc(100vw - 48px)); }   /* over the browser: a little lower, so the note's input stays visible */
 /* While the browser screen is open the guide floats over it at the bottom left, so the mini window (bottom right) stays clear. */
 .coach.under { top: auto; bottom: 24px; left: 24px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 70px -24px rgba(40,44,36,.5), 0 0 0 1px rgba(20,20,18,.06); transform: none; width: min(760px, calc(100vw - 440px)); min-width: min(560px, calc(100vw - 40px)); }
 .coach.pop { animation: coach-in .5s cubic-bezier(.22,.7,.2,1); }
@@ -77,17 +82,24 @@ body.demo-report .report-actions { display: none !important; }
 .worksheet .tab.on { background: #f6f5f4; color: rgba(0,0,0,.88); }
 .worksheet .tab.on em { opacity: 1; }
 .worksheet .tab.on::before, .worksheet .tab.on + .tab::before { display: none; }
-.worksheet .page { flex: 1; min-height: 0; background: #fff;
-  padding: 22px clamp(40px, 12vw, 220px) 300px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
-.worksheet .doc { font-size: 14px; color: rgba(20,20,18,.45); }
-.worksheet h3 { margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -.02em; }
-.worksheet .todo { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
-.worksheet .todo li, .worksheet .entry { display: flex; align-items: center; gap: 14px; font: 400 22px/1.4 Inter, -apple-system, sans-serif; }
-.worksheet .box { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(20,20,18,.3); flex: none; }
-.worksheet .entry { border-radius: 14px; padding: 12px 14px; margin: 0 -14px; background: #f4f3ee; box-shadow: 0 0 0 2px #7fae8e inset; }
-.worksheet .entry input { flex: 1; border: 0; outline: none; background: none; font: inherit; color: #141412; min-width: 0; }
-.worksheet .entry input::placeholder { color: rgba(20,20,18,.38); }
-.worksheet kbd { font: 500 13px Inter, -apple-system, sans-serif; color: rgba(20,20,18,.55); border: 1px solid rgba(20,20,18,.18); border-bottom-width: 2px; border-radius: 7px; padding: 4px 8px; background: #fff; }
+.worksheet .mail { flex: 1; min-height: 0; display: grid; grid-template-columns: 300px minmax(0, 1fr); background: #fff; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif; color: #141412; }
+.worksheet .list { border-right: 1px solid rgba(0,0,0,.08); background: #fafaf8; padding: 10px; display: grid; align-content: start; gap: 4px; }
+.worksheet .item { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 12px 14px; border-radius: 10px; font-size: 14px; }
+.worksheet .item b { font-weight: 600; } .worksheet .item .when { font-size: 12px; color: rgba(0,0,0,.45); }
+.worksheet .item em, .worksheet .item small { grid-column: 1 / -1; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.worksheet .item small { color: rgba(0,0,0,.5); font-size: 13px; }
+.worksheet .item.on { background: #4f7fd9; color: #fff; } .worksheet .item.on .when, .worksheet .item.on small { color: rgba(255,255,255,.8); }
+.worksheet .msg { padding: 28px clamp(28px, 4vw, 56px); max-width: 760px; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+.worksheet .msg h3 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+.worksheet .from { display: flex; gap: 12px; align-items: center; margin: 0; font-size: 14px; color: rgba(0,0,0,.55); line-height: 1.35; }
+.worksheet .from b { color: #141412; font-weight: 600; }
+.worksheet .from i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #e7b45b; color: #fff; font: 600 16px -apple-system, Inter, sans-serif; font-style: normal; }
+.worksheet .body { margin: 0; font-size: 18px; line-height: 1.55; }
+.worksheet .reply { display: flex; gap: 10px; align-items: flex-end; padding: 12px; border-radius: 14px; background: #f4f3ee; box-shadow: 0 0 0 2px #7fae8e inset; }
+.worksheet .reply textarea { flex: 1; resize: none; border: 0; outline: none; background: none; font: 400 17px/1.45 -apple-system, Inter, sans-serif; color: #141412; padding: 6px 4px; }
+.worksheet .reply textarea::placeholder { color: rgba(0,0,0,.38); }
+.worksheet .reply button { flex: none; height: auto !important; min-height: 40px; width: auto !important; border: 0 !important; border-radius: 999px !important; padding: 10px 22px !important; background: #4f7fd9; color: #fff; font: 600 15px -apple-system, Inter, sans-serif; cursor: pointer; }
+.worksheet .sent { align-self: flex-end; max-width: 80%; padding: 10px 16px; border-radius: 16px 16px 4px 16px; background: #4f7fd9; color: #fff; font-size: 16px; }
 @media (prefers-reduced-motion: reduce) { .coach { transition: none; } .coach.pop { animation: none; } }
 `;
 document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
@@ -103,24 +115,35 @@ document.body.append(coach);
 const sheet = document.createElement('div');
 sheet.className = 'worksheet';
 sheet.hidden = true;
-// Looks like a browser window with a notes page open, so it feels like real work.
+// Looks like a browser window with a mail inbox open, so it feels like real work.
 const fav = (c, l) => `<i class="fav" style="background:${c}">${l}</i>`;
 const ic = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 sheet.innerHTML = `<div class="win"><div class="chrome">
     <span class="lights"><i></i><i></i><i></i></span>
     <span class="nav">${ic('M4 5.5h16v13H4zM9.5 5.5v13')}</span>
     <span class="nav">${ic('M14.5 6 8.5 12l6 6')}${ic('M9.5 6l6 6-6 6')}</span>
-    <span class="url">${fav('#7fae8e', '✓')}<span>notes.page/this-week</span><span class="reload">${ic('M18.5 12a6.5 6.5 0 1 1-2-4.7M18.5 4.5v3.3h-3.3')}</span></span>
+    <span class="url">${fav('#4f7fd9', 'M')}<span>mail.page/inbox</span><span class="reload">${ic('M18.5 12a6.5 6.5 0 1 1-2-4.7M18.5 4.5v3.3h-3.3')}</span></span>
     <span class="nav right">${ic('M12 3.5v11M8 7.5l4-4 4 4M6.5 11H5.5v9h13v-9h-1')}${ic('M12 5.5v13M5.5 12h13')}${ic('M4.5 7.5h11v11h-11zM8.5 4.5h11v11')}</span>
   </div>
   <div class="tabs">
-    <span class="tab on">${fav('#7fae8e', '✓')}<b>This week</b><em>×</em></span>
-    <span class="tab">${fav('#4f7fd9', 'M')}<b>Inbox (3) · Mail</b><em>×</em></span>
+    <span class="tab">${fav('#7fae8e', '✓')}<b>This week · Notes</b><em>×</em></span>
+    <span class="tab on">${fav('#4f7fd9', 'M')}<b>Inbox (3) · Mail</b><em>×</em></span>
     <span class="tab">${fav('#c4553c', 'R')}<b>Reading list</b><em>×</em></span>
   </div>
-  <div class="page"><span class="doc">Notes</span><h3>This week</h3>
-  <label class="entry"><span class="box"></span><input id="try-note" autocomplete="off" placeholder="Type something you want to do this week"><kbd>Enter ↵</kbd></label>
-  <ul class="todo" id="try-list"></ul></div></div>`;
+  <div class="mail">
+    <aside class="list">
+      <div class="item on"><b>Jamie Park</b><span class="when">2:14 PM</span><em>Open studio on Friday?</em><small>Are you coming to the open studio…</small></div>
+      <div class="item"><b>Library</b><span class="when">11:02 AM</span><em>Your book is ready</em><small>The book you reserved is waiting at…</small></div>
+      <div class="item"><b>Design club</b><span class="when">Yesterday</span><em>Next meetup</em><small>We are meeting again next Tuesday…</small></div>
+    </aside>
+    <article class="msg">
+      <h3>Open studio on Friday?</h3>
+      <p class="from"><i>J</i><span><b>Jamie Park</b><br>to me · 2:14 PM</span></p>
+      <p class="body">Hey! Are you coming to the open studio on Friday? Let me know so I can save you a seat.</p>
+      <div id="try-sent" class="sent" hidden></div>
+      <div class="reply" id="try-reply"><textarea id="try-note" rows="2" placeholder="Write a one line reply to Jamie"></textarea><button id="try-send" type="button">Send</button></div>
+    </article>
+  </div></div>`;
 document.body.append(sheet);
 
 // ---------- Steps ----------
@@ -137,6 +160,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('mid', mid);
   coach.classList.toggle('under', !sheet.hidden && !mid);
   coach.classList.toggle('over', !sheet.hidden);
+  coach.classList.toggle('side', stepId === 'typing');
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
@@ -190,7 +214,7 @@ const STEPS = {
   typing: {
     n: 2,
     enter() {
-      show({ n: 2, title: 'Write one thing you want to do this week.', sub: 'Type it in the note and press Enter. Poise keeps watching from the small window.', row: lampRow('Light is white while you sit well') });
+      show({ n: 2, title: 'Reply to Jamie’s email.', sub: 'Write one line and press Send. While you work, the glowing small window keeps an eye on your posture.', row: lampRow('Light is white while you sit well') });
       mark = 0;
     },
     // Moves on once something is written and Enter is pressed (or after 30 s, so nobody gets stuck).
@@ -260,15 +284,14 @@ const STEPS = {
   },
 };
 
-// Enter in the note: add it to the list as a to-do, then move on to the next step.
-$('try-note').addEventListener('keydown', e => {
-  if (e.key !== 'Enter' || e.isComposing) return;
-  e.preventDefault();
-  const v = e.target.value.trim(); if (!v) return;
-  const li = document.createElement('li'); li.innerHTML = '<span class="box"></span>'; li.append(v);
-  $('try-list').prepend(li); e.target.value = '';
-  if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); if (t) t.textContent = 'Nice. Keep sitting like this.'; if (u) u.textContent = 'Next, you will see what happens when you slouch.'; }
-});
+// Send the reply (Enter or the Send button): it shows as sent, then the walkthrough moves on.
+function sendReply() {
+  const box = $('try-note'), v = box.value.trim(); if (!v) { box.focus(); return; }
+  $('try-sent').textContent = v; $('try-sent').hidden = false; $('try-reply').hidden = true; box.value = '';
+  if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); if (t) t.textContent = 'Sent. Keep sitting like this.'; if (u) u.textContent = 'Next, you will see what happens when you slouch.'; }
+}
+$('try-note').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendReply(); } });
+$('try-send').onclick = sendReply;
 
 // Glow around the mini window while the visitor slouches, so they know where to look.
 // The mini window floats above this page, so the glow is a ring drawn on this page just outside
@@ -277,7 +300,7 @@ const ring = document.createElement('div');
 ring.className = 'pip-ring'; ring.hidden = true;
 document.body.append(ring);
 let glowOn = false;
-function pipGlow(on) { glowOn = on; if (!on) ring.hidden = true; }
+function pipGlow(mode) { glowOn = !!mode; ring.dataset.mode = mode || ''; if (!mode) ring.hidden = true; }
 function placeRing() {
   const r = glowOn && P.pipRect?.();
   if (!r) { ring.hidden = true; return; }
@@ -294,14 +317,14 @@ function lamp() {
 
 function go(id) {
   stepId = id; step = STEPS[id]; since = performance.now(); mark = 0;
-  pipGlow(id === 'drift' || id === 'back');
+  pipGlow(['typing', 'drift', 'back'].includes(id) ? (id === 'typing' ? 'calm' : 'alert') : false);
   coach.style.display = ''; document.body.classList.remove('demo-report');
   step.enter();
 }
 
 // Visitor left: put everything back the way it was for the next person.
 function reset() {
-  sheet.hidden = true; $('try-note').value = ''; $('try-list').innerHTML = '';
+  sheet.hidden = true; $('try-note').value = ''; $('try-sent').hidden = true; $('try-reply').hidden = false;
   P.closePip();
   if (!$('report').hidden) $('report-break')?.click();
   if (P.screen() === 'break') P.setScreen('work');
