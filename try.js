@@ -205,7 +205,7 @@ const STEPS = {
     enter() {
       sheet.hidden = true; P.closePip();
       show({ n: 6, title: 'Last one. Take a break.', sub: 'When a focus session ends, Poise moves you a little. Stretch, breathe or play a short game.', row: `<button id="try-break">Try Break mode</button>` });
-      $('try-break').onclick = () => { P.breakTourAgain(); P.setScreen('break'); go('inbreak'); };
+      $('try-break').onclick = () => { P.setScreen('break'); go('inbreak'); };
     },
     tick() {},
   },

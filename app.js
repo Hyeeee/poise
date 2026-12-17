@@ -951,6 +951,7 @@ function setScreen(next) {
   if (next === 'break') {
     timerRunning = false; renderPause();
     if (breakToured === null) breakToured = !ALWAYS_ONBOARD && !!store.state.breakToured;
+    if (DEMO) breakToured = true;   // the walkthrough has its own guide, so no break tour
     if (!breakToured) {
       breakToured = true; store.update(st => { st.breakToured = true; });
       setTimeout(() => startTour(() => { if (screen === 'break') startBreakStyle(brk); }, brk.style), 400);
