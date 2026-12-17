@@ -14,6 +14,8 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -28px rgba(60,66,52,.45); transition: opacity .35s; }
 .coach { top: 24px; width: min(760px, calc(100vw - 48px)); border-radius: 30px; padding: 26px 32px; }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
+/* While the note screen is open the guide sits under it, on the left, so the mini window (bottom right) stays clear. */
+.coach.under { top: auto; bottom: 20px; left: 20px; transform: none; width: min(760px, calc(100vw - 440px)); min-width: min(560px, calc(100vw - 40px)); }
 .coach.pop { animation: coach-in .5s cubic-bezier(.22,.7,.2,1); }
 @keyframes coach-in { from { opacity: 0; scale: .96; } to { opacity: 1; scale: 1; } }   /* steps without the note screen sit in the middle */
 .coach .step { font-size: 14px; color: rgba(20,20,18,.5); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
@@ -33,15 +35,15 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .coach .dots { display: flex; gap: 6px; margin-left: auto; }
 .coach .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(20,20,18,.15); }
 .coach .dots i.on { background: #141412; }
-.worksheet { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 270px 24px 32px;
+.worksheet { position: fixed; inset: 0; z-index: 80; display: grid; align-items: start; padding: 20px 20px 0;
   background: linear-gradient(180deg, #f1f0eb, #e9e8e1); font-family: Inter, -apple-system, sans-serif; color: #141412; }
 .worksheet[hidden] { display: none; }
-.worksheet .page { width: min(760px, 100%); height: min(calc(100vh - 310px), 600px); background: #fff; border-radius: 18px; box-shadow: 0 30px 80px -40px rgba(40,44,36,.35), 0 0 0 1px rgba(20,20,18,.06);
-  padding: 40px 48px; display: flex; flex-direction: column; gap: 14px; }
+.worksheet .page { width: 100%; height: calc(100vh - 290px); background: #fff; border-radius: 18px; box-shadow: 0 30px 80px -40px rgba(40,44,36,.35), 0 0 0 1px rgba(20,20,18,.06);
+  padding: clamp(36px, 6vh, 72px) clamp(40px, 12vw, 220px); display: flex; flex-direction: column; gap: 18px; overflow: auto; }
 .worksheet .doc { font-size: 14px; color: rgba(20,20,18,.45); }
-.worksheet h3 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+.worksheet h3 { margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -.02em; }
 .worksheet .todo { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
-.worksheet .todo li, .worksheet .entry { display: flex; align-items: center; gap: 14px; font: 400 20px/1.4 Inter, -apple-system, sans-serif; }
+.worksheet .todo li, .worksheet .entry { display: flex; align-items: center; gap: 14px; font: 400 22px/1.4 Inter, -apple-system, sans-serif; }
 .worksheet .box { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(20,20,18,.3); flex: none; }
 .worksheet .entry { border-radius: 14px; padding: 12px 14px; margin: 0 -14px; background: #f4f3ee; box-shadow: 0 0 0 2px #7fae8e inset; }
 .worksheet .entry input { flex: 1; border: 0; outline: none; background: none; font: inherit; color: #141412; min-width: 0; }
@@ -76,6 +78,7 @@ const dots = n => `<span class="dots">${Array.from({ length: TOTAL }, (_, i) => 
 function show({ n = 0, title, sub = '', row = '' }) {
   // In the middle of the screen, except while the note screen or the break is showing (then it sits on top).
   coach.classList.toggle('mid', sheet.hidden && !['inbreak'].includes(stepId));
+  coach.classList.toggle('under', !sheet.hidden);
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p><div class="row">${row}${dots(n)}</div>`;
 }
@@ -125,7 +128,7 @@ const STEPS = {
   typing: {
     n: 2,
     enter() {
-      show({ n: 2, title: 'Write one thing you want to do this week.', sub: 'Type it in the note below and press Enter. Poise keeps watching from the small window.', row: lampRow('Light is white while you sit well') });
+      show({ n: 2, title: 'Write one thing you want to do this week.', sub: 'Type it in the note above and press Enter. Poise keeps watching from the small window.', row: lampRow('Light is white while you sit well') });
       mark = 0;
     },
     // Moves on once something is written and Enter is pressed (or after 30 s, so nobody gets stuck).
