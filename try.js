@@ -13,9 +13,10 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -28px rgba(60,66,52,.45); transition: opacity .35s; }
 .coach { top: 24px; width: min(760px, calc(100vw - 48px)); border-radius: 30px; padding: 26px 32px; }
+.coach { overflow: visible !important; }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
-/* While the note screen is open the guide sits under it, on the left, so the mini window (bottom right) stays clear. */
-.coach.under { top: auto; bottom: 20px; left: 20px; transform: none; width: min(760px, calc(100vw - 440px)); min-width: min(560px, calc(100vw - 40px)); }
+/* While the browser screen is open the guide floats over it at the bottom left, so the mini window (bottom right) stays clear. */
+.coach.under { top: auto; bottom: 24px; left: 24px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 70px -24px rgba(40,44,36,.5), 0 0 0 1px rgba(20,20,18,.06); transform: none; width: min(760px, calc(100vw - 440px)); min-width: min(560px, calc(100vw - 40px)); }
 .coach.pop { animation: coach-in .5s cubic-bezier(.22,.7,.2,1); }
 @keyframes coach-in { from { opacity: 0; scale: .96; } to { opacity: 1; scale: 1; } }   /* steps without the note screen sit in the middle */
 .coach .step { font-size: 14px; color: rgba(20,20,18,.5); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
@@ -35,11 +36,10 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .coach .dots { display: flex; gap: 6px; margin-left: auto; }
 .coach .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(20,20,18,.15); }
 .coach .dots i.on { background: #141412; }
-.worksheet { position: fixed; inset: 0; z-index: 80; display: grid; align-items: start; padding: 20px 20px 0;
+.worksheet { position: fixed; inset: 0; z-index: 80; display: flex; padding: 0;
   background: linear-gradient(180deg, #f1f0eb, #e9e8e1); font-family: Inter, -apple-system, sans-serif; color: #141412; }
 .worksheet[hidden] { display: none; }
-.worksheet .win { width: 100%; height: calc(100vh - 290px); display: flex; flex-direction: column; background: #fff; border-radius: 14px; overflow: hidden;
-  box-shadow: 0 30px 80px -36px rgba(40,44,36,.45), 0 0 0 1px rgba(20,20,18,.12); }
+.worksheet .win { width: 100%; height: 100%; display: flex; flex-direction: column; background: #fff; overflow: hidden; }
 .worksheet .chrome { display: flex; align-items: center; gap: 18px; height: 52px; padding: 0 16px; background: #f6f5f2; border-bottom: 1px solid rgba(20,20,18,.08); flex: none; }
 .worksheet .lights { display: flex; gap: 8px; }
 .worksheet .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: 0 0 0 .5px rgba(0,0,0,.15) inset; }
@@ -49,10 +49,10 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .worksheet .url { flex: 0 1 520px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 7px; height: 34px; border-radius: 10px; background: rgba(20,20,18,.06); font-size: 14px; color: rgba(20,20,18,.75); }
 .worksheet .url svg { width: 13px; height: 13px; color: rgba(20,20,18,.45); }
 .worksheet .tabs { display: flex; gap: 2px; padding: 6px 10px 0; background: #ecebe7; border-bottom: 1px solid rgba(20,20,18,.08); flex: none; }
-.worksheet .tab { flex: 0 1 220px; padding: 8px 14px; font-size: 13px; color: rgba(20,20,18,.55); border-radius: 9px 9px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.worksheet .tab { flex: 1 1 0; text-align: center; padding: 8px 14px; font-size: 13px; color: rgba(20,20,18,.55); border-radius: 9px 9px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .worksheet .tab.on { background: #fff; color: #141412; }
 .worksheet .page { flex: 1; min-height: 0; background: #fff;
-  padding: clamp(36px, 6vh, 72px) clamp(40px, 12vw, 220px); display: flex; flex-direction: column; gap: 18px; overflow: auto; }
+  padding: clamp(36px, 6vh, 72px) clamp(40px, 12vw, 220px); display: flex; flex-direction: column; gap: 18px; overflow: auto; padding-bottom: 300px; }
 .worksheet .doc { font-size: 14px; color: rgba(20,20,18,.45); }
 .worksheet h3 { margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -.02em; }
 .worksheet .todo { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
@@ -101,6 +101,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('mid', sheet.hidden && !['inbreak'].includes(stepId));
   coach.classList.toggle('under', !sheet.hidden);
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
+  coach.scrollTop = 0;
   coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p><div class="row">${row}${dots(n)}</div>`;
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
@@ -149,7 +150,7 @@ const STEPS = {
   typing: {
     n: 2,
     enter() {
-      show({ n: 2, title: 'Write one thing you want to do this week.', sub: 'Type it in the note above and press Enter. Poise keeps watching from the small window.', row: lampRow('Light is white while you sit well') });
+      show({ n: 2, title: 'Write one thing you want to do this week.', sub: 'Type it in the note and press Enter. Poise keeps watching from the small window.', row: lampRow('Light is white while you sit well') });
       mark = 0;
     },
     // Moves on once something is written and Enter is pressed (or after 30 s, so nobody gets stuck).
