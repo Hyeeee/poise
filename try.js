@@ -51,10 +51,11 @@ body.demo-report .report-actions { display: none !important; }
 .coach .count { font-size: 40px; font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .coach .meter { flex: 1; height: 6px; border-radius: 99px; background: rgba(20,20,18,.1); overflow: hidden; }
 .coach .meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #e9e6dc, #c97b6c); transition: width .2s linear; }
-.coach .hand { position: absolute; right: 22%; bottom: -18px; width: 34px; height: 34px; pointer-events: none; animation: tap 1.6s ease-in-out infinite; }
-.coach .hand svg { width: 100%; height: 100%; fill: #fff; stroke: #141412; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
-@keyframes tap { 0%, 100% { transform: translate(18px, 16px); } 45% { transform: translate(0, 0); } 55% { transform: translate(0, 0) scale(.86); } 65% { transform: translate(0, 0); } }
-@media (prefers-reduced-motion: reduce) { .coach .hand { animation: none; } }
+/* The button gently breathes, so it is obvious what to press. */
+.coach .row button { animation: nudge 1.8s ease-in-out infinite; }
+.coach .row button:hover { animation-play-state: paused; }
+@keyframes nudge { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(20,20,18,.25) !important; } 50% { transform: scale(1.03); } 60% { box-shadow: 0 0 0 8px rgba(20,20,18,0) !important; } }
+@media (prefers-reduced-motion: reduce) { .coach .row button { animation: none; } }
 .coach .lamp { width: 22px; height: 22px; border-radius: 50%; flex: none; background: #f3f1ea; box-shadow: 0 0 0 1px rgba(20,20,18,.12) inset, 0 0 18px 2px rgba(243,241,234,.9); transition: background .4s, box-shadow .4s; }
 .coach .lamp[data-s="amber"] { background: #e8b458; box-shadow: 0 0 0 1px rgba(20,20,18,.1) inset, 0 0 20px 3px rgba(232,180,88,.7); }
 .coach .lamp[data-s="red"] { background: #d9645a; box-shadow: 0 0 0 1px rgba(20,20,18,.1) inset, 0 0 22px 4px rgba(217,100,90,.7); }
@@ -168,9 +169,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
-  // A pointer taps the button, so it is obvious what to press.
-  const hand = /<button/.test(row) ? '<span class="hand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 7.5-6.2 1.7L9.5 18z"/></svg></span>' : '';
-  coach.innerHTML = `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p>${n ? dots(n) : ''}</div><h2>${title}</h2><p class="sub">${sub}</p>${row ? `<div class="row">${row}${hand}</div>` : ''}`;
+  coach.innerHTML = `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p>${n ? dots(n) : ''}</div><h2>${title}</h2><p class="sub">${sub}</p>${row ? `<div class="row">${row}</div>` : ''}`;
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
 
