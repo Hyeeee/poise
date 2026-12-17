@@ -15,6 +15,11 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -28px rgba(60,66,52,.45); transition: opacity .35s; }
 .coach { top: 24px; width: min(760px, calc(100vw - 48px)); border-radius: 30px; padding: 26px 32px; }
 .coach { overflow: visible !important; }
+/* Session report: the card moves up and gets a little smaller so the guide fits under it. */
+body.demo-report .report { align-items: start; padding-top: 20px; }
+body.demo-report .report-card { zoom: .84; }
+body.demo-report .report-actions { display: none !important; }
+.coach.low { top: auto; bottom: 20px; transform: translateX(-50%); }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
 /* While the browser screen is open the guide floats over it at the bottom left, so the mini window (bottom right) stays clear. */
 .coach.under { top: auto; bottom: 24px; left: 24px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 70px -24px rgba(40,44,36,.5), 0 0 0 1px rgba(20,20,18,.06); transform: none; width: min(760px, calc(100vw - 440px)); min-width: min(560px, calc(100vw - 40px)); }
@@ -104,6 +109,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   const mid = !['inbreak', 'inreport'].includes(stepId) && (sheet.hidden || ['drift', 'back'].includes(stepId));
   coach.classList.toggle('mid', mid);
   coach.classList.toggle('under', !sheet.hidden && !mid);
+  coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
   coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p><div class="row">${row}${dots(n)}</div>`;
@@ -193,8 +199,12 @@ const STEPS = {
   },
   inreport: {
     n: 5,
-    // The report card explains itself; the guide steps out of the way until it closes.
-    enter() { coach.style.display = 'none'; },
+    // The report's own buttons are hidden; the guide below it says what to do next.
+    enter() {
+      document.body.classList.add('demo-report');
+      show({ n: 5, title: 'This is your session report.', sub: 'How long you sat well, and what pulled you out of position.', row: `<button id="try-tobreak">Take a break</button>` });
+      $('try-tobreak').onclick = () => $('report-break')?.click();
+    },
     tick(now) {
       if (now - since < 800 || !$('report').hidden) return;
       go(P.screen() === 'break' ? 'inbreak' : 'brk');
@@ -237,7 +247,7 @@ function lamp() {
 
 function go(id) {
   stepId = id; step = STEPS[id]; since = performance.now(); mark = 0;
-  coach.style.display = '';
+  coach.style.display = ''; document.body.classList.remove('demo-report');
   step.enter();
 }
 
@@ -275,5 +285,6 @@ function loop() {
 // Open straight into the studio and try the camera right away (works without a click once the
 // browser has been allowed to use the camera on this laptop). If it can't, the card shows a button.
 go('wait');
+window.__try = { go };   // for testing a single step
 requestAnimationFrame(loop);
 startCamera();
