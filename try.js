@@ -175,7 +175,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
-  coach.innerHTML = `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p>${n ? dots(n) : ''}</div><h2>${title}</h2><p class="sub">${sub}</p>${row ? `<div class="row">${row}</div>` : ''}`;
+  coach.innerHTML = `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p></div><h2>${title}</h2><p class="sub">${sub}</p>${row ? `<div class="row">${row}</div>` : ''}`;
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
 
