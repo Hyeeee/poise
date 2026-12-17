@@ -20,6 +20,10 @@ body.demo-report .report { align-items: center; padding-bottom: 250px; }
 body.demo-report .report-card { zoom: .84; }
 body.demo-report .report-actions { display: none !important; }
 .coach.low { top: auto; bottom: 20px; transform: translateX(-50%); }
+.pip-ring { position: fixed; z-index: 95; pointer-events: none; border-radius: 14px;
+  box-shadow: 0 0 0 6px rgba(224,103,92,.95), 0 0 34px 14px rgba(224,103,92,.55); animation: ring-pulse 1.1s ease-in-out infinite; }
+@keyframes ring-pulse { 50% { box-shadow: 0 0 0 10px rgba(224,103,92,.6), 0 0 48px 22px rgba(224,103,92,.3); } }
+@media (prefers-reduced-motion: reduce) { .pip-ring { animation: none; } }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
 /* While the browser screen is open the guide floats over it at the bottom left, so the mini window (bottom right) stays clear. */
 .coach.under { top: auto; bottom: 24px; left: 24px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 70px -24px rgba(40,44,36,.5), 0 0 0 1px rgba(20,20,18,.06); transform: none; width: min(760px, calc(100vw - 440px)); min-width: min(560px, calc(100vw - 40px)); }
@@ -128,7 +132,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
-  coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p><div class="row">${row}${dots(n)}</div>`;
+  coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p>${row || n ? `<div class="row">${row}${n ? dots(n) : ''}</div>` : ''}`;
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
 
@@ -257,17 +261,20 @@ $('try-note').addEventListener('keydown', e => {
 });
 
 // Glow around the mini window while the visitor slouches, so they know where to look.
-// The mini window is its own small page, so the glow is drawn inside it, along its edge.
-function pipGlow(on) {
-  const d = P.pipDoc?.(); if (!d) return;
-  if (!d.getElementById('try-glow-css')) {
-    d.head.insertAdjacentHTML('beforeend', `<style id="try-glow-css">
-      html.try-glow::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 99; border-radius: 0;
-        box-shadow: inset 0 0 0 4px #e0675c, inset 0 0 26px 6px rgba(224,103,92,.55); animation: try-pulse 1.1s ease-in-out infinite; }
-      @keyframes try-pulse { 50% { opacity: .35; } }
-      @media (prefers-reduced-motion: reduce) { html.try-glow::after { animation: none; } }</style>`);
-  }
-  d.documentElement.classList.toggle('try-glow', on);
+// The mini window floats above this page, so the glow is a ring drawn on this page just outside
+// the mini window's edges: its position comes from where the window sits on the screen.
+const ring = document.createElement('div');
+ring.className = 'pip-ring'; ring.hidden = true;
+document.body.append(ring);
+let glowOn = false;
+function pipGlow(on) { glowOn = on; if (!on) ring.hidden = true; }
+function placeRing() {
+  const r = glowOn && P.pipRect?.();
+  if (!r) { ring.hidden = true; return; }
+  // Page's top-left corner on the screen (browser toolbar and borders above/left of the page).
+  const ox = screenX + (outerWidth - innerWidth) / 2, oy = screenY + (outerHeight - innerHeight) - (outerWidth - innerWidth) / 2;
+  Object.assign(ring.style, { left: r.x - ox + 'px', top: r.y - oy + 'px', width: r.w + 'px', height: r.h + 'px' });
+  ring.hidden = false;
 }
 
 function lamp() {
@@ -310,6 +317,7 @@ function loop() {
   const limit = stepId === 'inbreak' ? 15000 : 8000;
   if (stepId !== 'wait' && goneSince && now - goneSince > limit) reset();
   else step.tick(now);
+  placeRing();
   requestAnimationFrame(loop);
 }
 
