@@ -82,31 +82,31 @@ function show({ n = 0, title, sub = '', row = '' }) {
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
 
 let stepId = 'wait', step = {}, since = performance.now(), mark = 0;
-let needAbsence = false, goneSince = 0, hereSince = 0;
+let goneSince = 0, hereSince = 0;
 
 const STEPS = {
   wait: {
     enter() {
-      show({ title: 'Have a seat.', sub: 'Sit in front of this laptop to try Poise. It will walk you through everything.',
-        row: P.active() ? '' : '<button id="try-start">Start camera</button>' });
-      const b = $('try-start');
-      if (b) b.onclick = async () => { b.disabled = true; b.textContent = 'Starting…'; await startCamera(); STEPS.wait.enter(); };
+      show({ title: 'Have a seat.', sub: 'Sit in front of this laptop and press Start. Poise will walk you through everything.',
+        row: '<button id="try-start">Start</button>' });
+      $('try-start').onclick = async e => {
+        const b = e.currentTarget; b.disabled = true;
+        if (!P.active()) { b.textContent = 'Starting camera…'; await startCamera(); }
+        if (P.active()) go('ref'); else { b.disabled = false; b.textContent = 'Start'; }
+      };
     },
-    tick(now) {
-      if (!P.active()) return;
-      if (needAbsence) { if (!P.present()) needAbsence = false; return; }
-      if (P.present() && hereSince && now - hereSince > 1500) go('ref');
-    },
+    tick() {},
   },
   ref: {
     n: 1,
-    enter() { mark = 0; show({ n: 1, title: 'Sit how you usually sit.', sub: 'Get comfortable and look at the screen. Poise will remember this as your posture.', row: `<span class="count" id="try-count">3</span>` }); },
-    tick(now) {
-      if (!P.present()) { since = now; return; }
-      const left = 3 - Math.floor((now - since) / 1000);
-      const c = $('try-count'); if (c) c.textContent = Math.max(1, left);
-      if (left <= 0 && !mark) { mark = 1; if (P.calibrate()) go('work'); else { mark = 0; since = now; } }
+    enter() {
+      show({ n: 1, title: 'Sit how you usually sit.', sub: 'Get comfortable and look at the screen. When you are ready, press the button.', row: '<button id="try-ref">This is my posture</button>' });
+      $('try-ref').onclick = () => {
+        if (P.calibrate()) go('work');
+        else { const u = coach.querySelector('.sub'); if (u) u.textContent = 'I can’t see you yet. Keep your head and both shoulders in view, then press again.'; }
+      };
     },
+    tick() {},
   },
   work: {
     n: 2,
@@ -200,7 +200,6 @@ function reset() {
   if (!$('report').hidden) $('report-break')?.click();
   if (P.screen() === 'break') P.setScreen('work');
   P.clearRef();
-  needAbsence = P.present();      // if someone is still sitting there, wait until they get up
   go('wait');
 }
 
@@ -229,4 +228,4 @@ function loop() {
 // browser has been allowed to use the camera on this laptop). If it can't, the card shows a button.
 go('wait');
 requestAnimationFrame(loop);
-startCamera().finally(() => { if (stepId === 'wait') STEPS.wait.enter(); });
+startCamera();
