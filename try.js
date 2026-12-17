@@ -11,20 +11,16 @@ const css = `
 body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo #ask-form, body.demo #welcome { display: none !important; }
 .coach { position: fixed; z-index: 90; left: 50%; transform: translateX(-50%); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #141412;
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
-  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -28px rgba(60,66,52,.45); transition: opacity .35s, top .45s cubic-bezier(.22,.7,.2,1), bottom .45s cubic-bezier(.22,.7,.2,1); }
-.coach.card { bottom: max(48px, 7vh); top: auto; width: min(640px, calc(100vw - 48px)); border-radius: 30px; padding: 32px 36px; }
-.coach.bar { top: 20px; bottom: auto; width: min(760px, calc(100vw - 48px)); border-radius: 22px; padding: 18px 24px; }
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -28px rgba(60,66,52,.45); transition: opacity .35s; }
+.coach { top: 24px; width: min(760px, calc(100vw - 48px)); border-radius: 30px; padding: 26px 32px; }
 .coach .step { font-size: 14px; color: rgba(20,20,18,.5); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
-.coach h2 { margin: 0; font-weight: 500; letter-spacing: -.025em; line-height: 1.1; font-size: 40px; }
-.coach.bar h2 { font-size: 26px; }
-.coach .sub { margin: 10px 0 0; font-size: 18px; line-height: 1.4; color: rgba(20,20,18,.62); }
-.coach.bar .sub { font-size: 16px; margin-top: 6px; }
-.coach .row { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
-.coach.bar .row { margin-top: 12px; }
+.coach h2 { margin: 0; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; font-size: 32px; }
+.coach .sub { margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: rgba(20,20,18,.62); }
+.coach .row { display: flex; align-items: center; gap: 14px; margin-top: 18px; min-height: 48px; }
 .coach .row button { font: 500 17px/1 Inter, -apple-system, sans-serif !important; border: 0 !important; border-radius: 999px !important; padding: 15px 28px !important; height: auto !important; min-height: 48px; width: auto !important; background: #141412 !important; color: #fbfbf9 !important; cursor: pointer; box-shadow: none !important; }
 .coach .row button:disabled { opacity: .5; }
 .coach button:focus-visible { outline: 3px solid #7fae8e; outline-offset: 3px; }
-.coach .count { font-size: 64px; font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.coach .count { font-size: 40px; font-weight: 500; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .coach .meter { flex: 1; height: 6px; border-radius: 99px; background: rgba(20,20,18,.1); overflow: hidden; }
 .coach .meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #e9e6dc, #c97b6c); transition: width .2s linear; }
 .coach .lamp { width: 22px; height: 22px; border-radius: 50%; flex: none; background: #f3f1ea; box-shadow: 0 0 0 1px rgba(20,20,18,.12) inset, 0 0 18px 2px rgba(243,241,234,.9); transition: background .4s, box-shadow .4s; }
@@ -34,10 +30,10 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .coach .dots { display: flex; gap: 6px; margin-left: auto; }
 .coach .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(20,20,18,.15); }
 .coach .dots i.on { background: #141412; }
-.worksheet { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 120px 24px 40px;
+.worksheet { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 270px 24px 32px;
   background: linear-gradient(180deg, #f1f0eb, #e9e8e1); font-family: Inter, -apple-system, sans-serif; color: #141412; }
 .worksheet[hidden] { display: none; }
-.worksheet .page { width: min(760px, 100%); height: min(62vh, 640px); background: #fff; border-radius: 18px; box-shadow: 0 30px 80px -40px rgba(40,44,36,.35), 0 0 0 1px rgba(20,20,18,.06);
+.worksheet .page { width: min(760px, 100%); height: min(calc(100vh - 310px), 600px); background: #fff; border-radius: 18px; box-shadow: 0 30px 80px -40px rgba(40,44,36,.35), 0 0 0 1px rgba(20,20,18,.06);
   padding: 40px 48px; display: flex; flex-direction: column; gap: 14px; }
 .worksheet .doc { font-size: 14px; color: rgba(20,20,18,.45); }
 .worksheet h3 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
@@ -50,7 +46,7 @@ document.body.classList.add('demo');
 
 // ---------- Elements ----------
 const coach = document.createElement('div');
-coach.className = 'coach card';
+coach.className = 'coach';
 coach.setAttribute('role', 'status');
 coach.setAttribute('aria-live', 'polite');
 document.body.append(coach);
@@ -63,14 +59,15 @@ sheet.innerHTML = `<div class="page"><span class="doc">Notes</span><h3>Untitled 
 document.body.append(sheet);
 
 // ---------- Steps ----------
-// n = step number shown to the visitor (1 to 5). layout: 'card' (big, bottom) or 'bar' (small, top).
+// n = step number shown to the visitor (1 to 5).
 const TOTAL = 5;
 const dots = n => `<span class="dots">${Array.from({ length: TOTAL }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
-function show({ n = 0, layout = 'card', title, sub = '', row = '' }) {
-  coach.className = 'coach ' + layout;
-  coach.innerHTML = `${n ? `<p class="step">Step ${n} of ${TOTAL}</p>` : ''}<h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ''}${row ? `<div class="row">${row}</div>` : ''}`;
+// Every step uses the same card in the same place: step label, title, one line, then one row
+// (a button, a countdown or the light) with the progress dots on the right.
+function show({ n = 0, title, sub = '', row = '' }) {
+  coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p><div class="row">${row}${dots(n)}</div>`;
 }
-const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>${dots(step.n || 0)}`;
+const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
 
 let stepId = 'wait', step = {}, since = performance.now(), mark = 0;
 let needAbsence = false, goneSince = 0, hereSince = 0;
@@ -91,7 +88,7 @@ const STEPS = {
   },
   ref: {
     n: 1,
-    enter() { mark = 0; show({ n: 1, title: 'Sit how you usually sit.', sub: 'Get comfortable and look at the screen. Poise will remember this as your posture.', row: `<span class="count" id="try-count">3</span>${dots(1)}` }); },
+    enter() { mark = 0; show({ n: 1, title: 'Sit how you usually sit.', sub: 'Get comfortable and look at the screen. Poise will remember this as your posture.', row: `<span class="count" id="try-count">3</span>` }); },
     tick(now) {
       if (!P.present()) { since = now; return; }
       const left = 3 - Math.floor((now - since) / 1000);
@@ -102,7 +99,7 @@ const STEPS = {
   work: {
     n: 2,
     enter() {
-      show({ n: 2, title: 'Now work like you normally would.', sub: 'Poise steps aside into a small window and keeps watching while you work.', row: `<button id="try-work">Start working</button>${dots(2)}` });
+      show({ n: 2, title: 'Now work like you normally would.', sub: 'Poise steps aside into a small window and keeps watching while you work.', row: `<button id="try-work">Start working</button>` });
       $('try-work').onclick = async () => {
         // The mini window can only open from a click, so this button opens it.
         try { await P.openPip(); } catch {}
@@ -115,12 +112,12 @@ const STEPS = {
   },
   typing: {
     n: 2,
-    enter() { show({ n: 2, layout: 'bar', title: 'Type anything for a few seconds.', sub: 'The small window shows your posture while you work. The light bar stays white.', row: lampRow('Light is white') }); },
+    enter() { show({ n: 2, title: 'Type anything for a few seconds.', sub: 'The small window shows your posture while you work. The light bar stays white.', row: lampRow('Light is white') }); },
     tick(now) { lamp(); if (now - since > 9000) go('drift'); },
   },
   drift: {
     n: 3,
-    enter() { show({ n: 3, layout: 'bar', title: 'Now slouch or lean in, and hold it.', sub: 'Keep the pose for about 5 seconds and watch the light bar turn red.', row: `${'<span class="meter"><i id="try-meter"></i></span>'}${lampRow('')}` }); mark = 0; },
+    enter() { show({ n: 3, title: 'Now slouch or lean in, and hold it.', sub: 'Keep the pose for about 5 seconds and watch the light bar turn red.', row: `${lampRow('')}<span class="meter"><i id="try-meter"></i></span>` }); mark = 0; },
     tick(now) {
       lamp();
       const d = P.driftMs(), m = $('try-meter');
@@ -132,7 +129,7 @@ const STEPS = {
   },
   back: {
     n: 4,
-    enter() { mark = 0; show({ n: 4, layout: 'bar', title: 'Sit back up.', sub: 'As soon as your posture is back, the light goes back to white.', row: lampRow('Light is red') }); },
+    enter() { mark = 0; show({ n: 4, title: 'Sit back up.', sub: 'As soon as your posture is back, the light goes back to white.', row: lampRow('Light is red') }); },
     tick(now) {
       lamp();
       const ok = P.state() === 'white' && !P.driftMs();
@@ -144,14 +141,14 @@ const STEPS = {
     n: 5,
     enter() {
       sheet.hidden = true; P.closePip();
-      show({ n: 5, title: 'Last one. Take a break.', sub: 'When a focus session ends, Poise moves you a little. Stretch, breathe or play a short game.', row: `<button id="try-break">Try Break mode</button>${dots(5)}` });
+      show({ n: 5, title: 'Last one. Take a break.', sub: 'When a focus session ends, Poise moves you a little. Stretch, breathe or play a short game.', row: `<button id="try-break">Try Break mode</button>` });
       $('try-break').onclick = () => { P.breakTourAgain(); P.setScreen('break'); go('inbreak'); };
     },
     tick() {},
   },
   inbreak: {
     n: 5,
-    enter() { show({ n: 5, layout: 'bar', title: 'Follow along.', sub: 'Tap End break whenever you are done.' }); },
+    enter() { show({ n: 5, title: 'Follow along.', sub: 'Tap End break whenever you are done.' }); },
     tick(now) { if (now - since > 1500 && P.screen() === 'work' && $('report').hidden) go('done'); },
   },
   done: {
