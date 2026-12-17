@@ -1737,15 +1737,35 @@ $('connect').onclick = async () => {
       $('connect').classList.remove('on'); $('connect').setAttribute('aria-label', 'Connect light bar');
       return;
     }
-    port = await navigator.serial.requestPort();
-    await port.open({ baudRate: 115200 });
-    writer = port.writable.getWriter(); lastSerial = '';
-    $('connect').classList.add('on'); $('connect').setAttribute('aria-label', 'Disconnect light bar');
-    toast('Light bar connected', { device: true }); light('idle');
-    readSensor(port);
-    syncRef();
+    await openBar(await navigator.serial.requestPort());
   } catch (e) { if (e.name !== 'NotFoundError') toast('Check the USB connection. Another app may be using the port.'); }
 };
+// Open a light bar port (picked by the person, or one this browser was already allowed to use).
+async function openBar(p) {
+  port = p;
+  await port.open({ baudRate: 115200 });
+  writer = port.writable.getWriter(); lastSerial = '';
+  $('connect').classList.add('on'); $('connect').setAttribute('aria-label', 'Disconnect light bar');
+  toast('Light bar connected', { device: true }); light('idle');
+  readSensor(port);
+  syncRef();
+}
+// Walkthrough: reconnect the light bar by itself, with no click. Chrome lets a page reopen a USB
+// port it was allowed to use before (getPorts), so after connecting once on this laptop, the bar
+// connects as soon as the page opens, and again whenever it is plugged back in.
+async function autoBar() {
+  if (writer || !('serial' in navigator)) return;
+  try { const [p] = await navigator.serial.getPorts(); if (p) await openBar(p); } catch {}
+}
+if (DEMO && 'serial' in navigator) {
+  autoBar();
+  navigator.serial.addEventListener('connect', () => setTimeout(autoBar, 800));
+  navigator.serial.addEventListener('disconnect', e => {
+    if (e.target !== port) return;
+    try { writer?.releaseLock(); } catch {}
+    writer = null; port = null; $('connect').classList.remove('on'); $('connect').setAttribute('aria-label', 'Connect light bar');
+  });
+}
 document.addEventListener('visibilitychange', () => {
   driftSince = 0; holdStart = 0; timerLast = performance.now(); lastStatTick = 0;
   if (document.hidden) { light('idle'); reel.suspend(); }
