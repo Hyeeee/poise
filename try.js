@@ -13,6 +13,7 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
   box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -28px rgba(60,66,52,.45); transition: opacity .35s; }
 .coach { top: 24px; width: min(760px, calc(100vw - 48px)); border-radius: 30px; padding: 26px 32px; }
+.coach.mid { top: 50%; transform: translate(-50%, -50%); }   /* steps without the note screen sit in the middle */
 .coach .step { font-size: 14px; color: rgba(20,20,18,.5); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
 .coach h2 { margin: 0; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; font-size: 32px; }
 .coach .sub { margin: 8px 0 0; font-size: 17px; line-height: 1.45; color: rgba(20,20,18,.62); }
@@ -65,6 +66,8 @@ const dots = n => `<span class="dots">${Array.from({ length: TOTAL }, (_, i) => 
 // Every step uses the same card in the same place: step label, title, one line, then one row
 // (a button, a countdown or the light) with the progress dots on the right.
 function show({ n = 0, title, sub = '', row = '' }) {
+  // In the middle of the screen, except while the note screen or the break is showing (then it sits on top).
+  coach.classList.toggle('mid', sheet.hidden && !['inbreak'].includes(stepId));
   coach.innerHTML = `<p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p><h2>${title}</h2><p class="sub">${sub}</p><div class="row">${row}${dots(n)}</div>`;
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
