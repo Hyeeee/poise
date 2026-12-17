@@ -46,17 +46,26 @@ body.demo-report .report-actions { display: none !important; }
   background: linear-gradient(180deg, #f1f0eb, #e9e8e1); font-family: Inter, -apple-system, sans-serif; color: #141412; }
 .worksheet[hidden] { display: none; }
 .worksheet .win { width: 100%; height: 100%; display: flex; flex-direction: column; background: #fff; overflow: hidden; }
-.worksheet .chrome { display: flex; align-items: center; gap: 18px; height: 52px; padding: 0 16px; background: #f6f5f2; border-bottom: 1px solid rgba(20,20,18,.08); flex: none; }
-.worksheet .lights { display: flex; gap: 8px; }
-.worksheet .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: 0 0 0 .5px rgba(0,0,0,.15) inset; }
+.worksheet .chrome { display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 14px 0 18px; flex: none;
+  background: linear-gradient(#f6f5f4, #efeeec); border-bottom: 1px solid rgba(0,0,0,.09); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif; }
+.worksheet .lights { display: flex; gap: 8px; margin-right: 6px; }
+.worksheet .lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; box-shadow: 0 0 0 .5px rgba(0,0,0,.18) inset; }
 .worksheet .lights i:nth-child(2) { background: #febc2e; } .worksheet .lights i:nth-child(3) { background: #28c840; }
-.worksheet .nav { display: flex; gap: 14px; color: rgba(20,20,18,.45); } .worksheet .nav.right { margin-left: auto; }
-.worksheet .nav svg, .worksheet .url svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.worksheet .url { flex: 0 1 520px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 7px; height: 34px; border-radius: 10px; background: rgba(20,20,18,.06); font-size: 14px; color: rgba(20,20,18,.75); }
-.worksheet .url svg { width: 13px; height: 13px; color: rgba(20,20,18,.45); }
-.worksheet .tabs { display: flex; gap: 2px; padding: 6px 10px 0; background: #ecebe7; border-bottom: 1px solid rgba(20,20,18,.08); flex: none; }
-.worksheet .tab { flex: 1 1 0; text-align: center; padding: 8px 14px; font-size: 13px; color: rgba(20,20,18,.55); border-radius: 9px 9px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.worksheet .tab.on { background: #fff; color: #141412; }
+.worksheet .nav { display: flex; gap: 16px; color: rgba(0,0,0,.5); } .worksheet .nav.right { margin-left: auto; gap: 20px; }
+.worksheet .chrome svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.worksheet .url { position: relative; flex: 0 1 560px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 8px; height: 32px; border-radius: 9px;
+  background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.14), 0 1px 1.5px rgba(0,0,0,.06); font-size: 14px; color: rgba(0,0,0,.85); }
+.worksheet .url .reload { position: absolute; right: 9px; display: flex; color: rgba(0,0,0,.45); }
+.worksheet .url .reload svg { width: 14px; height: 14px; }
+.worksheet .fav { width: 16px; height: 16px; border-radius: 4px; flex: none; display: grid; place-items: center; color: #fff; font: 700 10px/1 -apple-system, Inter, sans-serif; font-style: normal; }
+.worksheet .tabs { display: flex; height: 32px; background: #e3e2e0; border-bottom: 1px solid rgba(0,0,0,.09); flex: none; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, sans-serif; }
+.worksheet .tab { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 30px; font-size: 12.5px; color: rgba(0,0,0,.62); }
+.worksheet .tab + .tab::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: rgba(0,0,0,.12); }
+.worksheet .tab b { font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.worksheet .tab em { position: absolute; left: 10px; font-style: normal; font-size: 14px; color: rgba(0,0,0,.4); opacity: 0; }
+.worksheet .tab.on { background: #f6f5f4; color: rgba(0,0,0,.88); }
+.worksheet .tab.on em { opacity: 1; }
+.worksheet .tab.on::before, .worksheet .tab.on + .tab::before { display: none; }
 .worksheet .page { flex: 1; min-height: 0; background: #fff;
   padding: clamp(36px, 6vh, 72px) clamp(40px, 12vw, 220px); display: flex; flex-direction: column; gap: 18px; overflow: auto; padding-bottom: 300px; }
 .worksheet .doc { font-size: 14px; color: rgba(20,20,18,.45); }
@@ -84,13 +93,20 @@ const sheet = document.createElement('div');
 sheet.className = 'worksheet';
 sheet.hidden = true;
 // Looks like a browser window with a notes page open, so it feels like real work.
+const fav = (c, l) => `<i class="fav" style="background:${c}">${l}</i>`;
+const ic = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 sheet.innerHTML = `<div class="win"><div class="chrome">
     <span class="lights"><i></i><i></i><i></i></span>
-    <span class="nav"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
-    <span class="url"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>notes.page/this-week</span>
-    <span class="nav right"><svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    <span class="nav">${ic('M4 5.5h16v13H4zM9.5 5.5v13')}</span>
+    <span class="nav">${ic('M14.5 6 8.5 12l6 6')}${ic('M9.5 6l6 6-6 6')}</span>
+    <span class="url">${fav('#7fae8e', '✓')}<span>notes.page/this-week</span><span class="reload">${ic('M18.5 12a6.5 6.5 0 1 1-2-4.7M18.5 4.5v3.3h-3.3')}</span></span>
+    <span class="nav right">${ic('M12 3.5v11M8 7.5l4-4 4 4M6.5 11H5.5v9h13v-9h-1')}${ic('M12 5.5v13M5.5 12h13')}${ic('M4.5 7.5h11v11h-11zM8.5 4.5h11v11')}</span>
   </div>
-  <div class="tabs"><span class="tab on">This week</span><span class="tab">Inbox</span><span class="tab">Reading list</span></div>
+  <div class="tabs">
+    <span class="tab on">${fav('#7fae8e', '✓')}<b>This week</b><em>×</em></span>
+    <span class="tab">${fav('#4f7fd9', 'M')}<b>Inbox (3) · Mail</b><em>×</em></span>
+    <span class="tab">${fav('#c4553c', 'R')}<b>Reading list</b><em>×</em></span>
+  </div>
   <div class="page"><span class="doc">Notes</span><h3>This week</h3>
   <ul class="todo" id="try-list"></ul>
   <label class="entry"><span class="box"></span><input id="try-note" autocomplete="off" placeholder="Type something you want to do this week"><kbd>Enter ↵</kbd></label></div></div>`;
@@ -168,7 +184,7 @@ const STEPS = {
   },
   drift: {
     n: 3,
-    enter() { show({ n: 3, title: 'Now slouch or lean in, and hold it.', sub: 'Hold it for about 5 seconds. Watch the small window and the light bar.', row: `${lampRow('')}<span class="meter"><i id="try-meter"></i></span>` }); mark = 0; },
+    enter() { show({ n: 3, title: 'Now slouch or lean in, and hold it.', sub: 'Hold it for about 5 seconds. Watch the glowing small window and the light bar.', row: `${lampRow('')}<span class="meter"><i id="try-meter"></i></span>` }); mark = 0; },
     tick(now) {
       lamp();
       const d = P.driftMs(), m = $('try-meter');
@@ -240,6 +256,20 @@ $('try-note').addEventListener('keydown', e => {
   if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); if (t) t.textContent = 'Nice. Keep sitting like this.'; if (u) u.textContent = 'Next, you will see what happens when you slouch.'; }
 });
 
+// Glow around the mini window while the visitor slouches, so they know where to look.
+// The mini window is its own small page, so the glow is drawn inside it, along its edge.
+function pipGlow(on) {
+  const d = P.pipDoc?.(); if (!d) return;
+  if (!d.getElementById('try-glow-css')) {
+    d.head.insertAdjacentHTML('beforeend', `<style id="try-glow-css">
+      html.try-glow::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 99; border-radius: 0;
+        box-shadow: inset 0 0 0 4px #e0675c, inset 0 0 26px 6px rgba(224,103,92,.55); animation: try-pulse 1.1s ease-in-out infinite; }
+      @keyframes try-pulse { 50% { opacity: .35; } }
+      @media (prefers-reduced-motion: reduce) { html.try-glow::after { animation: none; } }</style>`);
+  }
+  d.documentElement.classList.toggle('try-glow', on);
+}
+
 function lamp() {
   const l = $('try-lamp'); if (!l) return;
   const s = P.state(); l.dataset.s = s === 'red' ? 'red' : s === 'amber' ? 'amber' : 'white';
@@ -247,6 +277,7 @@ function lamp() {
 
 function go(id) {
   stepId = id; step = STEPS[id]; since = performance.now(); mark = 0;
+  pipGlow(id === 'drift' || id === 'back');
   coach.style.display = ''; document.body.classList.remove('demo-report');
   step.enter();
 }
