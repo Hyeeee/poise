@@ -13,6 +13,10 @@ html:has(body.demo), body.demo { overflow: hidden !important; }
    (Break mode shows its panels again, since the visitor uses them). */
 body.demo-quiet #studio > :not(video):not(canvas):not(.veil):not(#lightbar) { visibility: hidden !important; }
 body.demo-quiet #toast { display: none !important; }
+/* Break mode in the walkthrough: no top icons; the break panel fills the right side. */
+body.demo:not(.demo-quiet) .topbar, body.demo:not(.demo-quiet) .chip { visibility: hidden !important; }
+body.demo:not(.demo-quiet) .panel { top: 20px; bottom: 20px; right: 20px; width: min(500px, 40vw); max-height: none; padding: 0; }
+body.demo:not(.demo-quiet) .panel > *:not([hidden]) { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
 body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo #ask-form, body.demo #welcome { display: none !important; }
 .coach { position: fixed; z-index: 90; left: 50%; transform: translateX(-50%); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #141412;
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
@@ -34,6 +38,7 @@ body.demo-report .report-actions { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .pip-ring { animation: none; } }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
 .coach.mid.over { top: calc(50% + 70px); }
+.coach.brkpos { top: 24px; left: calc((100vw - min(500px, 40vw) - 40px) / 2); width: min(460px, calc(60vw - 80px)); }
 .coach.side { left: auto; right: 24px; top: 40%; transform: translateY(-50%); width: min(420px, calc(100vw - 48px)); }   /* over the browser: a little lower, so the note's input stays visible */
 /* While the browser screen is open the guide floats over it at the bottom left, so the mini window (bottom right) stays clear. */
 .coach.under { top: auto; bottom: 24px; left: 24px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 30px 70px -24px rgba(40,44,36,.5), 0 0 0 1px rgba(20,20,18,.06); transform: none; width: min(760px, calc(100vw - 440px)); min-width: min(560px, calc(100vw - 40px)); }
@@ -166,6 +171,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('under', !sheet.hidden && !mid);
   coach.classList.toggle('over', !sheet.hidden);
   coach.classList.toggle('side', stepId === 'typing');
+  coach.classList.toggle('brkpos', stepId === 'inbreak');
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
