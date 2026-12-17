@@ -67,9 +67,9 @@ body.demo-report .report-actions { display: none !important; }
 .worksheet .tab.on em { opacity: 1; }
 .worksheet .tab.on::before, .worksheet .tab.on + .tab::before { display: none; }
 .worksheet .page { flex: 1; min-height: 0; background: #fff;
-  padding: clamp(36px, 6vh, 72px) clamp(40px, 12vw, 220px); display: flex; flex-direction: column; gap: 18px; overflow: auto; padding-bottom: 300px; }
+  padding: 22px clamp(40px, 12vw, 220px) 300px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
 .worksheet .doc { font-size: 14px; color: rgba(20,20,18,.45); }
-.worksheet h3 { margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -.02em; }
+.worksheet h3 { margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -.02em; }
 .worksheet .todo { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
 .worksheet .todo li, .worksheet .entry { display: flex; align-items: center; gap: 14px; font: 400 22px/1.4 Inter, -apple-system, sans-serif; }
 .worksheet .box { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(20,20,18,.3); flex: none; }
@@ -108,8 +108,8 @@ sheet.innerHTML = `<div class="win"><div class="chrome">
     <span class="tab">${fav('#c4553c', 'R')}<b>Reading list</b><em>×</em></span>
   </div>
   <div class="page"><span class="doc">Notes</span><h3>This week</h3>
-  <ul class="todo" id="try-list"></ul>
-  <label class="entry"><span class="box"></span><input id="try-note" autocomplete="off" placeholder="Type something you want to do this week"><kbd>Enter ↵</kbd></label></div></div>`;
+  <label class="entry"><span class="box"></span><input id="try-note" autocomplete="off" placeholder="Type something you want to do this week"><kbd>Enter ↵</kbd></label>
+  <ul class="todo" id="try-list"></ul></div></div>`;
 document.body.append(sheet);
 
 // ---------- Steps ----------
@@ -122,7 +122,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   // In the middle of the screen, except while the note screen or the break is showing (then it sits on top).
   // Middle of the screen for each new instruction (also over the browser while you slouch, so it is noticed);
   // bottom left only while typing in the note, so the note and the mini window stay clear.
-  const mid = !['inbreak', 'inreport'].includes(stepId) && (sheet.hidden || ['drift', 'back'].includes(stepId));
+  const mid = !['inbreak', 'inreport'].includes(stepId);   // every guide sits in the middle of the screen
   coach.classList.toggle('mid', mid);
   coach.classList.toggle('under', !sheet.hidden && !mid);
   coach.classList.toggle('low', stepId === 'inreport');
@@ -252,7 +252,7 @@ $('try-note').addEventListener('keydown', e => {
   e.preventDefault();
   const v = e.target.value.trim(); if (!v) return;
   const li = document.createElement('li'); li.innerHTML = '<span class="box"></span>'; li.append(v);
-  $('try-list').append(li); e.target.value = '';
+  $('try-list').prepend(li); e.target.value = '';
   if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); if (t) t.textContent = 'Nice. Keep sitting like this.'; if (u) u.textContent = 'Next, you will see what happens when you slouch.'; }
 });
 
