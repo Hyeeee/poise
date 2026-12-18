@@ -73,7 +73,7 @@ void main(){
  float amt=clamp(max(max(f1,f2*.8),fs),0.,1.);
  col+=vec3(.025)*L;
  // still grain (no flicker), gathered in the colour and fading toward the white
- float g=h(floor(gl_FragCoord.xy))-.5;
+ float g=h(floor(gl_FragCoord.xy/1.8))-.5;   // grain a little coarser
  col+=g*(.055+.045*amt);   // more grain   // fine grain over everything, a bit denser in the colour
  gl_FragColor=vec4(col,1.);
 }`;
