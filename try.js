@@ -40,7 +40,7 @@ body.demo-report .report-actions { display: none !important; }
 .coach.anchored { transform: none !important; right: auto !important; bottom: auto !important; transition: left .5s cubic-bezier(.22,.7,.2,1), top .5s cubic-bezier(.22,.7,.2,1), opacity .35s; }
 .coach.wrap { padding: 30px; }
 .coach.wrap h2 { font-size: 24px; } .coach.wrap .sub { font-size: 15px; } .coach.wrap .row { margin-top: 16px; }
-.coach .illus { display: block; width: 280px; height: 190px; margin: 22px auto 0; }
+.coach .illus { display: block; width: 280px; height: 220px; margin: 22px auto 0; }
 body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scaleX(-1) scale(1.08); transition: filter .6s; }
 .intro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 85; transition: opacity .6s; }
 .intro.off { opacity: 0; pointer-events: none; }
@@ -213,7 +213,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
-  const ill = STEPS[stepId]?.anim ? '<canvas class="illus" id="try-illus" width="560" height="380" aria-hidden="true"></canvas>' : '';
+  const ill = STEPS[stepId]?.anim ? '<canvas class="illus" id="try-illus" width="560" height="440" aria-hidden="true"></canvas>' : '';
   coach.innerHTML = `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p></div><h2>${title}</h2><p class="sub">${sub}</p>` + ill + (row ? `<div class="row">${row}</div>` : '');   // words first, then the figure just above the button
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
@@ -248,6 +248,7 @@ const STEPS = {
   },
   work: {
     n: 2,
+    anim: 'calm',
     enter() {
       show({ n: 2, title: 'Now work like you normally would.', sub: 'Poise steps aside into a small window and keeps watching while you work.', row: `<button id="try-work">Start working</button>` });
       $('try-work').onclick = async () => {
@@ -407,7 +408,7 @@ function drawIllus(now) {
   const ctx = cv.getContext('2d'), w = cv.width, h = cv.height, kind = STEPS[stepId]?.anim;
   ctx.clearRect(0, 0, w, h);
   const t = ((now - since) / 2600) % 1;
-  let rise = 0, pose = {}, fit = [150, 168];
+  let rise = 0, pose = {}, fit = [168, 205];
   const swing = ease(Math.min(1, (t < .5 ? t : 1 - t) * 2));   // 0 > 1 > 0 over one loop
   if (kind === 'sit') {
     const k = ease(Math.min(1, t / .55));                  // comes into view and sits, then holds
@@ -425,9 +426,9 @@ function drawIllus(now) {
   }
   // the figure's hands rest right on the desk line (no gap under them)
   const desk = h - 30;
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, desk); ctx.clip();
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, desk + 14); ctx.clip();   // a little below the line so the hands stay whole
   ctx.translate(0, rise);
-  drawSeated(ctx, w, desk, pose, { fit, anchor: 1.01 });
+  drawSeated(ctx, w, desk, pose, { fit, anchor: 1 });
   ctx.restore();
   // Just the desk edge in front, no laptop.
   ctx.strokeStyle = '#141412'; ctx.lineWidth = 4; ctx.lineCap = 'round';
@@ -444,7 +445,7 @@ function go(id) {
   pipGlow(['drift', 'back'].includes(id) ? 'alert' : false);   // red glow only while slouching; while writing the card itself points there
   coach.style.display = ''; document.body.classList.remove('demo-report');
   document.body.classList.toggle('demo-quiet', id !== 'inbreak');
-  document.body.classList.toggle('demo-blur', id === 'wait' || id === 'ref');   // camera stays soft behind the first cards
+  document.body.classList.toggle('demo-blur', id === 'wait' || id === 'ref' || id === 'work');   // camera stays soft behind the first cards
   intro.classList.toggle('off', id !== 'wait');
   if (id === 'wait') { coach.classList.add('hold'); coach.classList.remove('bubble'); }
   step.enter();
