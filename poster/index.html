@@ -8,14 +8,82 @@
 /* The Figma poster (612×792), stretched to a portrait iPad: the top (title, QR, note, date)
    stays pinned to the top, the big "poise" stays pinned to the bottom, and any extra height
    goes into the white space between them. */
-html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+html,body{margin:0;height:100%;background:#f7f6f2;overflow:hidden}
+#bg{position:fixed;top:0;left:0;width:100vw;height:100lvh;z-index:0}
+.p{z-index:1}
 .p{position:relative;height:100lvh;width:min(100vw,calc(100lvh*612/792*1.12));margin:0 auto;--u:calc(min(100vw,calc(100lvh*612/792*1.12))/612)}
 .p div{position:absolute;left:0;right:0;overflow:hidden}
 .top{top:0;height:calc(var(--u)*500)}
 .bot{bottom:0;height:calc(var(--u)*292)}
 .p img{display:block;width:100%;position:absolute;left:0}
-.top img{top:0}.bot img{bottom:0}
+.top img{top:0}
+/* LinkedIn QR in the poster's QR spot, straight on the gradient (no white box) */
+.top .qr{position:absolute;left:calc(var(--u)*544.9);top:calc(var(--u)*19.5);width:calc(var(--u)*49.6);height:calc(var(--u)*49.6);z-index:2}.bot img{bottom:0}
 </style></head><body>
-<div class="p"><div class="top"><img src="poster.svg" alt="sit and work, The light watches your posture. 12.18, 4PM. poise"></div><div class="bot"><img src="poster.svg" alt=""></div></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="p"><div class="top"><img src="poster.svg" alt="sit and work, The light watches your posture. 12.18, 4PM. poise"><svg class="qr" width="29" height="29" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><path fill="#141412" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM19 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM22 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM0 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM1 16h1v1h-1zM6 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM9 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1z"/></svg></div><div class="bot"><img src="poster.svg" alt=""></div></div>
+<script>{
+const FRAG=`precision highp float;
+uniform vec2 R; uniform float T; uniform vec3 C1; uniform vec3 C2; uniform vec3 C3; uniform float L; uniform float BAL;
+float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+// a soft glow: an oval that is round near its core and stretches out into a long soft band
+float glow(vec2 p,vec2 c,float r,float ang,float st){
+ vec2 d=p-c; float cs=cos(ang),sn=sin(ang); d=vec2(cs*d.x+sn*d.y,-sn*d.x+cs*d.y);
+ d.x/=r*st; d.y/=r; return exp(-dot(d,d)*.8);   // wider tail
+}
+void main(){
+ vec2 uv=gl_FragCoord.xy/R; float a=R.x/R.y; vec2 p=vec2(uv.x*a,uv.y);
+ float t=T*.22;
+ vec3 base=vec3(.975,.975,.968);
+ // Shapes keep changing on their own slow clocks: a round glow stretches into a long oval,
+ // bends into a swoosh, splits into two lobes, then gathers back into a round glow.
+ float s1=.5+.5*sin(t*.9), s2=.5+.5*sin(t*.73+2.1), s3=.5+.5*sin(t*.61+4.2);   // shape clocks: a change every few seconds
+ // main glow (bends when s2 is high, so it reads as a curve rather than an oval)
+ // wanders up, down and sideways across the screen
+ vec2 c1=vec2(a*(.42+.24*sin(t*.5)+.08*sin(t*1.3+1.)), .45+.25*sin(t*.41+1.2)+.06*cos(t*1.1));
+ // mostly a wide band that bends into an arc and back (rarely fully round)
+ vec2 q1=p; q1.y-=(.10+.20*s2)*sin((p.x-c1.x)*2.2+t*.8);
+ float f1=glow(q1,c1,.30+.08*(1.-s1),-.3+.5*sin(t*.31),1.7+1.6*s1);
+ // second big glow: always a large soft field, turning and stretching
+ vec2 c2=vec2(a*(.62+.22*cos(t*.43+2.)), .55+.24*cos(t*.37+.4));
+ float f2=glow(p,c2,.32+.08*s3,.8+.9*cos(t*.29),1.6+1.2*(1.-s3));
+ // third: a big lobe that swells out of the main glow and folds back in (no small spots)
+ vec2 c3=c1+vec2(cos(t*.45),sin(t*.55))*(.12+.22*s3)*vec2(a*.5,1.);
+ float fs=glow(p,c3,.30+.08*s2,t*.2,1.+.8*s1)*.8;
+ // BAL changes how much room each colour gets: low = the first colour fills the shape with a small
+ // core of the second; high = the second spreads wide and the first is only a thin rim.
+ vec3 H=C1, K=C2;
+ // the whole page carries a faint tint of the first colour, so white is never flat
+ vec3 col=mix(base,H,.10);
+ col=mix(col,H,pow(f2,.75)*.62);   // soft, wide falloff: no visible edge
+ col=mix(col,H,pow(f1,.7)*.85);
+ // core colour sits off-centre inside the band and slides along it, so it never reads as a target
+ vec2 cc=c1+vec2(a*.12*sin(t*.7),.06*cos(t*.9));
+ vec2 qc=q1; float fc=glow(qc,cc,(.14+.06*s3)+.24*BAL,-.3+.5*sin(t*.31),1.5+1.2*s1)*smoothstep(.05,.5,f1);
+ col=mix(col,K,pow(fc,.9)*.85);
+ col=mix(col,K,pow(fs,.9)*(.3+.5*BAL));
+ float amt=clamp(max(max(f1,f2*.8),fs),0.,1.);
+ col+=vec3(.025)*L;
+ // still grain (no flicker), gathered in the colour and fading toward the white
+ float g=h(floor(gl_FragCoord.xy))-.5;
+ col+=g*(.025+.03*amt);   // fine grain over everything, a bit denser in the colour
+ gl_FragColor=vec4(col,1.);
+}`;
+const cv=document.getElementById('bg'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+if(gl){const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const u=k=>gl.getUniformLocation(pr,k),uR=u('R'),uT=u('T'),uC=[u('C1'),u('C2')],uL=u('L'),uB=u('BAL');
+const P={green:[128,206,150],sage:[170,210,160],leaf:[150,214,120],mint:[150,222,200],teal:[120,200,196],blue:[120,182,222],sky:[160,204,236],periwinkle:[150,168,230],yellow:[246,214,110],butter:[248,226,150],lemon:[236,222,96],orange:[242,150,90],apricot:[246,184,120],peach:[246,190,160],red:[236,120,110],coral:[240,140,120],rose:[236,160,168]};
+const PAIRS=[['green','blue'],['blue','butter'],['yellow','green'],['leaf','apricot'],['green','orange'],['orange','red'],['coral','yellow'],['red','butter'],['lemon','sky'],['yellow','blue'],['sky','mint'],['blue','green'],['mint','peach'],['teal','yellow'],['periwinkle','rose'],['rose','apricot'],['peach','sage'],['sage','periwinkle'],['apricot','teal']].map(p=>p.map(k=>P[k].map(v=>v/255)));
+const STEP=16,W=[.975,.975,.968],mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),ease=k=>k*k*(3-2*k),cur=[[...PAIRS[0][0]],[...PAIRS[0][1]]];
+const rs=()=>{const r=cv.getBoundingClientRect();cv.width=Math.max(innerWidth,r.width)*.6;cv.height=Math.max(innerHeight,r.height)*.6;gl.viewport(0,0,cv.width,cv.height)};rs();addEventListener('resize',rs);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();gl.uniform1f(uL,0);
+const frame=now=>{const s=still?0:(now-t0)/1000,n=Math.floor(s/STEP),k=ease(Math.min(1,Math.max(0,(s/STEP-n-.62)/.38))),A=PAIRS[n%PAIRS.length],B=PAIRS[(n+1)%PAIRS.length];
+for(let i=0;i<2;i++){const g=k<.5?mix(A[i],W,k*2):mix(W,B[i],(k-.5)*2);for(let j=0;j<3;j++)cur[i][j]+=(g[j]-cur[i][j])*.03;gl.uniform3f(uC[i],...cur[i])}
+gl.uniform1f(uB,still?.3:Math.min(1,Math.max(0,.5+.55*Math.sin(s*.19)+.25*Math.sin(s*.53+1.3))));
+gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,s*1.6+10);gl.drawArrays(gl.TRIANGLES,0,3);if(!still)requestAnimationFrame(frame)};
+requestAnimationFrame(frame)}
+}</script>
 <script>document.addEventListener('click',()=>document.documentElement.requestFullscreen?.().catch(()=>{}));</script>
 </body></html>
