@@ -40,11 +40,11 @@ body.demo-report .report-actions { display: none !important; }
 .coach.anchored { transform: none !important; right: auto !important; bottom: auto !important; transition: left .5s cubic-bezier(.22,.7,.2,1), top .5s cubic-bezier(.22,.7,.2,1), opacity .35s; }
 .coach.wrap { padding: 30px; }
 .coach.wrap h2 { font-size: 24px; } .coach.wrap .sub { font-size: 15px; } .coach.wrap .row { margin-top: 16px; }
-.coach .illus { display: block; width: 220px; height: 150px; margin: -6px auto 14px; }
+.coach .illus { display: block; width: 280px; height: 190px; margin: 22px auto 0; }
 body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scaleX(-1) scale(1.08); transition: filter .6s; }
 .intro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 85; transition: opacity .6s; }
 .intro.off { opacity: 0; pointer-events: none; }
-.coach.bubble { background: #FCF8F5 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: opacity .35s !important; transform: translateY(-100%) !important; transform-origin: 0 100%; width: min(460px, calc(100vw - 48px)); }
+.coach.bubble { transition: opacity .35s !important; background: #FCF8F5 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: opacity .35s !important; transform: translateY(-100%) !important; transform-origin: 0 100%; width: min(460px, calc(100vw - 48px)); }
 .coach .tail { display: none; position: absolute; left: -30px; top: auto; bottom: 30px; width: 36px; height: 44px; overflow: visible; }
 .coach.bubble .tail { display: block; }
 .coach .tail path { fill: #FCF8F5; stroke: none !important; }
@@ -183,7 +183,7 @@ intro.className = 'intro'; intro.src = '/try/intro.html?ground=pn'; intro.title 
 intro.setAttribute('aria-hidden', 'true');
 document.body.append(intro);
 const INTRO_MS = 4200;
-const TAIL = '<svg class="tail" viewBox="0 0 36 44" aria-hidden="true"><path d="M36 6 L 3.5 35.5 Q 1 38, 4.5 38.2 L 36 28 Z"/></svg>';
+const TAIL = '<svg class="tail" viewBox="0 0 36 44" aria-hidden="true"><path d="M36 5 L 10 31 Q 4.5 37, 12 36.6 L 36 30 Z"/></svg>';
 function speak() {
   let i = 0;
   coach.querySelectorAll('h2, .sub').forEach(el => {
@@ -213,8 +213,8 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
-  const ill = STEPS[stepId]?.anim ? '<canvas class="illus" id="try-illus" width="440" height="300" aria-hidden="true"></canvas>' : '';
-  coach.innerHTML = ill + `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p></div><h2>${title}</h2><p class="sub">${sub}</p>${row ? `<div class="row">${row}</div>` : ''}`;
+  const ill = STEPS[stepId]?.anim ? '<canvas class="illus" id="try-illus" width="560" height="380" aria-hidden="true"></canvas>' : '';
+  coach.innerHTML = `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p></div><h2>${title}</h2><p class="sub">${sub}</p>` + ill + (row ? `<div class="row">${row}</div>` : '');   // words first, then the figure just above the button
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
 
@@ -363,8 +363,8 @@ function placeCoach(px) {
     coach.classList.toggle('hold', !show);
     if (show && !coach.classList.contains('bubble')) { coach.classList.add('bubble', 'anchored'); coach.classList.remove('pop', 'mid'); if (!coach.querySelector('.tail')) coach.insertAdjacentHTML('beforeend', TAIL); speak(); void coach.offsetWidth; coach.classList.add('pop'); }
     if (hd) {
-      coach.style.left = Math.min(innerWidth - coach.offsetWidth - 20, hd.x + hd.r + 46) + 'px';
-      coach.style.top = Math.max(coach.offsetHeight + 20, Math.min(hd.y + hd.r * 1.1, (hd.shoulder || 1e9) - 18)) + 'px';   // bottom edge stays above the dashed shoulder line
+      coach.style.left = Math.min(innerWidth - coach.offsetWidth - 20, hd.x + hd.r + 40) + 'px';
+      coach.style.top = Math.max(coach.offsetHeight + 20, Math.min(hd.y + hd.r * 1.2, (hd.shoulder || 1e9) - 18)) + 'px';   // bottom edge stays above the dashed shoulder line
     }
     return;
   }
@@ -407,7 +407,7 @@ function drawIllus(now) {
   const ctx = cv.getContext('2d'), w = cv.width, h = cv.height, kind = STEPS[stepId]?.anim;
   ctx.clearRect(0, 0, w, h);
   const t = ((now - since) / 2600) % 1;
-  let rise = 0, pose = {}, fit = [210, 200];
+  let rise = 0, pose = {}, fit = [150, 168];
   const swing = ease(Math.min(1, (t < .5 ? t : 1 - t) * 2));   // 0 > 1 > 0 over one loop
   if (kind === 'sit') {
     const k = ease(Math.min(1, t / .55));                  // comes into view and sits, then holds
@@ -417,19 +417,21 @@ function drawIllus(now) {
   } else if (kind === 'calm') {                            // sits well and breathes
     pose = { breath: -3 * Math.sin(t * Math.PI * 2) };
   } else if (kind === 'stretch') {                         // reaches both arms up, then down
-    const k = swing; fit = [260, 290];
+    const k = swing; fit = [225, 275];
     pose = { eL: [-58 + 24 * k, -66 - 130 * k], wL: [-40 + 18 * k, -14 - 252 * k], eR: [58 - 24 * k, -66 - 130 * k], wR: [40 - 18 * k, -14 - 252 * k], head: 0 };
   } else if (kind === 'wave') {                            // waves goodbye with one hand
-    const k = Math.sin(t * Math.PI * 4); fit = [260, 290];
+    const k = Math.sin(t * Math.PI * 4); fit = [225, 275];
     pose = { eR: [70, -150], wR: [96 + 22 * k, -226] };
   }
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h - 30); ctx.clip();
+  // the figure's hands rest right on the desk line (no gap under them)
+  const desk = h - 30;
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, desk); ctx.clip();
   ctx.translate(0, rise);
-  drawSeated(ctx, w, h - 40, pose, { fit });
+  drawSeated(ctx, w, desk, pose, { fit, anchor: 1.01 });
   ctx.restore();
   // Just the desk edge in front, no laptop.
   ctx.strokeStyle = '#141412'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(w / 2 - 175, h - 30); ctx.lineTo(w / 2 + 175, h - 30); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w / 2 - 200, desk); ctx.lineTo(w / 2 + 200, desk); ctx.stroke();
 }
 
 function lamp() {
