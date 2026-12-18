@@ -21,7 +21,7 @@ body.demo:not(.demo-quiet) .panel > *:not([hidden]) { min-height: 100%; box-sizi
 body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo #ask-form, body.demo #welcome { display: none !important; }
 .coach { position: fixed; z-index: 90; left: 50%; transform: translateX(-50%); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #141412;
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
-  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 24px 60px -28px rgba(60,66,52,.45); transition: opacity .35s; }
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px rgba(20,20,18,.06), 0 4px 14px rgba(20,20,18,.08), 0 30px 70px -24px rgba(30,34,28,.5); transition: opacity .35s; }
 .coach { top: 24px; width: min(540px, calc(100vw - 48px)); border-radius: 30px; padding: 34px 36px 36px; }
 .coach { overflow: visible !important; }
 /* Session report: the card moves up and gets a little smaller so the guide fits under it. */

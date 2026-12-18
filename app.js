@@ -1798,7 +1798,7 @@ async function togglePip() {
     *{box-sizing:border-box;margin:0}
     html,body{height:100%}
     body{font:14px/1.35 -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',sans-serif;letter-spacing:-.011em;color:#0d0d0d;
-      background:#fff;display:flex;gap:16px;align-items:center;padding:18px 20px;position:relative;overflow:hidden}
+      background:#fff;display:flex;gap:16px;align-items:center;padding:18px;position:relative;overflow:hidden}
     /* Same drifting wash as the Focus and Break cards. */
     @property --sig{syntax:'<color>';inherits:true;initial-value:#96d6a5}
     @property --g1x{syntax:'<percentage>';inherits:false;initial-value:12%}
