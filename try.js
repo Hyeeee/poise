@@ -42,6 +42,14 @@ body.demo-report .report-actions { display: none !important; }
 .coach.wrap h2 { font-size: 24px; } .coach.wrap .sub { font-size: 15px; } .coach.wrap .row { margin-top: 16px; }
 .coach .illus { display: block; width: 220px; height: 150px; margin: -6px auto 14px; }
 body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scale(1.08); transition: filter .6s; }
+.intro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 85; transition: opacity .6s; }
+.intro.off { opacity: 0; pointer-events: none; }
+.coach.bubble { transform: translateY(-50%) !important; transform-origin: 0 50%; width: min(460px, calc(100vw - 48px)); }
+.coach.bubble::before { content: ''; position: absolute; left: -14px; top: 50%; width: 28px; height: 28px; margin-top: -14px; transform: rotate(45deg);
+  background: rgba(255,255,250,.82); border-radius: 4px; box-shadow: -1px 1px 0 rgba(20,20,18,.04); }
+.coach.hold { opacity: 0; pointer-events: none; }
+.coach.bubble.pop { animation: bubble-in .7s cubic-bezier(.22,.9,.25,1.15); }
+@keyframes bubble-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
 .coach.mid.over { top: calc(50% + 120px); }
 .coach.brkpos { top: 24px; left: calc((100vw - min(500px, 40vw) - 40px) / 2); width: min(460px, calc(60vw - 80px)); }
@@ -164,6 +172,14 @@ sheet.innerHTML = `<div class="win"><div class="chrome">
   </div></div>`;
 document.body.append(sheet);
 
+// First screen: the Poise thumbnail plays full screen (the figure drifting at a desk). After a few
+// seconds its status chip fades and the guide appears as a speech bubble from the figure's head.
+const intro = document.createElement('iframe');
+intro.className = 'intro'; intro.src = '/try/intro.html?ground=pn'; intro.title = 'Poise'; intro.tabIndex = -1;
+intro.setAttribute('aria-hidden', 'true');
+document.body.append(intro);
+const INTRO_MS = 3800;
+
 // ---------- Steps ----------
 // n = step number shown to the visitor (1 to 5).
 const TOTAL = 6;
@@ -192,7 +208,6 @@ let goneSince = 0, hereSince = 0;
 
 const STEPS = {
   wait: {
-    anim: 'sit',
     enter() {
       show({ title: 'Have a seat.', sub: 'Sit in front of this laptop and press Start. Poise will walk you through everything.',
         row: '<button id="try-start">Start</button>' });
@@ -326,6 +341,19 @@ function pipGlow(mode) { glowOn = !!mode; ring.dataset.mode = mode || ''; if (!m
 // The guide moves to where the visitor should look: under the reply box while they write,
 // and right next to the mini window while they slouch and sit back up. Other steps stay in the middle.
 function placeCoach(px) {
+  if (stepId === 'wait' && !intro.classList.contains('off')) {
+    const w = intro.contentWindow, hd = w && w.HEAD, t = performance.now() - since;
+    if (w) w.CHIP_FADE = Math.min(1, Math.max(0, (t - INTRO_MS + 600) / 600));
+    const show = hd && t > INTRO_MS;
+    coach.classList.toggle('hold', !show);
+    if (show && !coach.classList.contains('bubble')) { coach.classList.add('bubble', 'anchored'); coach.classList.remove('pop', 'mid'); void coach.offsetWidth; coach.classList.add('pop'); }
+    if (hd) {
+      coach.style.left = Math.min(innerWidth - coach.offsetWidth - 20, hd.x + hd.r + 46) + 'px';
+      coach.style.top = Math.max(coach.offsetHeight / 2 + 20, Math.min(innerHeight - coach.offsetHeight / 2 - 20, hd.y)) + 'px';
+    }
+    return;
+  }
+  coach.classList.remove('bubble', 'hold');
   // While the mini window is open (writing, slouching, sitting back up), the guide card wraps
   // around it: the words sit on top and the mini window sits inside the card's lower part.
   const wrap = px && ['typing', 'drift', 'back'].includes(stepId) && !sheet.hidden;
@@ -401,6 +429,8 @@ function go(id) {
   coach.style.display = ''; document.body.classList.remove('demo-report');
   document.body.classList.toggle('demo-quiet', id !== 'inbreak');
   document.body.classList.toggle('demo-blur', id === 'wait');
+  intro.classList.toggle('off', id !== 'wait');
+  if (id === 'wait') { coach.classList.add('hold'); coach.classList.remove('bubble'); }
   step.enter();
 }
 
