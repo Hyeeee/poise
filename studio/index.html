@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Poise open studio</title>
-<meta name="claude:search" content="A full-screen iPad display page for the Poise light bar at an open studio, styled like the Poise case study cover. A moving colour gradient sits behind a short title, with three numbered steps for trying Poise at the demo laptop on the right.">
+<meta name="claude:search" content="A full-screen iPad display page for the Poise light bar at an open studio, styled like the Poise case study cover. A moving colour gradient sits behind a short title, with short notes on what Poise means, why it was made and how it works, plus a LinkedIn QR code.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -43,31 +43,38 @@ li p{font-size:max(calc(var(--s)*26),15px);color:rgba(20,20,18,.72);line-height:
 .qr svg{display:block;width:100%;height:100%}
 .qr p{font-size:max(calc(var(--s)*24),14px);line-height:1.35;color:rgba(20,20,18,.62)}
 .qr b{display:block;font-weight:500;color:rgba(20,20,18,.85);font-size:max(calc(var(--s)*28),16px)}
+.about{display:grid;gap:max(calc(var(--s)*36),16px);max-width:max(calc(var(--s)*900),300px)}
+.about b{display:block;font-weight:500;color:rgba(20,20,18,.85);font-size:max(calc(var(--s)*28),15px);letter-spacing:-.01em;margin-bottom:calc(var(--s)*8)}
+.about p{font-size:max(calc(var(--s)*24),13px);line-height:1.5;color:rgba(20,20,18,.68)}
 /* Portrait iPad: the dot figure on top, then the title, then the three steps, all scaled to the width */
 @media(orientation:portrait){
-:root{--s:calc(min(100vw,75vh)/1080)}
-.mid{flex-direction:column;align-items:flex-start;justify-content:center;margin:auto 0;padding-left:calc(var(--s)*20);gap:calc(var(--s)*56)}
-.agent{order:-1;width:min(46vw,26vh);margin:0 0 0 calc(var(--s)*-24)}
-.left{gap:calc(var(--s)*84)}
-h1{font-size:calc(var(--s)*94)}
-ol{gap:calc(var(--s)*44)}
-li b{font-size:calc(var(--s)*40)}
-li i,li p{font-size:calc(var(--s)*30)}
-li i{line-height:calc(var(--s)*56)}
-li p{white-space:normal}
-.qr{top:calc(env(safe-area-inset-top,0px) + var(--padx));bottom:auto;flex-direction:row-reverse;text-align:right}
-.qr .code{width:calc(var(--s)*170)}
+:root{--s:calc(min(100vw,66vh)/1080)}
+.mid{flex-direction:column;align-items:flex-start;justify-content:center;margin:auto 0;padding-left:calc(var(--s)*20);gap:calc(var(--s)*44)}
+.agent{order:-1;width:min(36vw,19vh);margin:0 0 0 calc(var(--s)*-24)}
+.left{gap:calc(var(--s)*60)}
+h1{font-size:calc(var(--s)*76)}
+ol{gap:calc(var(--s)*38)}
+li b{font-size:calc(var(--s)*33)}
+li i,li p{font-size:calc(var(--s)*25)}
+li i{line-height:calc(var(--s)*46)}
+.about b{font-size:calc(var(--s)*32)}
+.about p{font-size:calc(var(--s)*26)}
+.about{max-width:none;gap:calc(var(--s)*40)}
+.qr{position:static;flex:none;margin:calc(var(--s)*40) 0 0 calc(var(--s)*20);gap:calc(var(--s)*18)}
+.qr .code{width:calc(var(--s)*104);padding:calc(var(--s)*10);border-radius:calc(var(--s)*14)}
+.qr b{font-size:calc(var(--s)*24)}
+.qr p{font-size:calc(var(--s)*20)}
 }
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <main>
 <div class="mid">
 <div class="left"><h1>Sit and work.<span>The light watches<br>your posture.</span></h1>
-<ol>
-<li><i>01</i><div><b>Work as usual</b><p>Type, read or study like you normally would.</p></div></li>
-<li><i>02</i><div><b>Watch the light</b><p>Slouch for 5 seconds and the white fades to red.</p></div></li>
-<li><i>03</i><div><b>Try Break mode</b><p>Switch to Break mode for stretches and a game.</p></div></li>
-</ol></div>
+<div class="about">
+<section><b>What Poise means</b><p>Poise is the calm, balanced way you hold yourself when you are not even thinking about it. That quiet ease is what I wanted to give back to people who sit all day.</p></section>
+<section><b>Why I made it</b><p>I spend long hours at my desk and only notice my back once it already hurts. Apps that buzz and pop up made me tune them out, so I wanted something gentler that just shares the room with you.</p></section>
+<section><b>How it works</b><p>Sit and work like you usually do. Poise learns your posture, and if you slouch for a while the light slowly turns from white to red. Sit back up and it fades back to white.</p></section>
+</div></div>
 <div class="agent" aria-hidden="true"></div>
 
 </div>
