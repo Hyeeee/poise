@@ -40,7 +40,8 @@ li p{font-size:max(calc(var(--s)*26),15px);color:rgba(20,20,18,.72);line-height:
 .foot{display:flex;justify-content:space-between;gap:16px;font-size:max(calc(var(--s)*24),14px);color:rgba(20,20,18,.6)}
 .qr{position:absolute;right:max(var(--padx),env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + var(--padx));display:flex;align-items:center;gap:max(calc(var(--s)*24),12px)}
 .qr .code{width:max(calc(var(--s)*150),84px);aspect-ratio:1;background:#fff;border-radius:max(calc(var(--s)*20),10px);padding:max(calc(var(--s)*16),9px);box-shadow:0 10px 30px -14px rgba(20,30,25,.35)}
-.qr svg{display:block;width:100%;height:100%}
+.qr .code{flex:none;display:grid;place-items:center;box-sizing:border-box}
+.qr svg{display:block;width:100%;height:auto;aspect-ratio:1}   /* same white margin on all four sides */
 .qr p{font-size:max(calc(var(--s)*24),14px);line-height:1.35;color:rgba(20,20,18,.62)}
 .qr b{display:block;font-weight:500;color:rgba(20,20,18,.85);font-size:max(calc(var(--s)*28),16px)}
 .about{display:grid;gap:max(calc(var(--s)*36),16px);max-width:max(calc(var(--s)*900),300px)}
@@ -70,11 +71,7 @@ li i{line-height:calc(var(--s)*46)}
 <main>
 <div class="mid">
 <div class="left"><h1>Sit and work.<span>The light watches<br>your posture.</span></h1>
-<div class="about">
-<section><b>What Poise means</b><p>Poise is the calm, balanced way you hold yourself when you are not even thinking about it. That quiet ease is what I wanted to give back to people who sit all day.</p></section>
-<section><b>Why I made it</b><p>I spend long hours at my desk and only notice my back once it already hurts. Apps that buzz and pop up made me tune them out, so I wanted something gentler that just shares the room with you.</p></section>
-<section><b>How it works</b><p>Sit and work like you usually do. Poise learns your posture, and if you slouch for a while the light slowly turns from white to red. Sit back up and it fades back to white.</p></section>
-</div></div>
+<div class="about"><p>Poise is the calm way you hold yourself without thinking about it. Instead of buzzing at you, a soft light sits by your desk and slowly turns red when you slouch. Sit back up and it fades back to white.</p></div></div>
 <div class="agent" aria-hidden="true"></div>
 
 </div>
