@@ -358,6 +358,8 @@ function pipGlow(mode) { glowOn = !!mode; ring.dataset.mode = mode || ''; if (!m
 // and right next to the mini window while they slouch and sit back up. Other steps stay in the middle.
 function placeCoach(px) {
   if (stepId === 'wait' && !intro.classList.contains('off')) {
+    coach.style.width = coach.style.paddingBottom = '';   // nothing left over from the mini window steps
+    coach.classList.remove('wrap', 'low', 'brkpos');
     const w = intro.contentWindow, hd = w && w.HEAD, t = performance.now() - since;
     if (w) w.CHIP_FADE = Math.min(1, Math.max(0, (t - INTRO_MS + 600) / 600));
     const show = hd && t > INTRO_MS;
