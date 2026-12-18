@@ -34,6 +34,9 @@ def lines():
     report = (ROOT / "report.js").read_text(encoding="utf-8")
     block = report.split("const SAY = {", 1)[1].split("};", 1)[0]
     found += re.findall(r":\s*'((?:[^'\\]|\\.)*)'", block)
+    tour = (ROOT / "try.js").read_text(encoding="utf-8")
+    block = tour.split("export const VO = {", 1)[1].split("};", 1)[0]
+    found += [a or b for a, b in re.findall(r":\s*(?:'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\")", block)]   # open studio walkthrough lines
     return [t.replace("\\'", "'") for t in dict.fromkeys(found)]
 
 async def main():

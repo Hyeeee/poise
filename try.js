@@ -5,6 +5,31 @@
 // It drives the normal app through window.__poise (set up at the end of app.js).
 const P = window.__poise;
 import { drawSeated } from './figure.js';
+import { speak as say, stopVoice } from './onboarding.js';
+import { store } from './settings.js';
+
+// ---------- Voice ----------
+// Poise's default voice (Ava) says one short line on each step.
+// Pre-recorded files come from tools/make-voice.py; until a line has one, the browser voice reads it.
+export const VO = {
+  wait: "Hi, I'm Poise. Have a seat and press Start.",
+  ref: 'Sit the way you normally do. When you feel comfortable, press the button.',
+  work: "Got it. Now I'll move into a small window and keep an eye on you while you work.",
+  typing: 'Write a quick reply to Jamie. The light stays white while you sit well.',
+  sent: "Nice. Now let's see what happens when you slouch.",
+  drift: 'Slouch a little and hold it. Watch the light bar.',
+  back: 'See, it turned red. Sit back up and it fades back to white.',
+  report: "That's it. End the session and I'll show you how you sat.",
+  inreport: "Here's your report. Next, let's take a short break.",
+  brk: "Here's your report. Next, let's take a short break.",
+  inbreak: "Follow along with me. Tap End break when you're done.",
+  done: "That's Poise. Thanks for trying it.",
+};
+function voice(id) {
+  if (!VO[id]) return;
+  store.state.voice = true; store.state.voiceId = 'ava';   // the walkthrough always talks, in the default voice (not saved)
+  say(VO[id]);
+}
 const $ = id => document.getElementById(id);
 
 // ---------- Styles ----------
@@ -397,7 +422,7 @@ const STEPS = {
 function sendReply() {
   const box = $('try-note'), v = box.value.trim(); if (!v) { box.focus(); return; }
   $('try-sent-body').textContent = v; $('try-sent').hidden = false; $('try-reply').hidden = true; box.value = '';
-  if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); if (t) t.textContent = 'Sent. Keep sitting like this.'; if (u) u.textContent = 'Next, try slouching.'; }
+  if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); voice('sent'); if (t) t.textContent = 'Sent. Keep sitting like this.'; if (u) u.textContent = 'Next, try slouching.'; }
 }
 $('try-note').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendReply(); } });
 $('try-send').onclick = sendReply;
@@ -547,6 +572,7 @@ function go(id) {
   intro.classList.toggle('off', id !== 'wait');
   if (id === 'wait') { coach.classList.add('hold'); coach.classList.remove('bubble'); }
   step.enter();
+  voice(id);
 }
 
 // Visitor left: put everything back the way it was for the next person.
@@ -556,6 +582,7 @@ function reset() {
   if (!$('report').hidden) $('report-break')?.click();
   if (P.screen() === 'break') P.setScreen('work');
   P.clearRef();
+  stopVoice();
   go('wait');
 }
 
