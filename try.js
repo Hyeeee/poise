@@ -52,7 +52,7 @@ body .coach.coach.coach.wrap::before, body .coach.coach.coach.wrap::after { disp
 body .coach.coach.coach.wrap { padding: 30px; background: #fdfdfb !important; box-shadow: 0 0 0 1px rgba(20,20,18,.1), 0 12px 32px rgba(20,20,18,.22), 0 40px 100px -10px rgba(20,24,18,.55) !important; }
 body.demo-dim::after { content: ''; position: fixed; inset: 0; z-index: 80; background: rgba(28,30,26,.22); pointer-events: none; }
 .coach.wrap h2 { font-size: 24px; } .coach.wrap .sub { font-size: 15px; } .coach.wrap .row { margin-top: 16px; }
-.coach .illus { display: block; width: 280px; height: 220px; margin: 22px auto 0; }
+.coach .illus { display: block; width: 340px; height: 250px; margin: 20px auto 0; }
 body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scaleX(-1) scale(1.08); transition: filter .6s; }
 .intro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 85; transition: opacity .6s; }
 .intro.off { opacity: 0; pointer-events: none; }
@@ -233,7 +233,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
-  const ill = STEPS[stepId]?.anim ? '<canvas class="illus" id="try-illus" width="560" height="440" aria-hidden="true"></canvas>' : '';
+  const ill = STEPS[stepId]?.anim ? '<canvas class="illus" id="try-illus" width="680" height="500" aria-hidden="true"></canvas>' : '';
   coach.innerHTML = `<h2>${title}</h2><p class="sub">${sub}</p>` + ill + (row ? `<div class="row">${row}</div>` : '');   // words first, then the figure just above the button
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
@@ -514,7 +514,7 @@ function drawIllus(now) {
   }
   // Just the desk edge in front, no laptop.
   ctx.strokeStyle = '#141412'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(w / 2 - 200, desk); ctx.lineTo(w / 2 + 200, desk); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w / 2 - 290, desk); ctx.lineTo(w / 2 + 290, desk); ctx.stroke();   // a longer desk
 }
 
 function lamp() {
