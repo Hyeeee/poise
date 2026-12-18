@@ -183,7 +183,7 @@ intro.className = 'intro'; intro.src = '/try/intro.html?ground=pn'; intro.title 
 intro.setAttribute('aria-hidden', 'true');
 document.body.append(intro);
 const INTRO_MS = 4200;
-const TAIL = '<svg class="tail" viewBox="0 0 36 44" aria-hidden="true"><path d="M36 4 C 30 18, 18 30, 2 37 Q 0 38.5, 2.5 39.5 C 18 38, 28 34, 36 28 Z"/></svg>';
+const TAIL = '<svg class="tail" viewBox="0 0 36 44" aria-hidden="true"><path d="M36 6 L 3.5 35.5 Q 1 38, 4.5 38.2 L 36 28 Z"/></svg>';
 function speak() {
   let i = 0;
   coach.querySelectorAll('h2, .sub').forEach(el => {
@@ -423,13 +423,12 @@ function drawIllus(now) {
     const k = Math.sin(t * Math.PI * 4); fit = [260, 290];
     pose = { eR: [70, -150], wR: [96 + 22 * k, -226] };
   }
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h - 40); ctx.clip();
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h - 30); ctx.clip();
   ctx.translate(0, rise);
   drawSeated(ctx, w, h - 40, pose, { fit });
   ctx.restore();
-  // Laptop in front: screen edge and base, drawn as simple lines.
-  ctx.strokeStyle = '#141412'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.fillStyle = '#fbfaf6';
-  ctx.beginPath(); ctx.roundRect(w / 2 - 130, h - 70, 260, 36, 9); ctx.fill(); ctx.stroke();
+  // Just the desk edge in front, no laptop.
+  ctx.strokeStyle = '#141412'; ctx.lineWidth = 4; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(w / 2 - 175, h - 30); ctx.lineTo(w / 2 + 175, h - 30); ctx.stroke();
 }
 
