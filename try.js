@@ -4,6 +4,7 @@
 //   light turns red → sit back up → try Break mode → thanks. When the visitor leaves, it resets.
 // It drives the normal app through window.__poise (set up at the end of app.js).
 const P = window.__poise;
+import { drawSeated } from './figure.js';
 const $ = id => document.getElementById(id);
 
 // ---------- Styles ----------
@@ -39,6 +40,8 @@ body.demo-report .report-actions { display: none !important; }
 .coach.anchored { transform: none !important; right: auto !important; bottom: auto !important; transition: left .5s cubic-bezier(.22,.7,.2,1), top .5s cubic-bezier(.22,.7,.2,1), opacity .35s; }
 .coach.wrap { padding: 30px; }
 .coach.wrap h2 { font-size: 24px; } .coach.wrap .sub { font-size: 15px; } .coach.wrap .row { margin-top: 16px; }
+.coach .illus { display: block; width: 220px; height: 150px; margin: -6px auto 14px; }
+body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scale(1.08); transition: filter .6s; }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
 .coach.mid.over { top: calc(50% + 120px); }
 .coach.brkpos { top: 24px; left: calc((100vw - min(500px, 40vw) - 40px) / 2); width: min(460px, calc(60vw - 80px)); }
@@ -179,7 +182,8 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.toggle('low', stepId === 'inreport');
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
-  coach.innerHTML = `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p></div><h2>${title}</h2><p class="sub">${sub}</p>${row ? `<div class="row">${row}</div>` : ''}`;
+  const ill = STEPS[stepId]?.anim ? '<canvas class="illus" id="try-illus" width="440" height="300" aria-hidden="true"></canvas>' : '';
+  coach.innerHTML = ill + `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p></div><h2>${title}</h2><p class="sub">${sub}</p>${row ? `<div class="row">${row}</div>` : ''}`;
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
 
@@ -188,6 +192,7 @@ let goneSince = 0, hereSince = 0;
 
 const STEPS = {
   wait: {
+    anim: 'sit',
     enter() {
       show({ title: 'Have a seat.', sub: 'Sit in front of this laptop and press Start. Poise will walk you through everything.',
         row: '<button id="try-start">Start</button>' });
@@ -201,6 +206,7 @@ const STEPS = {
   },
   ref: {
     n: 1,
+    anim: 'straight',
     enter() {
       show({ n: 1, title: 'Sit how you usually sit.', sub: 'Get comfortable and look at the screen. When you are ready, press the button.', row: '<button id="try-ref">This is my posture</button>' });
       $('try-ref').onclick = () => {
@@ -257,6 +263,7 @@ const STEPS = {
   },
   report: {
     n: 5,
+    anim: 'calm',
     enter() {
       sheet.hidden = true; P.closePip();
       show({ n: 5, title: 'Now end the session.', sub: 'Poise kept track of how you sat. Press End session to see your report.', row: `<button id="try-end">End session</button>` });
@@ -279,6 +286,7 @@ const STEPS = {
   },
   brk: {
     n: 6,
+    anim: 'stretch',
     enter() {
       sheet.hidden = true; P.closePip();
       show({ n: 6, title: 'Last one. Take a break.', sub: 'When a focus session ends, Poise moves you a little. Stretch, breathe or play a short game.', row: `<button id="try-break">Try Break mode</button>` });
@@ -292,6 +300,7 @@ const STEPS = {
     tick(now) { if (now - since > 1500 && P.screen() === 'work' && $('report').hidden) go('done'); },
   },
   done: {
+    anim: 'wave',
     enter() { show({ title: 'That’s Poise.', sub: 'Thanks for trying it. You can stand up whenever you like.' }); },
     tick(now) { if (now - since > 12000) reset(); },
   },
@@ -347,6 +356,40 @@ function placeRing() {
   ring.hidden = false;
 }
 
+// Little figure inside the card, so the sentence is easy to understand at a glance.
+//   wait: someone sits down in front of a laptop.   ref: they settle up straight and hold still.
+const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+function drawIllus(now) {
+  const cv = $('try-illus'); if (!cv) return;
+  const ctx = cv.getContext('2d'), w = cv.width, h = cv.height, kind = STEPS[stepId]?.anim;
+  ctx.clearRect(0, 0, w, h);
+  const t = ((now - since) / 2600) % 1;
+  let rise = 0, pose = {}, fit = [210, 200];
+  const swing = ease(Math.min(1, (t < .5 ? t : 1 - t) * 2));   // 0 > 1 > 0 over one loop
+  if (kind === 'sit') {
+    const k = ease(Math.min(1, t / .55));                  // comes into view and sits, then holds
+    rise = (1 - k) * 150; pose = { drop: 10 * (1 - k) };
+  } else if (kind === 'straight') {                        // gently slumps and sits back up
+    pose = { drop: 14 * (1 - swing), fwd: .4 * (1 - swing), shrug: -2 * swing };
+  } else if (kind === 'calm') {                            // sits well and breathes
+    pose = { breath: -3 * Math.sin(t * Math.PI * 2) };
+  } else if (kind === 'stretch') {                         // reaches both arms up, then down
+    const k = swing; fit = [260, 290];
+    pose = { eL: [-58 + 24 * k, -66 - 130 * k], wL: [-40 + 18 * k, -14 - 252 * k], eR: [58 - 24 * k, -66 - 130 * k], wR: [40 - 18 * k, -14 - 252 * k], head: 0 };
+  } else if (kind === 'wave') {                            // waves goodbye with one hand
+    const k = Math.sin(t * Math.PI * 4); fit = [260, 290];
+    pose = { eR: [70, -150], wR: [96 + 22 * k, -226] };
+  }
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h - 40); ctx.clip();
+  ctx.translate(0, rise);
+  drawSeated(ctx, w, h - 40, pose, { fit });
+  ctx.restore();
+  // Laptop in front: screen edge and base, drawn as simple lines.
+  ctx.strokeStyle = '#141412'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.fillStyle = '#fbfaf6';
+  ctx.beginPath(); ctx.roundRect(w / 2 - 130, h - 70, 260, 36, 9); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w / 2 - 175, h - 30); ctx.lineTo(w / 2 + 175, h - 30); ctx.stroke();
+}
+
 function lamp() {
   const l = $('try-lamp'); if (!l) return;
   const s = P.state(); l.dataset.s = s === 'red' ? 'red' : s === 'amber' ? 'amber' : 'white';
@@ -357,6 +400,7 @@ function go(id) {
   pipGlow(['drift', 'back'].includes(id) ? 'alert' : false);   // red glow only while slouching; while writing the card itself points there
   coach.style.display = ''; document.body.classList.remove('demo-report');
   document.body.classList.toggle('demo-quiet', id !== 'inbreak');
+  document.body.classList.toggle('demo-blur', id === 'wait');
   step.enter();
 }
 
@@ -389,6 +433,7 @@ function loop() {
   if (stepId !== 'wait' && goneSince && now - goneSince > limit) reset();
   else step.tick(now);
   placeRing();
+  drawIllus(now);
   requestAnimationFrame(loop);
 }
 
