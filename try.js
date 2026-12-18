@@ -41,7 +41,7 @@ body.demo-report .report-actions { display: none !important; }
 .coach.wrap { padding: 30px; }
 .coach.wrap h2 { font-size: 24px; } .coach.wrap .sub { font-size: 15px; } .coach.wrap .row { margin-top: 16px; }
 .coach .illus { display: block; width: 220px; height: 150px; margin: -6px auto 14px; }
-body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scale(1.08); transition: filter .6s; }
+body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scaleX(-1) scale(1.08); transition: filter .6s; }
 .intro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 85; transition: opacity .6s; }
 .intro.off { opacity: 0; pointer-events: none; }
 .coach.bubble { background: #FCF8F5 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: opacity .35s !important; transform: translateY(-100%) !important; transform-origin: 0 100%; width: min(460px, calc(100vw - 48px)); }
@@ -443,7 +443,7 @@ function go(id) {
   pipGlow(['drift', 'back'].includes(id) ? 'alert' : false);   // red glow only while slouching; while writing the card itself points there
   coach.style.display = ''; document.body.classList.remove('demo-report');
   document.body.classList.toggle('demo-quiet', id !== 'inbreak');
-  document.body.classList.toggle('demo-blur', id === 'wait');
+  document.body.classList.toggle('demo-blur', id === 'wait' || id === 'ref');   // camera stays soft behind the first cards
   intro.classList.toggle('off', id !== 'wait');
   if (id === 'wait') { coach.classList.add('hold'); coach.classList.remove('bubble'); }
   step.enter();
