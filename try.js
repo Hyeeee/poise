@@ -41,7 +41,7 @@ body.demo-report .report-actions { display: none !important; }
 @keyframes ring-pulse { 50% { box-shadow: 0 0 0 10px rgba(224,103,92,.6), 0 0 48px 22px rgba(224,103,92,.3); } }
 @media (prefers-reduced-motion: reduce) { .pip-ring { animation: none; } }
 .coach.anchored { transform: none !important; right: auto !important; bottom: auto !important; transition: left .5s cubic-bezier(.22,.7,.2,1), top .5s cubic-bezier(.22,.7,.2,1), opacity .35s; }
-.coach.wrap { padding: 30px; }
+.coach.wrap { padding: 30px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px rgba(20,20,18,.08), 0 8px 24px rgba(20,20,18,.14), 0 40px 90px -20px rgba(20,24,18,.6) !important; }
 .coach.wrap h2 { font-size: 24px; } .coach.wrap .sub { font-size: 15px; } .coach.wrap .row { margin-top: 16px; }
 .coach .illus { display: block; width: 280px; height: 220px; margin: 22px auto 0; }
 body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scaleX(-1) scale(1.08); transition: filter .6s; }
@@ -130,10 +130,16 @@ body .coach.coach.bubble::before, body .coach.coach.bubble::after { display: non
 .worksheet .from i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #e7b45b; color: #fff; font: 600 16px -apple-system, Inter, sans-serif; font-style: normal; }
 .worksheet .body { margin: 0; font-size: 16px; line-height: 1.55; }
 .worksheet .reply { display: flex; gap: 10px; align-items: flex-end; padding: 12px; border-radius: 14px; background: #f4f3ee; box-shadow: 0 0 0 2px #7fae8e inset; }
-.worksheet .reply textarea { flex: 1; resize: none; border: 0; outline: none; background: none; font: 400 17px/1.45 -apple-system, Inter, sans-serif; color: #141412; padding: 6px 4px; }
+.worksheet .reply textarea { flex: 1; resize: none; border: 0; outline: none; background: none; font: 400 17px/1.45 -apple-system, Inter, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; color: #141412; padding: 6px 4px; }
 .worksheet .reply textarea::placeholder { color: rgba(0,0,0,.38); }
 .worksheet .reply button { flex: none; height: auto !important; min-height: 40px; width: auto !important; border: 0 !important; border-radius: 999px !important; padding: 10px 22px !important; background: #4f7fd9; color: #fff; font: 600 15px -apple-system, Inter, sans-serif; cursor: pointer; }
-.worksheet .sent { align-self: flex-end; max-width: 80%; padding: 10px 16px; border-radius: 16px 16px 4px 16px; background: #4f7fd9; color: #fff; font-size: 16px; }
+.worksheet .sent { align-self: stretch; border-top: 1px solid rgba(0,0,0,.08); padding-top: 18px; margin-top: 6px; font-family: Inter, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; color: #141412; }
+.worksheet .sent .eh { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #6b6b68; }
+.worksheet .sent .eh b { font-weight: 600; color: #141412; font-size: 15px; }
+.worksheet .sent .eh i { width: 34px; height: 34px; border-radius: 50%; background: #141412; color: #fff; font-style: normal; font-size: 14px; display: grid; place-items: center; flex: none; }
+.worksheet .sent .eh span { margin-left: auto; color: #2f8a55; font-weight: 500; }
+.worksheet .sent .es { font-size: 14px; color: #6b6b68; margin: 12px 0 8px; }
+.worksheet .sent .eb { font-size: 16px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
 @media (prefers-reduced-motion: reduce) { .coach { transition: none; } .coach.pop { animation: none; } }
 `;
 document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
@@ -174,7 +180,7 @@ sheet.innerHTML = `<div class="win"><div class="chrome">
       <h3>Open studio on Friday?</h3>
       <p class="from"><i>J</i><span><b>Jamie Park</b><br>to me · 2:14 PM</span></p>
       <p class="body">Hey! Are you coming to the open studio on Friday? Let me know so I can save you a seat.</p>
-      <div id="try-sent" class="sent" hidden></div>
+      <div id="try-sent" class="sent" hidden><div class="eh"><i>Y</i><div><b>You</b><br>to Jamie Park</div><span>Sent</span></div><p class="es">Re: Open studio on Friday?</p><p class="eb" id="try-sent-body"></p></div>
       <div class="reply" id="try-reply"><textarea id="try-note" rows="2" placeholder="Write a one line reply to Jamie"></textarea><button id="try-send" type="button">Send</button></div>
     </article>
   </div></div>`;
@@ -352,7 +358,7 @@ const STEPS = {
 // Send the reply (Enter or the Send button): it shows as sent, then the walkthrough moves on.
 function sendReply() {
   const box = $('try-note'), v = box.value.trim(); if (!v) { box.focus(); return; }
-  $('try-sent').textContent = v; $('try-sent').hidden = false; $('try-reply').hidden = true; box.value = '';
+  $('try-sent-body').textContent = v; $('try-sent').hidden = false; $('try-reply').hidden = true; box.value = '';
   if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); if (t) t.textContent = 'Sent. Keep sitting like this.'; if (u) u.textContent = 'Next, you will see what happens when you slouch.'; }
 }
 $('try-note').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendReply(); } });
@@ -478,7 +484,7 @@ function lamp() {
 function go(id) {
   $('try-inrep')?.remove(); coach.classList.remove('hold');
   stepId = id; step = STEPS[id]; since = performance.now(); mark = 0;
-  pipGlow(['drift', 'back'].includes(id) ? 'alert' : false);   // red glow only while slouching; while writing the card itself points there
+  pipGlow(false);   // no glow ring: the guide card around the mini window already points there
   coach.style.display = ''; document.body.classList.remove('demo-report');
   document.body.classList.toggle('demo-quiet', id !== 'inbreak');
   document.body.classList.toggle('demo-blur', id === 'wait' || id === 'ref' || id === 'work');   // camera stays soft behind the first cards
