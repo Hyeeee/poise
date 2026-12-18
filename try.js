@@ -353,7 +353,16 @@ const STEPS = {
       const say = () => stepId === 'inbreak' && P.say && P.say('Follow along with me. Tap End break when you are done.');
       setTimeout(say, 900); setTimeout(say, 9000);
     },
-    tick(now) { if (now - since > 1500 && P.screen() === 'work' && $('report').hidden) go('done'); },
+    tick(now) {
+      // the break summary gets one button too, like the focus report: Finish goes to the last card
+      const rep = !$('report').hidden;
+      document.body.classList.toggle('demo-report', rep);
+      if (rep && !$('try-inrep')) {
+        document.querySelector('#report .report-card')?.insertAdjacentHTML('beforeend', `<div id="try-inrep"><button id="try-finish">Finish</button></div>`);
+        $('try-finish').onclick = () => $('report-break')?.click();
+      }
+      if (now - since > 1500 && P.screen() === 'work' && !rep) { document.body.classList.remove('demo-report'); go('done'); }
+    },
   },
   done: {
     anim: 'wave',
