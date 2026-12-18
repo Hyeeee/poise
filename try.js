@@ -48,6 +48,7 @@ body.demo-report .report-actions { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .pip-ring { animation: none; } }
 .coach.anchored { transform: none !important; right: auto !important; bottom: auto !important; transition: left .5s cubic-bezier(.22,.7,.2,1), top .5s cubic-bezier(.22,.7,.2,1), opacity .35s; }
 body .coach.coach.coach { box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px rgba(20,20,18,.06), 0 4px 14px rgba(20,20,18,.08), 0 30px 70px -24px rgba(30,34,28,.5) !important; }
+body .coach.coach.coach.wrap::before, body .coach.coach.coach.wrap::after { display: none !important; }   /* no glow spilling outside the card */
 body .coach.coach.coach.wrap { padding: 30px; background: #fdfdfb !important; box-shadow: 0 0 0 1px rgba(20,20,18,.1), 0 12px 32px rgba(20,20,18,.22), 0 40px 100px -10px rgba(20,24,18,.55) !important; }
 body.demo-dim::after { content: ''; position: fixed; inset: 0; z-index: 80; background: rgba(28,30,26,.22); pointer-events: none; }
 .coach.wrap h2 { font-size: 24px; } .coach.wrap .sub { font-size: 15px; } .coach.wrap .row { margin-top: 16px; }
@@ -416,7 +417,7 @@ function placeCoach(px) {
   const wrap = px && ['typing', 'drift', 'back'].includes(stepId) && !sheet.hidden;
   coach.classList.toggle('anchored', !!wrap);
   coach.classList.toggle('wrap', !!wrap);
-  document.body.classList.toggle('demo-dim', !!wrap);   // grey the page a little so the white card stands out
+  document.body.classList.toggle('demo-dim', !!wrap && stepId !== 'typing');   // the email stays bright while writing   // grey the page a little so the white card stands out
   if (!wrap) { coach.style.left = coach.style.top = coach.style.width = coach.style.paddingBottom = ''; return; }
   // Even room on every side of the mini window; the card stays on screen with a small edge margin.
   const pad = 30, edge = 10;
