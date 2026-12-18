@@ -528,7 +528,7 @@ function go(id) {
   pipGlow(false);   // no glow ring: the guide card around the mini window already points there
   coach.style.display = ''; document.body.classList.remove('demo-report');
   document.body.classList.toggle('demo-quiet', id !== 'inbreak');
-  document.body.classList.toggle('demo-blur', id === 'wait' || id === 'ref' || id === 'work' || id === 'done');   // camera stays soft behind the first cards
+  document.body.classList.toggle('demo-blur', id === 'wait' || id === 'ref' || id === 'work' || id === 'report' || id === 'done');   // camera stays soft behind the first cards
   intro.classList.toggle('off', id !== 'wait');
   if (id === 'wait') { coach.classList.add('hold'); coach.classList.remove('bubble'); }
   step.enter();
