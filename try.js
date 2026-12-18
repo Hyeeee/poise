@@ -25,8 +25,9 @@ export const VO = {
   inbreak: "Follow along with me. Tap End break when you're done.",
   done: "That's Poise. Thanks for trying it.",
 };
+let muted = false;   // the corner sound button switches music and voice off together
 function voice(id) {
-  if (!VO[id]) return;
+  if (!VO[id] || muted) return;
   store.state.voice = true; store.state.voiceId = 'ava';   // the walkthrough always talks, in the default voice (not saved)
   say(VO[id]);
 }
@@ -195,9 +196,9 @@ document.body.append(coach);
 // Background music: on for every visitor, with a corner button to switch it off or back on.
 const music = document.createElement('button');
 music.className = 'music-btn try-music';
-music.setAttribute('aria-label', 'Background music');
+music.setAttribute('aria-label', 'Sound');
 music.innerHTML = '<svg class="i-on" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M4 4l16 16"/></svg>';
-music.onclick = e => { e.stopPropagation(); P.setMusic(music.classList.contains('off')); };
+music.onclick = e => { e.stopPropagation(); const on = music.classList.contains('off'); P.setMusic(on); muted = !on; store.state.voice = !muted; if (muted) stopVoice(); };
 document.body.append(music);
 P.setMusic(true);   // plays as soon as the browser allows sound (the first tap)
 
