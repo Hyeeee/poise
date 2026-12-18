@@ -47,10 +47,11 @@ body.demo-report .report-actions { display: none !important; }
 body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scaleX(-1) scale(1.08); transition: filter .6s; }
 .intro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 85; transition: opacity .6s; }
 .intro.off { opacity: 0; pointer-events: none; }
-.coach.bubble { transition: opacity .35s !important; background: #FCF8F5 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: opacity .35s !important; transform: translateY(-100%) !important; transform-origin: 0 100%; width: min(460px, calc(100vw - 48px)); }
+body .coach.coach.bubble { transition: opacity .35s !important; background: #FBFAF7 !important; background-image: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: opacity .35s !important; transform: translateY(-100%) !important; transform-origin: 0 100%; width: min(460px, calc(100vw - 48px)); }
 .coach .tail { display: none; position: absolute; left: -30px; top: auto; bottom: 30px; width: 36px; height: 44px; overflow: visible; }
 .coach.bubble .tail { display: block; }
-.coach .tail path { fill: #FCF8F5; stroke: none !important; }
+.coach .tail path { fill: #FBFAF7; stroke: none !important; }
+body .coach.coach.bubble::before, body .coach.coach.bubble::after { display: none !important; }
 .coach.talk h2 .w, .coach.talk .sub .w { opacity: 0; display: inline-block; animation: word .32s ease-out forwards; }
 .coach.talk .top, .coach.talk .row { opacity: 0; animation: word .4s ease-out forwards; }
 @keyframes word { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
@@ -250,7 +251,7 @@ const STEPS = {
   },
   work: {
     n: 2,
-    anim: 'calm',
+    anim: 'type',
     enter() {
       show({ n: 2, title: 'Now work like you normally would.', sub: 'Poise steps aside into a small window and keeps watching while you work.', row: `<button id="try-work">Start working</button>` });
       $('try-work').onclick = async () => {
@@ -429,6 +430,9 @@ function drawIllus(now) {
     rise = (1 - k) * 150; pose = { drop: 10 * (1 - k) };
   } else if (kind === 'straight') {                        // gently slumps and sits back up
     pose = { drop: 14 * (1 - swing), fwd: .4 * (1 - swing), shrug: -2 * swing };
+  } else if (kind === 'type') {                           // types at the desk while a small window keeps watch
+    const a = Math.max(0, Math.sin(now / 110)), b = Math.max(0, Math.sin(now / 110 + 2.2));
+    pose = { eL: [-56, -64], wL: [-38, -14 - 7 * a], eR: [56, -64], wR: [38, -14 - 7 * b] };
   } else if (kind === 'calm') {                            // sits well and breathes
     pose = { breath: -3 * Math.sin(t * Math.PI * 2) };
   } else if (kind === 'stretch') {                         // reaches both arms up, then down
@@ -440,10 +444,27 @@ function drawIllus(now) {
   }
   // the figure's hands rest right on the desk line (no gap under them)
   const desk = h - 30;
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, desk + 14); ctx.clip();   // a little below the line so the hands stay whole
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, desk); ctx.clip();   // the desk edge hides the hands, like the opening drawing
   ctx.translate(0, rise);
-  drawSeated(ctx, w, desk, pose, { fit, anchor: 1 });
+  drawSeated(ctx, w, desk, pose, { fit, anchor: 1.035 });
   ctx.restore();
+  if (kind === 'type') {
+    // the small Poise window, floating up at the side: a title bar and a tiny figure that says all is well
+    const k = ease(Math.min(1, ((now - since) / 900))), x = w - 170 + (1 - k) * 40, y = 18, ww = 150, hh = 96;
+    ctx.save(); ctx.globalAlpha = k;
+    ctx.fillStyle = '#fbfaf6'; ctx.strokeStyle = '#141412'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(x, y, ww, hh, 16); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y + 24); ctx.lineTo(x + ww, y + 24); ctx.stroke();
+    ctx.fillStyle = '#141412'; [0, 1, 2].forEach(i => { ctx.beginPath(); ctx.arc(x + 16 + i * 12, y + 12, 3.2, 0, 7); ctx.fill(); });
+    ctx.beginPath(); ctx.roundRect(x + 14, y + 36, 46, 46, 10); ctx.fillStyle = '#e4efe3'; ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 37, y + 52, 8, 0, 7); ctx.fillStyle = '#fbfaf6'; ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(x + 25, y + 63, 24, 19, 5); ctx.fillStyle = '#141412'; ctx.fill();
+    ctx.lineCap = 'round'; ctx.lineWidth = 6; ctx.strokeStyle = '#141412';
+    ctx.beginPath(); ctx.moveTo(x + 72, y + 48); ctx.lineTo(x + 132, y + 48); ctx.stroke();
+    ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(20,20,18,.3)';
+    ctx.beginPath(); ctx.moveTo(x + 72, y + 66); ctx.lineTo(x + 116, y + 66); ctx.stroke();
+    ctx.restore();
+  }
   // Just the desk edge in front, no laptop.
   ctx.strokeStyle = '#141412'; ctx.lineWidth = 4; ctx.lineCap = 'round';
   ctx.beginPath(); ctx.moveTo(w / 2 - 200, desk); ctx.lineTo(w / 2 + 200, desk); ctx.stroke();
