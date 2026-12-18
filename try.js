@@ -36,6 +36,9 @@ body.demo-report .report-actions { display: none !important; }
 @keyframes ring-calm { 50% { box-shadow: 0 0 0 10px rgba(127,174,142,.6), 0 0 48px 22px rgba(127,174,142,.3); } }
 @keyframes ring-pulse { 50% { box-shadow: 0 0 0 10px rgba(224,103,92,.6), 0 0 48px 22px rgba(224,103,92,.3); } }
 @media (prefers-reduced-motion: reduce) { .pip-ring { animation: none; } }
+.coach.anchored { transform: none !important; right: auto !important; bottom: auto !important; transition: left .5s cubic-bezier(.22,.7,.2,1), top .5s cubic-bezier(.22,.7,.2,1), opacity .35s; }
+.coach.wrap { padding: 30px; }
+.coach.wrap h2 { font-size: 24px; } .coach.wrap .sub { font-size: 15px; } .coach.wrap .row { margin-top: 16px; }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
 .coach.mid.over { top: calc(50% + 120px); }
 .coach.brkpos { top: 24px; left: calc((100vw - min(500px, 40vw) - 40px) / 2); width: min(460px, calc(60vw - 80px)); }
@@ -311,9 +314,33 @@ ring.className = 'pip-ring'; ring.hidden = true;
 document.body.append(ring);
 let glowOn = false;
 function pipGlow(mode) { glowOn = !!mode; ring.dataset.mode = mode || ''; if (!mode) ring.hidden = true; }
+// The guide moves to where the visitor should look: under the reply box while they write,
+// and right next to the mini window while they slouch and sit back up. Other steps stay in the middle.
+function placeCoach(px) {
+  // While the mini window is open (writing, slouching, sitting back up), the guide card wraps
+  // around it: the words sit on top and the mini window sits inside the card's lower part.
+  const wrap = px && ['typing', 'drift', 'back'].includes(stepId) && !sheet.hidden;
+  coach.classList.toggle('anchored', !!wrap);
+  coach.classList.toggle('wrap', !!wrap);
+  if (!wrap) { coach.style.left = coach.style.top = coach.style.width = coach.style.paddingBottom = ''; return; }
+  // Even room on every side of the mini window; the card stays on screen with a small edge margin.
+  const pad = 30, edge = 10;
+  const left = Math.max(edge, px.left - pad), right = Math.min(innerWidth - edge, px.left + px.width + pad);
+  const bottom = Math.min(innerHeight - edge, px.top + px.height + pad);
+  coach.style.width = right - left + 'px';
+  coach.style.paddingBottom = bottom - px.top + pad + 'px';
+  coach.style.left = left + 'px';
+  coach.style.top = bottom - coach.offsetHeight + 'px';
+}
 function placeRing() {
-  const r = glowOn && P.pipRect?.();
-  if (!r) { ring.hidden = true; return; }
+  const r = P.pipRect?.();
+  let px = null;
+  if (r) {
+    const ox0 = screenX + (outerWidth - innerWidth) / 2, oy0 = screenY + (outerHeight - innerHeight) - (outerWidth - innerWidth) / 2;
+    px = { left: r.x - ox0, top: r.y - oy0, width: r.w, height: r.h };
+  }
+  placeCoach(px);
+  if (!r || !glowOn) { ring.hidden = true; return; }
   // Page's top-left corner on the screen (browser toolbar and borders above/left of the page).
   const ox = screenX + (outerWidth - innerWidth) / 2, oy = screenY + (outerHeight - innerHeight) - (outerWidth - innerWidth) / 2;
   Object.assign(ring.style, { left: r.x - ox + 'px', top: r.y - oy + 'px', width: r.w + 'px', height: r.h + 'px' });
