@@ -1624,7 +1624,8 @@ async function endBreak() {
   endingBreak = true;
   reel.stop(); stopBreathe(); stopGames(); light('idle');
   breakLog.away(breakAwayMs); breakAwayMs = 0;
-  const r = breakLog.summary();
+  let r = breakLog.summary();
+  if (DEMO && (!r || r.kind === 'stretch' || r.poses)) r = demoBreakSummary();   // walkthrough: a full sample stretch break
   const choice = r ? await showBreakReport(r, line => speak(line, $('ask-orb'))) : 'focus';
   endingBreak = false;
   if (choice === 'again' && r?.kind === 'breathe') { setScreen('work'); if (active && visible(landmarks, [0, 11, 12])) calibrate(); else toast('Turn on your camera to save a new reference'); }
@@ -1918,6 +1919,17 @@ $('pip').onclick = togglePip;
 // ---------- Open studio walkthrough ----------
 // A full 25 minute sample session for the walkthrough's report, so visitors see what a real one
 // looks like (a few seconds of their own data is too short to show anything). The guide says it is a sample.
+// A sample 4 minute stretch break for the walkthrough, at the same level of detail as the focus report.
+function demoBreakSummary() {
+  const P = (name, best, matched, took, skipped) => ({ name, best, matched, took, ...(skipped ? { skipped: true } : {}) });
+  return { kind: 'stretch', ms: 4 * 60000, poses: [
+    P('Side reach, left', 91, true, 6200), P('Side reach, right', 86, true, 7400),
+    P('Neck release, right', 78, true, 9100), P('Neck release, left', 64, false, 0),
+    P('Overhead reach', 94, true, 4800), P('T-arms', 88, true, 5600),
+    P('Shoulder shrug', 82, true, 6900), P('Look left', 71, true, 11200),
+    P('Look right', 47, false, 0, true), P('Chest opener', 90, true, 5300),
+  ] };
+}
 function demoSummary() {
   const step = 5000, n = 300, samples = [];
   const drifts = [
@@ -1928,24 +1940,25 @@ function demoSummary() {
     { at: 256, len: 12, peak: 27, cause: 'side', dir: 'right' },
   ];
   const time = { good: 0, amber: 0, red: 0 }, count = {};
-  // Natural looking: a slowly wandering baseline (seeded, so it is the same every time) that creeps
-  // up a little as the session wears on; each drift builds slowly and is corrected quickly.
-  let seed = 11, v = 6, v2 = 6, w = 0;
+  // Natural looking: a smooth, slowly wandering baseline with small sways, posture getting a little
+  // worse as the session goes on, and drifts that build gradually and ease back (no flat tops or steps).
+  let seed = 11, a = 0, b = 0;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const ss = x => x * x * (3 - 2 * x);
+  const small = [[18, 10, 9], [62, 14, 12], [118, 9, 10], [176, 12, 13], [232, 10, 11], [284, 9, 12]];   // at, width, height: little sways that stay white
+  const bump = (i, at, len, peak) => {
+    const k = (i - at) / len; if (k <= 0 || k >= 1) return 0;
+    const u = k < .62 ? k / .62 : 1 - (k - .62) / .38;               // longer climb, shorter recovery
+    return peak * Math.pow(Math.sin(u * Math.PI / 2), 2);             // rounded top, soft ends
+  };
   for (let i = 0; i < n; i++) {
-    v = .93 * v + .07 * (rnd() * 20); v2 = .8 * v2 + .2 * v;        // slow wander, roughly 3 to 16
-    w = .6 * w + .4 * (rnd() - .5) * 5;                               // small fidgets
-    let d = v2 + w + 5 * i / n, cause = null, dir;
+    a = .95 * a + .05 * (rnd() - .5) * 60; b = .8 * b + .2 * a;     // smooth noise
+    let d = 8 + 3 * Math.sin(i / 26 + 1) + 1.6 * Math.sin(i / 8.3 + 2) + b + 4 * i / n, cause = null, dir;
+    for (const [at, len, h] of small) d += bump(i, at, len, h);
     for (const e of drifts) {
-      const k = (i - e.at) / e.len;
-      if (k >= 0 && k <= 1) {
-        // builds up slowly, lingers a moment, then eases back once corrected
-        const shape = k < .55 ? ss(k / .55) : k < .72 ? 1 : ss(1 - (k - .72) / .28);
-        d = Math.max(d, v2 * .5 + e.peak * shape + w * 1.5); cause = e.cause; dir = e.dir;
-      }
+      const add = bump(i, e.at, e.len, e.peak);
+      if (add > 0) { d += add; if (add > 4) { cause = e.cause; dir = e.dir; } }
     }
-    d = Math.max(0, Math.round(d));
+    d = Math.max(0, Math.round(d * 10) / 10);
     const state = d >= 50 ? 'red' : d >= 22 ? 'amber' : 'white';
     time[state === 'white' ? 'good' : state] += step;
     if (cause && d >= 22) count[cause] = (count[cause] || 0) + 1;

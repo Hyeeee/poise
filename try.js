@@ -469,7 +469,7 @@ function drawIllus(now) {
     const k = swing; fit = [225, 275];
     pose = { eL: [-58 + 24 * k, -66 - 130 * k], wL: [-40 + 18 * k, -14 - 252 * k], eR: [58 - 24 * k, -66 - 130 * k], wR: [40 - 18 * k, -14 - 252 * k], head: 0 };
   } else if (kind === 'wave') {                            // waves goodbye with one hand
-    const k = Math.sin(t * Math.PI * 4); fit = [225, 275];
+    const k = Math.sin(t * Math.PI * 4); fit = [175, 246];
     pose = { eR: [70, -150], wR: [96 + 22 * k, -226] };
   }
   // the figure's hands rest right on the desk line (no gap under them)
