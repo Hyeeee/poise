@@ -14,7 +14,7 @@ html,body{margin:0;height:100%;min-height:100lvh;background:#e9eee9;overflow:hid
 #bg{position:fixed;top:0;left:0;width:100vw;height:calc(max(100%,100lvh) + 240px);z-index:0;display:block}   /* runs past the bottom edge so no band can show under it */
 .p{position:fixed;top:0;height:max(100%,100lvh);left:50%;transform:translateX(-50%);z-index:1;width:min(100vw,calc(100dvh*612/792*1.12));--u:calc(min(100vw,calc(100dvh*612/792*1.12))/612)}
 .p div{position:absolute;left:0;right:0;overflow:hidden}
-.top{top:calc(env(safe-area-inset-top,0px) + var(--u)*18);height:calc(var(--u)*500)}
+.top{top:calc(env(safe-area-inset-top,0px) + var(--u)*1.25);   /* ink of "sit and work" starts as far below the status bar as it sits from the left edge */height:calc(var(--u)*500)}
 .bot{bottom:0;height:calc(var(--u)*292)}
 .p img{display:block;width:100%;position:absolute;left:0}
 .top img{top:0}
