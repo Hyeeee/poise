@@ -44,14 +44,14 @@ body.demo-report .report-actions { display: none !important; }
 body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.85); transform: scale(1.08); transition: filter .6s; }
 .intro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 85; transition: opacity .6s; }
 .intro.off { opacity: 0; pointer-events: none; }
-.coach.bubble { transform: translateY(-50%) !important; transform-origin: 0 50%; width: min(460px, calc(100vw - 48px)); }
-.coach .tail { display: none; position: absolute; left: -32px; top: 50%; width: 36px; height: 44px; margin-top: -16px; overflow: visible; }
+.coach.bubble { background: #FCF8F5 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transition: opacity .35s !important; transform: translateY(-100%) !important; transform-origin: 0 100%; width: min(460px, calc(100vw - 48px)); }
+.coach .tail { display: none; position: absolute; left: -30px; top: auto; bottom: 18px; width: 36px; height: 44px; overflow: visible; }
 .coach.bubble .tail { display: block; }
-.coach .tail path { fill: rgba(255,255,250,.84); stroke: none !important; }
+.coach .tail path { fill: #FCF8F5; stroke: none !important; }
 .coach.talk h2 .w, .coach.talk .sub .w { opacity: 0; display: inline-block; animation: word .32s ease-out forwards; }
 .coach.talk .top, .coach.talk .row { opacity: 0; animation: word .4s ease-out forwards; }
 @keyframes word { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
-.coach.hold { opacity: 0; pointer-events: none; }
+.coach.hold { opacity: 0; visibility: hidden; animation: none !important; pointer-events: none; }
 .coach.bubble.pop { animation: bubble-in .55s cubic-bezier(.22,.9,.25,1); }
 @keyframes bubble-in { 0% { opacity: 0; scale: .2; } 60% { opacity: 1; scale: 1.04; } 100% { opacity: 1; scale: 1; } }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
@@ -137,7 +137,7 @@ document.body.classList.add('demo');
 
 // ---------- Elements ----------
 const coach = document.createElement('div');
-coach.className = 'coach';
+coach.className = 'coach hold';
 coach.setAttribute('role', 'status');
 coach.setAttribute('aria-live', 'polite');
 document.body.append(coach);
@@ -182,7 +182,7 @@ const intro = document.createElement('iframe');
 intro.className = 'intro'; intro.src = '/try/intro.html?ground=pn'; intro.title = 'Poise'; intro.tabIndex = -1;
 intro.setAttribute('aria-hidden', 'true');
 document.body.append(intro);
-const INTRO_MS = 3800;
+const INTRO_MS = 4200;
 const TAIL = '<svg class="tail" viewBox="0 0 36 44" aria-hidden="true"><path d="M36 0 C 32 16, 20 30, 2 38 Q 0 39.5, 2 40.5 C 18 42, 30 38, 36 32 Z"/></svg>';
 function speak() {
   let i = 0;
@@ -364,7 +364,7 @@ function placeCoach(px) {
     if (show && !coach.classList.contains('bubble')) { coach.classList.add('bubble', 'anchored'); coach.classList.remove('pop', 'mid'); if (!coach.querySelector('.tail')) coach.insertAdjacentHTML('beforeend', TAIL); speak(); void coach.offsetWidth; coach.classList.add('pop'); }
     if (hd) {
       coach.style.left = Math.min(innerWidth - coach.offsetWidth - 20, hd.x + hd.r + 46) + 'px';
-      coach.style.top = Math.max(coach.offsetHeight / 2 + 20, Math.min(innerHeight - coach.offsetHeight / 2 - 20, hd.y)) + 'px';
+      coach.style.top = Math.max(coach.offsetHeight + 20, hd.y + hd.r * 1.5) + 'px';
     }
     return;
   }
