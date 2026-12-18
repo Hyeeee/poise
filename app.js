@@ -1948,6 +1948,7 @@ function demoSummary() {
 }
 if (DEMO) {
   window.__poise = {
+    say: toast,
     ...assistantCtx, start, calibrate, setScreen, begin, endBreak,
     active: () => active, hasRef, present: () => !!landmarks,
     state: () => lastState, driftMs: () => driftSince ? performance.now() - driftSince : 0,

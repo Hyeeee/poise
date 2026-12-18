@@ -334,7 +334,10 @@ const STEPS = {
     n: 6,
     enter() {
       document.querySelector('#break-switch [data-style="stretch"]')?.click();   // only stretching in the walkthrough
-      show({ n: 6, title: 'Follow along.', sub: 'Tap End break whenever you are done.' });
+      // no guide card here: the stretching figure says it in its own speech bubble
+      coach.classList.add('hold');
+      const say = () => stepId === 'inbreak' && P.say && P.say('Follow along with me. Tap End break when you are done.');
+      setTimeout(say, 900); setTimeout(say, 9000);
     },
     tick(now) { if (now - since > 1500 && P.screen() === 'work' && $('report').hidden) go('done'); },
   },
@@ -380,7 +383,7 @@ function placeCoach(px) {
     return;
   }
   coach.classList.remove('bubble', 'talk');
-  coach.classList.toggle('hold', stepId === 'inreport');
+  coach.classList.toggle('hold', stepId === 'inreport' || stepId === 'inbreak');
   // While the mini window is open (writing, slouching, sitting back up), the guide card wraps
   // around it: the words sit on top and the mini window sits inside the card's lower part.
   const wrap = px && ['typing', 'drift', 'back'].includes(stepId) && !sheet.hidden;
