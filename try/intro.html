@@ -221,7 +221,7 @@ function frame(now) {
   ctx.font = `500 ${fs}px Geist, 'Helvetica Neue', Arial, sans-serif`;
   const tw = ctx.measureText(S.label).width, dotR = fs * .3, padX = fs * .9, gap = fs * .55;
   const cw = padX * 2 + dotR * 2 + gap + tw, ch = fs * 2.1, cx = ax - cw / 2;
-  window.HEAD = { x: ax, y: ay - s * 130 * (1 - zoom) - s * zoom * 192, chipY: cy, r: s * zoom * 26 };   // read by the open studio walkthrough
+  window.HEAD = { x: ax, y: ay - s * 130 * (1 - zoom) - s * zoom * 192, chipY: cy, r: s * zoom * 26, shoulder: ay - s * 158 };   // read by the open studio walkthrough
   ctx.globalAlpha = S.chipA * (1 - (window.CHIP_FADE || 0));
   ctx.fillStyle = dark ? 'rgba(24,24,26,.82)' : 'rgba(255,255,255,.88)';
   ctx.beginPath(); ctx.roundRect(cx, cy - ch / 2, cw, ch, ch / 2); ctx.fill();
