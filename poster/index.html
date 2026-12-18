@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;min-height:100lvh;background:#e9eee9;overflow:hid
 .p img{display:block;width:100%;position:absolute;left:0}
 .top img{top:0}
 /* LinkedIn QR in the poster's QR spot, straight on the gradient (no white box) */
-.top .qr{position:absolute;left:calc(var(--u)*542);top:calc(var(--u)*19.49);width:calc(var(--u)*50);height:calc(var(--u)*50);z-index:2}.bot img{bottom:0}
+.top .qr{position:absolute;left:calc(var(--u)*542);top:calc(var(--u)*19.49);width:calc(var(--u)*50);height:calc(var(--u)*50);z-index:2}.bot img{bottom:0;transform:translateX(calc(var(--u)*7))}   /* big poise a few px right so the p sits flush with the left edge */
 @media (max-aspect-ratio:3/5){.top{height:calc(var(--u)*500);top:calc(env(safe-area-inset-top,0px) + 34px)}}   /* phones: clear the blurred band under the status bar */
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
