@@ -149,6 +149,12 @@ body .coach.coach.bubble::before, body .coach.coach.bubble::after { display: non
 .worksheet .sent .eh span { margin-left: auto; color: #2f8a55; font-weight: 500; }
 .worksheet .sent .es { font-size: 14px; color: #6b6b68; margin: 12px 0 8px; }
 .worksheet .sent .eb { font-size: 16px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+/* Music button: always in the bottom left corner, above everything, on every step */
+body .try-music.try-music { position: fixed; left: 20px; bottom: 20px; z-index: 200; width: 52px; height: 52px; border: 0; padding: 0; display: grid; place-items: center; cursor: pointer; color: #141412;
+  background: linear-gradient(150deg, rgba(255,255,250,.85), rgba(255,255,248,.62)); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px rgba(20,20,18,.07), 0 6px 18px -6px rgba(30,34,28,.35); visibility: visible !important; }
+body .try-music.try-music svg { width: 24px !important; height: 24px !important; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body .try-music.try-music.off { color: rgba(20,20,18,.5); }
 @media (prefers-reduced-motion: reduce) { .coach { transition: none; } .coach.pop { animation: none; } }
 `;
 document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
@@ -160,6 +166,15 @@ coach.className = 'coach hold';
 coach.setAttribute('role', 'status');
 coach.setAttribute('aria-live', 'polite');
 document.body.append(coach);
+
+// Background music: on for every visitor, with a corner button to switch it off or back on.
+const music = document.createElement('button');
+music.className = 'music-btn try-music';
+music.setAttribute('aria-label', 'Background music');
+music.innerHTML = '<svg class="i-on" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><svg class="i-off" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M4 4l16 16"/></svg>';
+music.onclick = e => { e.stopPropagation(); P.setMusic(music.classList.contains('off')); };
+document.body.append(music);
+P.setMusic(true);   // plays as soon as the browser allows sound (the first tap)
 
 const sheet = document.createElement('div');
 sheet.className = 'worksheet';
