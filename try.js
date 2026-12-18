@@ -201,6 +201,8 @@ const intro = document.createElement('iframe');
 intro.className = 'intro'; intro.src = '/try/intro.html?ground=pn'; intro.title = 'Poise'; intro.tabIndex = -1;
 intro.setAttribute('aria-hidden', 'true');
 document.body.append(intro);
+const unboot = () => document.documentElement.classList.remove('demo-boot');
+intro.addEventListener('load', () => setTimeout(unboot, 150)); setTimeout(unboot, 4000);   // the figure is showing now
 const INTRO_MS = 4200;
 const TAIL = '<svg class="tail" viewBox="0 0 36 44" aria-hidden="true"><path d="M36 5 L 10 31 Q 4.5 37, 12 36.6 L 36 30 Z"/></svg>';
 function speak() {

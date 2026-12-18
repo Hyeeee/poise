@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* walkthrough: hide the regular app (onboarding) until the opening figure is up */ if (/[?&]demo\b/.test(location.search)) document.documentElement.classList.add('demo-boot');</script>
+<style>html.demo-boot,html.demo-boot body{background:#EAEAEA!important}html.demo-boot body>*:not(.intro){visibility:hidden!important}</style>
 <script>
 // Hide the welcome screen until app.js is ready, so the plain page never flashes before the entrance.
 document.documentElement.classList.add('booting');
