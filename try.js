@@ -358,7 +358,7 @@ const STEPS = {
   done: {
     anim: 'wave',
     enter() { show({ title: 'That’s Poise.', sub: 'Thanks for trying it.' }); },
-    tick(now) { if (now - since > 12000) reset(); },
+    tick(now) { if (now - since > 10000) reset(); },   // back to the start for the next visitor
   },
 };
 
@@ -512,7 +512,7 @@ function go(id) {
   pipGlow(false);   // no glow ring: the guide card around the mini window already points there
   coach.style.display = ''; document.body.classList.remove('demo-report');
   document.body.classList.toggle('demo-quiet', id !== 'inbreak');
-  document.body.classList.toggle('demo-blur', id === 'wait' || id === 'ref' || id === 'work');   // camera stays soft behind the first cards
+  document.body.classList.toggle('demo-blur', id === 'wait' || id === 'ref' || id === 'work' || id === 'done');   // camera stays soft behind the first cards
   intro.classList.toggle('off', id !== 'wait');
   if (id === 'wait') { coach.classList.add('hold'); coach.classList.remove('bubble'); }
   step.enter();
