@@ -25,8 +25,11 @@ body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo
 .coach { top: 24px; width: min(540px, calc(100vw - 48px)); border-radius: 30px; padding: 34px 36px 36px; }
 .coach { overflow: visible !important; }
 /* Session report: the card moves up and gets a little smaller so the guide fits under it. */
-body.demo-report .report { place-items: center; justify-content: center; padding: 16px 16px 200px; }
-body.demo-report .report-card { zoom: min(1.05, calc((100vh - 250px) / 620px)); }
+body.demo-report .report { place-items: center; justify-content: center; padding: 16px; }
+body.demo-report .report-card { zoom: min(1.05, calc((100vh - 60px) / 720px)); }
+#try-inrep { margin-top: 28px; }
+body.demo #break-switch { display: none !important; }
+#try-inrep button { font: 500 18px/1 Inter, -apple-system, sans-serif; border: 0; border-radius: 999px; padding: 18px 28px; min-height: 58px; width: 100%; background: #141412; color: #fbfbf9; cursor: pointer; animation: nudge 1.8s ease-in-out infinite; }
 .coach.low { padding: 22px 28px; } .coach.low .sub { display: none; } .coach.low .row { margin-top: 14px; } .coach.low h2 { font-size: 24px; }
 .coach.low { width: min(460px, calc(100vw - 48px)); }
 body.demo-report .report-actions { display: none !important; }
@@ -190,7 +193,6 @@ function speak() {
     el.innerHTML = el.textContent.split(' ').map(w => `<span class="w" style="animation-delay:${(.45 + i++ * .075).toFixed(2)}s">${w}</span>`).join(' ');
   });
   const end = .45 + i * .075 + .15;
-  coach.querySelector('.top').style.animationDelay = '.3s';
   const row = coach.querySelector('.row'); if (row) row.style.animationDelay = end.toFixed(2) + 's';
   coach.classList.remove('talk'); void coach.offsetWidth; coach.classList.add('talk');
 }
@@ -214,7 +216,7 @@ function show({ n = 0, title, sub = '', row = '' }) {
   coach.classList.remove('pop'); void coach.offsetWidth; coach.classList.add('pop');
   coach.scrollTop = 0;
   const ill = STEPS[stepId]?.anim ? '<canvas class="illus" id="try-illus" width="560" height="440" aria-hidden="true"></canvas>' : '';
-  coach.innerHTML = `<div class="top"><p class="step">${n ? `Step ${n} of ${TOTAL}` : 'Poise'}</p></div><h2>${title}</h2><p class="sub">${sub}</p>` + ill + (row ? `<div class="row">${row}</div>` : '');   // words first, then the figure just above the button
+  coach.innerHTML = `<h2>${title}</h2><p class="sub">${sub}</p>` + ill + (row ? `<div class="row">${row}</div>` : '');   // words first, then the figure just above the button
 }
 const lampRow = note => `<span class="lamp" id="try-lamp"></span><span class="lampnote" id="try-lampnote">${note}</span>`;
 
@@ -307,7 +309,10 @@ const STEPS = {
     // The report's own buttons are hidden; the guide below it says what to do next.
     enter() {
       document.body.classList.add('demo-report');
-      show({ n: 5, title: 'This is your session report.', sub: 'A sample of a full 25 minute session: how well you sat and what pulled you off.', row: `<button id="try-tobreak">Take a break</button>` });
+      // one card: the report itself carries the next button, no separate guide under it
+      coach.classList.add('hold');
+      const card = document.querySelector('#report .report-card');
+      if (card && !$('try-inrep')) card.insertAdjacentHTML('beforeend', `<div id="try-inrep"><button id="try-tobreak">Take a break</button></div>`);
       $('try-tobreak').onclick = () => $('report-break')?.click();
     },
     tick(now) {
@@ -327,7 +332,10 @@ const STEPS = {
   },
   inbreak: {
     n: 6,
-    enter() { show({ n: 6, title: 'Follow along.', sub: 'Tap End break whenever you are done.' }); },
+    enter() {
+      document.querySelector('#break-switch [data-style="stretch"]')?.click();   // only stretching in the walkthrough
+      show({ n: 6, title: 'Follow along.', sub: 'Tap End break whenever you are done.' });
+    },
     tick(now) { if (now - since > 1500 && P.screen() === 'work' && $('report').hidden) go('done'); },
   },
   done: {
@@ -371,7 +379,8 @@ function placeCoach(px) {
     }
     return;
   }
-  coach.classList.remove('bubble', 'hold', 'talk');
+  coach.classList.remove('bubble', 'talk');
+  coach.classList.toggle('hold', stepId === 'inreport');
   // While the mini window is open (writing, slouching, sitting back up), the guide card wraps
   // around it: the words sit on top and the mini window sits inside the card's lower part.
   const wrap = px && ['typing', 'drift', 'back'].includes(stepId) && !sheet.hidden;
@@ -443,6 +452,7 @@ function lamp() {
 }
 
 function go(id) {
+  $('try-inrep')?.remove(); coach.classList.remove('hold');
   stepId = id; step = STEPS[id]; since = performance.now(); mark = 0;
   pipGlow(['drift', 'back'].includes(id) ? 'alert' : false);   // red glow only while slouching; while writing the card itself points there
   coach.style.display = ''; document.body.classList.remove('demo-report');
