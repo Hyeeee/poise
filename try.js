@@ -227,7 +227,7 @@ const STEPS = {
   typing: {
     n: 2,
     enter() {
-      show({ n: 2, title: 'Reply to Jamie’s email.', sub: 'Write one line and press Send. While you work, the glowing small window keeps an eye on your posture.', row: lampRow('Light is white while you sit well') });
+      show({ n: 2, title: 'Reply to Jamie’s email.', sub: 'Write one line and press Send. While you work, this small window keeps an eye on your posture.', row: lampRow('Light is white while you sit well') });
       mark = 0;
     },
     // Moves on once something is written and Enter is pressed (or after 30 s, so nobody gets stuck).
@@ -354,7 +354,7 @@ function lamp() {
 
 function go(id) {
   stepId = id; step = STEPS[id]; since = performance.now(); mark = 0;
-  pipGlow(['typing', 'drift', 'back'].includes(id) ? (id === 'typing' ? 'calm' : 'alert') : false);
+  pipGlow(['drift', 'back'].includes(id) ? 'alert' : false);   // red glow only while slouching; while writing the card itself points there
   coach.style.display = ''; document.body.classList.remove('demo-report');
   document.body.classList.toggle('demo-quiet', id !== 'inbreak');
   step.enter();
