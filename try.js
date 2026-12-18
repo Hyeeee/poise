@@ -69,8 +69,8 @@ body .coach.coach.bubble::before, body .coach.coach.bubble::after { display: non
 @keyframes coach-in { from { opacity: 0; scale: .96; } to { opacity: 1; scale: 1; } }   /* steps without the note screen sit in the middle */
 .coach .top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px; }
 .coach .step { font-size: 14px; color: rgba(20,20,18,.5); margin: 0; font-variant-numeric: tabular-nums; }
-.coach h2 { margin: 0; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; font-size: 32px; }
-.coach .sub { margin: 10px 0 0; font-size: 17px; line-height: 1.45; color: rgba(20,20,18,.62); }
+.coach h2 { white-space: nowrap;  margin: 0; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; font-size: 32px; }
+.coach .sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;  margin: 10px 0 0; font-size: 17px; line-height: 1.45; color: rgba(20,20,18,.62); }
 .coach .row { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; min-height: 48px; }
 .coach .row .meter { flex-basis: 100%; order: 2; }
 .coach .row button { font: 500 17px/1 Inter, -apple-system, sans-serif !important; border: 0 !important; border-radius: 999px !important; padding: 18px 28px !important; height: auto !important; min-height: 58px; width: 100% !important; font-size: 18px !important; background: #141412 !important; color: #fbfbf9 !important; cursor: pointer; box-shadow: none !important; }
@@ -233,7 +233,7 @@ let goneSince = 0, hereSince = 0;
 const STEPS = {
   wait: {
     enter() {
-      show({ title: 'Have a seat.', sub: 'Sit in front of this laptop and press Start. Poise will walk you through everything.',
+      show({ title: 'Have a seat.', sub: 'Sit in front of this laptop and press Start. Poise will walk you through it.',
         row: '<button id="try-start">Start</button>' });
       $('try-start').onclick = async e => {
         const b = e.currentTarget; b.disabled = true;
@@ -247,10 +247,10 @@ const STEPS = {
     n: 1,
     anim: 'straight',
     enter() {
-      show({ n: 1, title: 'Sit how you usually sit.', sub: 'Get comfortable and look at the screen. When you are ready, press the button.', row: '<button id="try-ref">This is my posture</button>' });
+      show({ n: 1, title: 'Sit how you usually sit.', sub: 'Get comfortable and look at the screen, then press the button.', row: '<button id="try-ref">This is my posture</button>' });
       $('try-ref').onclick = () => {
         if (P.calibrate()) go('work');
-        else { const u = coach.querySelector('.sub'); if (u) u.textContent = 'I can’t see you yet. Keep your head and both shoulders in view, then press again.'; }
+        else { const u = coach.querySelector('.sub'); if (u) u.textContent = 'Keep your head and shoulders in view.'; }
       };
     },
     tick() {},
@@ -259,7 +259,7 @@ const STEPS = {
     n: 2,
     anim: 'type',
     enter() {
-      show({ n: 2, title: 'Now work like you normally would.', sub: 'Poise steps aside into a small window and keeps watching while you work.', row: `<button id="try-work">Start working</button>` });
+      show({ n: 2, title: 'Now get to work.', sub: 'Poise moves into a small window and keeps watching while you work.', row: `<button id="try-work">Start working</button>` });
       $('try-work').onclick = async () => {
         // The mini window can only open from a click, so this button opens it.
         try { await P.openPip(); } catch {}
@@ -273,7 +273,7 @@ const STEPS = {
   typing: {
     n: 2,
     enter() {
-      show({ n: 2, title: 'Reply to Jamie’s email.', sub: 'Write one line and press Send. While you work, this small window keeps an eye on your posture.', row: lampRow('Light is white while you sit well') });
+      show({ n: 2, title: 'Reply to Jamie’s email.', sub: 'Write one line and press Send. The small window keeps an eye on you.', row: lampRow('Light is white while you sit well') });
       mark = 0;
     },
     // Moves on once something is written and Enter is pressed (or after 30 s, so nobody gets stuck).
@@ -281,7 +281,7 @@ const STEPS = {
   },
   drift: {
     n: 3,
-    enter() { show({ n: 3, title: 'Slouch or lean in, and hold it.', sub: 'Hold it for about 5 seconds. Watch the glowing small window and the light bar.', row: `${lampRow('')}<span class="meter"><i id="try-meter"></i></span>` }); mark = 0; },
+    enter() { show({ n: 3, title: 'Now slouch and hold it.', sub: 'Hold it for about 5 seconds. Watch the small window and the light bar.', row: `${lampRow('')}<span class="meter"><i id="try-meter"></i></span>` }); mark = 0; },
     tick(now) {
       lamp();
       const d = P.driftMs(), m = $('try-meter');
@@ -293,7 +293,7 @@ const STEPS = {
   },
   back: {
     n: 4,
-    enter() { mark = 0; show({ n: 4, title: 'Sit back up.', sub: 'As soon as your posture is back, the light goes back to white.', row: lampRow('Light is red') }); },
+    enter() { mark = 0; show({ n: 4, title: 'Sit back up.', sub: 'As soon as your posture is back, the light turns white again.', row: lampRow('Light is red') }); },
     tick(now) {
       lamp();
       const ok = P.state() === 'white' && !P.driftMs();
@@ -306,7 +306,7 @@ const STEPS = {
     anim: 'report',
     enter() {
       sheet.hidden = true; P.closePip();
-      show({ n: 5, title: 'Now end the session.', sub: 'Poise kept track of how you sat. Press End session to see your report.', row: `<button id="try-end">End session</button>` });
+      show({ n: 5, title: 'Now end the session.', sub: 'Poise kept track of how you sat. End the session to see your report.', row: `<button id="try-end">End session</button>` });
       $('try-end').onclick = () => { go('inreport'); P.endSession(); };
     },
     tick() {},
@@ -332,7 +332,7 @@ const STEPS = {
     anim: 'stretch',
     enter() {
       sheet.hidden = true; P.closePip();
-      show({ n: 6, title: 'Last one. Take a break.', sub: 'When a focus session ends, Poise moves you a little. Stretch, breathe or play a short game.', row: `<button id="try-break">Try Break mode</button>` });
+      show({ n: 6, title: 'Now take a break.', sub: 'When a session ends, Poise gets you moving. Stretch along with it.', row: `<button id="try-break">Try Break mode</button>` });
       $('try-break').onclick = () => { P.setScreen('break'); go('inbreak'); };
     },
     tick() {},
@@ -350,7 +350,7 @@ const STEPS = {
   },
   done: {
     anim: 'wave',
-    enter() { show({ title: 'That’s Poise.', sub: 'Thanks for trying it. You can stand up whenever you like.' }); },
+    enter() { show({ title: 'That’s Poise.', sub: 'Thanks for trying it.' }); },
     tick(now) { if (now - since > 12000) reset(); },
   },
 };
@@ -359,7 +359,7 @@ const STEPS = {
 function sendReply() {
   const box = $('try-note'), v = box.value.trim(); if (!v) { box.focus(); return; }
   $('try-sent-body').textContent = v; $('try-sent').hidden = false; $('try-reply').hidden = true; box.value = '';
-  if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); if (t) t.textContent = 'Sent. Keep sitting like this.'; if (u) u.textContent = 'Next, you will see what happens when you slouch.'; }
+  if (stepId === 'typing' && !mark) { mark = performance.now(); const t = coach.querySelector('h2'), u = coach.querySelector('.sub'); if (t) t.textContent = 'Sent. Keep sitting like this.'; if (u) u.textContent = 'Next, try slouching.'; }
 }
 $('try-note').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendReply(); } });
 $('try-send').onclick = sendReply;
