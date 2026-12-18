@@ -17,7 +17,13 @@ body.demo-quiet #toast { display: none !important; }
 /* Break mode in the walkthrough: no top icons; the break panel fills the right side. */
 body.demo:not(.demo-quiet) .topbar, body.demo:not(.demo-quiet) .chip { visibility: hidden !important; }
 body.demo:not(.demo-quiet) .panel { top: 20px; bottom: 20px; right: 20px; width: min(500px, 40vw); max-height: none; padding: 0; }
-body.demo:not(.demo-quiet) .panel > *:not([hidden]) { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+body.demo:not(.demo-quiet) .panel > *:not([hidden]) { min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-start; gap: 10px; }
+/* the stretch picture takes the spare height, so the text and controls sit close together under it */
+body.demo:not(.demo-quiet) #break-panel .reel-video { aspect-ratio: auto; flex: 1 1 auto; min-height: 280px; margin-bottom: 56px; }
+body.demo:not(.demo-quiet) #break-panel h2, body.demo:not(.demo-quiet) #break-panel .sub, body.demo:not(.demo-quiet) #break-panel .match, body.demo:not(.demo-quiet) #break-panel .meter { margin-top: 0 !important; margin-bottom: 0 !important; }
+body.demo:not(.demo-quiet) #break-panel #pose-instruction { margin-top: -4px !important; }
+body.demo:not(.demo-quiet) #break-panel .match { margin-top: 8px !important; }
+body.demo:not(.demo-quiet) #break-panel > button:last-child, body.demo:not(.demo-quiet) #break-panel .end-wide { margin-top: 8px !important; }
 body.demo #empty-camera, body.demo #bar-prompt, body.demo #ref-prompt, body.demo #ask-form, body.demo #welcome { display: none !important; }
 .coach { position: fixed; z-index: 90; left: 50%; transform: translateX(-50%); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #141412;
   background: linear-gradient(150deg, rgba(255,255,250,.82), rgba(255,255,248,.6)); -webkit-backdrop-filter: blur(26px) saturate(1.35); backdrop-filter: blur(26px) saturate(1.35);
