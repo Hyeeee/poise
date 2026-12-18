@@ -8,12 +8,13 @@
 /* The Figma poster (612×792), stretched to a portrait iPad: the top (title, QR, note, date)
    stays pinned to the top, the big "poise" stays pinned to the bottom, and any extra height
    goes into the white space between them. */
-html,body{margin:0;height:100%;background:#f7f6f2;overflow:hidden}
-#bg{position:fixed;top:0;left:0;width:100vw;height:100lvh;z-index:0}
-.p{z-index:1}
-.p{position:relative;height:100lvh;width:min(100vw,calc(100lvh*612/792*1.12));margin:0 auto;--u:calc(min(100vw,calc(100lvh*612/792*1.12))/612)}
+html,body{margin:0;height:100%;background:#7fbcd8;overflow:hidden}
+/* the gradient and the poster both cover the whole screen, status bar and home bar areas included,
+   so no plain strip shows at the bottom when it runs as a home screen web app */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.p{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);z-index:1;width:min(100vw,calc(100dvh*612/792*1.12));--u:calc(min(100vw,calc(100dvh*612/792*1.12))/612)}
 .p div{position:absolute;left:0;right:0;overflow:hidden}
-.top{top:0;height:calc(var(--u)*500)}
+.top{top:calc(env(safe-area-inset-top,0px) + var(--u)*18);height:calc(var(--u)*500)}
 .bot{bottom:0;height:calc(var(--u)*292)}
 .p img{display:block;width:100%;position:absolute;left:0}
 .top img{top:0}
