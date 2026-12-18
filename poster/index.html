@@ -33,12 +33,14 @@ const FRAG=`precision highp float;
 uniform vec2 R; uniform float T; uniform vec3 C1; uniform vec3 C2; uniform vec3 C3; uniform float L; uniform float BAL;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 // a soft glow: an oval that is round near its core and stretches out into a long soft band
+float KS=1.;   // shape size, set per screen in main()
 float glow(vec2 p,vec2 c,float r,float ang,float st){
- vec2 d=p-c; float cs=cos(ang),sn=sin(ang); d=vec2(cs*d.x+sn*d.y,-sn*d.x+cs*d.y);
+ r*=KS; vec2 d=p-c; float cs=cos(ang),sn=sin(ang); d=vec2(cs*d.x+sn*d.y,-sn*d.x+cs*d.y);
  d.x/=r*st; d.y/=r; return exp(-dot(d,d)*.8);   // wider tail
 }
 void main(){
  vec2 uv=gl_FragCoord.xy/R; float a=R.x/R.y; vec2 p=vec2(uv.x*a,uv.y);
+ KS=clamp(a*1.15,.48,.9);   // smaller glows, most of all on tall phones, so both colours show together
  float t=T*.22;
  vec3 base=vec3(.975,.975,.968);
  // Shapes keep changing on their own slow clocks: a round glow stretches into a long oval,
@@ -65,14 +67,14 @@ void main(){
  col=mix(col,H,pow(f1,.7)*.85);
  // core colour sits off-centre inside the band and slides along it, so it never reads as a target
  vec2 cc=c1+vec2(a*.12*sin(t*.7),.06*cos(t*.9));
- vec2 qc=q1; float fc=glow(qc,cc,(.14+.06*s3)+.24*BAL,-.3+.5*sin(t*.31),1.5+1.2*s1)*smoothstep(.05,.5,f1);
- col=mix(col,K,pow(fc,.9)*.85);
- col=mix(col,K,pow(fs,.9)*(.3+.5*BAL));
+ vec2 qc=q1; float fc=glow(qc,cc,(.22+.06*s3)+.24*BAL,-.3+.5*sin(t*.31),1.5+1.2*s1)*smoothstep(.05,.5,f1);
+ col=mix(col,K,pow(fc,.8)*.95);   // second colour gets more room
+ col=mix(col,K,pow(fs,.85)*(.5+.4*BAL));
  float amt=clamp(max(max(f1,f2*.8),fs),0.,1.);
  col+=vec3(.025)*L;
  // still grain (no flicker), gathered in the colour and fading toward the white
  float g=h(floor(gl_FragCoord.xy))-.5;
- col+=g*(.025+.03*amt);   // fine grain over everything, a bit denser in the colour
+ col+=g*(.055+.045*amt);   // more grain   // fine grain over everything, a bit denser in the colour
  gl_FragColor=vec4(col,1.);
 }`;
 const cv=document.getElementById('bg'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
@@ -82,7 +84,7 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 const u=k=>gl.getUniformLocation(pr,k),uR=u('R'),uT=u('T'),uC=[u('C1'),u('C2')],uL=u('L'),uB=u('BAL');
 const P={green:[128,206,150],sage:[170,210,160],leaf:[150,214,120],mint:[150,222,200],teal:[120,200,196],blue:[120,182,222],sky:[160,204,236],periwinkle:[150,168,230],yellow:[246,214,110],butter:[248,226,150],lemon:[236,222,96],orange:[242,150,90],apricot:[246,184,120],peach:[246,190,160],red:[236,120,110],coral:[240,140,120],rose:[236,160,168]};
 const PAIRS=[['green','blue'],['blue','butter'],['yellow','green'],['leaf','apricot'],['green','orange'],['orange','red'],['coral','yellow'],['red','butter'],['lemon','sky'],['yellow','blue'],['sky','mint'],['blue','green'],['mint','peach'],['teal','yellow'],['periwinkle','rose'],['rose','apricot'],['peach','sage'],['sage','periwinkle'],['apricot','teal']].map(p=>p.map(k=>P[k].map(v=>v/255)));
-const STEP=16,W=[.975,.975,.968],mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),ease=k=>k*k*(3-2*k),cur=[[...PAIRS[0][0]],[...PAIRS[0][1]]];
+const STEP=8,W=[.975,.975,.968],mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),ease=k=>k*k*(3-2*k),cur=[[...PAIRS[0][0]],[...PAIRS[0][1]]];
 const rs=()=>{const r=cv.getBoundingClientRect();const k=Math.min(2,devicePixelRatio||1);cv.width=Math.round(Math.max(innerWidth,r.width)*k);cv.height=Math.round(Math.max(innerHeight,r.height)*k);   /* draw at screen resolution so the grain stays fine, not blotchy */gl.viewport(0,0,cv.width,cv.height)};rs();addEventListener('resize',rs);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();gl.uniform1f(uL,0);
 const frame=now=>{const s=still?0:(now-t0)/1000,n=Math.floor(s/STEP),k=ease(Math.min(1,Math.max(0,(s/STEP-n-.62)/.38))),A=PAIRS[n%PAIRS.length],B=PAIRS[(n+1)%PAIRS.length];
