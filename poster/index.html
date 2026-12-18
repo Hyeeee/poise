@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Poise poster</title>
+<style>
+/* The Figma poster (612×792), stretched to a portrait iPad: the top (title, QR, note, date)
+   stays pinned to the top, the big "poise" stays pinned to the bottom, and any extra height
+   goes into the white space between them. */
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+.p{position:relative;height:100lvh;width:min(100vw,calc(100lvh*612/792*1.12));margin:0 auto;--u:calc(min(100vw,calc(100lvh*612/792*1.12))/612)}
+.p div{position:absolute;left:0;right:0;overflow:hidden}
+.top{top:0;height:calc(var(--u)*500)}
+.bot{bottom:0;height:calc(var(--u)*292)}
+.p img{display:block;width:100%;position:absolute;left:0}
+.top img{top:0}.bot img{bottom:0}
+</style></head><body>
+<div class="p"><div class="top"><img src="poster.svg" alt="sit and work, The light watches your posture. 12.18, 4PM. poise"></div><div class="bot"><img src="poster.svg" alt=""></div></div>
+<script>document.addEventListener('click',()=>document.documentElement.requestFullscreen?.().catch(()=>{}));</script>
+</body></html>
