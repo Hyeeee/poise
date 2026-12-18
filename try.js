@@ -45,11 +45,15 @@ body.demo-blur #camera, body.demo-blur #skeleton { filter: blur(22px) saturate(.
 .intro { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 85; transition: opacity .6s; }
 .intro.off { opacity: 0; pointer-events: none; }
 .coach.bubble { transform: translateY(-50%) !important; transform-origin: 0 50%; width: min(460px, calc(100vw - 48px)); }
-.coach.bubble::before { content: ''; position: absolute; left: -14px; top: 50%; width: 28px; height: 28px; margin-top: -14px; transform: rotate(45deg);
-  background: rgba(255,255,250,.82); border-radius: 4px; box-shadow: -1px 1px 0 rgba(20,20,18,.04); }
+.coach .tail { display: none; position: absolute; left: -32px; top: 50%; width: 36px; height: 44px; margin-top: -16px; overflow: visible; }
+.coach.bubble .tail { display: block; }
+.coach .tail path { fill: rgba(255,255,250,.84); stroke: none !important; }
+.coach.talk h2 .w, .coach.talk .sub .w { opacity: 0; display: inline-block; animation: word .32s ease-out forwards; }
+.coach.talk .top, .coach.talk .row { opacity: 0; animation: word .4s ease-out forwards; }
+@keyframes word { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 .coach.hold { opacity: 0; pointer-events: none; }
-.coach.bubble.pop { animation: bubble-in .7s cubic-bezier(.22,.9,.25,1.15); }
-@keyframes bubble-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+.coach.bubble.pop { animation: bubble-in .55s cubic-bezier(.22,.9,.25,1); }
+@keyframes bubble-in { 0% { opacity: 0; scale: .2; } 60% { opacity: 1; scale: 1.04; } 100% { opacity: 1; scale: 1; } }
 .coach.mid { top: 50%; transform: translate(-50%, -50%); }
 .coach.mid.over { top: calc(50% + 120px); }
 .coach.brkpos { top: 24px; left: calc((100vw - min(500px, 40vw) - 40px) / 2); width: min(460px, calc(60vw - 80px)); }
@@ -179,6 +183,17 @@ intro.className = 'intro'; intro.src = '/try/intro.html?ground=pn'; intro.title 
 intro.setAttribute('aria-hidden', 'true');
 document.body.append(intro);
 const INTRO_MS = 3800;
+const TAIL = '<svg class="tail" viewBox="0 0 36 44" aria-hidden="true"><path d="M36 0 C 32 16, 20 30, 2 38 Q 0 39.5, 2 40.5 C 18 42, 30 38, 36 32 Z"/></svg>';
+function speak() {
+  let i = 0;
+  coach.querySelectorAll('h2, .sub').forEach(el => {
+    el.innerHTML = el.textContent.split(' ').map(w => `<span class="w" style="animation-delay:${(.45 + i++ * .075).toFixed(2)}s">${w}</span>`).join(' ');
+  });
+  const end = .45 + i * .075 + .15;
+  coach.querySelector('.top').style.animationDelay = '.3s';
+  const row = coach.querySelector('.row'); if (row) row.style.animationDelay = end.toFixed(2) + 's';
+  coach.classList.remove('talk'); void coach.offsetWidth; coach.classList.add('talk');
+}
 
 // ---------- Steps ----------
 // n = step number shown to the visitor (1 to 5).
@@ -346,14 +361,14 @@ function placeCoach(px) {
     if (w) w.CHIP_FADE = Math.min(1, Math.max(0, (t - INTRO_MS + 600) / 600));
     const show = hd && t > INTRO_MS;
     coach.classList.toggle('hold', !show);
-    if (show && !coach.classList.contains('bubble')) { coach.classList.add('bubble', 'anchored'); coach.classList.remove('pop', 'mid'); void coach.offsetWidth; coach.classList.add('pop'); }
+    if (show && !coach.classList.contains('bubble')) { coach.classList.add('bubble', 'anchored'); coach.classList.remove('pop', 'mid'); if (!coach.querySelector('.tail')) coach.insertAdjacentHTML('beforeend', TAIL); speak(); void coach.offsetWidth; coach.classList.add('pop'); }
     if (hd) {
       coach.style.left = Math.min(innerWidth - coach.offsetWidth - 20, hd.x + hd.r + 46) + 'px';
       coach.style.top = Math.max(coach.offsetHeight / 2 + 20, Math.min(innerHeight - coach.offsetHeight / 2 - 20, hd.y)) + 'px';
     }
     return;
   }
-  coach.classList.remove('bubble', 'hold');
+  coach.classList.remove('bubble', 'hold', 'talk');
   // While the mini window is open (writing, slouching, sitting back up), the guide card wraps
   // around it: the words sit on top and the mini window sits inside the card's lower part.
   const wrap = px && ['typing', 'drift', 'back'].includes(stepId) && !sheet.hidden;
