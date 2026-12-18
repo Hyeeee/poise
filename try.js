@@ -303,7 +303,7 @@ const STEPS = {
   },
   report: {
     n: 5,
-    anim: 'calm',
+    anim: 'report',
     enter() {
       sheet.hidden = true; P.closePip();
       show({ n: 5, title: 'Now end the session.', sub: 'Poise kept track of how you sat. Press End session to see your report.', row: `<button id="try-end">End session</button>` });
@@ -439,6 +439,8 @@ function drawIllus(now) {
   } else if (kind === 'type') {                           // types at the desk while a small window keeps watch
     const a = Math.max(0, Math.sin(now / 110)), b = Math.max(0, Math.sin(now / 110 + 2.2));
     pose = { eL: [-56, -64], wL: [-38, -14 - 7 * a], eR: [56, -64], wR: [38, -14 - 7 * b] };
+  } else if (kind === 'report') {                         // leans back, done, while the report appears
+    pose = { breath: -3 * Math.sin(t * Math.PI * 2), drop: -2 };
   } else if (kind === 'calm') {                            // sits well and breathes
     pose = { breath: -3 * Math.sin(t * Math.PI * 2) };
   } else if (kind === 'stretch') {                         // reaches both arms up, then down
@@ -469,6 +471,21 @@ function drawIllus(now) {
     ctx.beginPath(); ctx.moveTo(x + 72, y + 48); ctx.lineTo(x + 132, y + 48); ctx.stroke();
     ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(20,20,18,.3)';
     ctx.beginPath(); ctx.moveTo(x + 72, y + 66); ctx.lineTo(x + 116, y + 66); ctx.stroke();
+    ctx.restore();
+  }
+  if (kind === 'report') {
+    // a small session report pops up beside the figure: a line that draws itself and a score
+    const k = ease(Math.min(1, (now - since) / 900)), x = w - 178 + (1 - k) * 40, y = 16, ww = 160, hh = 112;
+    ctx.save(); ctx.globalAlpha = k;
+    ctx.fillStyle = '#fbfaf6'; ctx.strokeStyle = '#141412'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(x, y, ww, hh, 16); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#141412'; ctx.font = '600 26px Inter, sans-serif'; ctx.fillText('87%', x + 16, y + 38);
+    const pts = [.3, .25, .32, .7, .28, .22, .3, .6, .26, .2], dr = Math.min(1, ((now - since) % 3200) / 1600);
+    ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#5fae7a';
+    ctx.beginPath();
+    const n = Math.max(2, Math.ceil(pts.length * dr));
+    for (let i = 0; i < n; i++) { const px = x + 16 + i * (ww - 32) / (pts.length - 1), py = y + 54 + pts[i] * 70; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+    ctx.stroke();
     ctx.restore();
   }
   // Just the desk edge in front, no laptop.
