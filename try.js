@@ -366,7 +366,10 @@ const STEPS = {
   },
   done: {
     anim: 'wave',
-    enter() { show({ title: 'That’s Poise.', sub: 'Thanks for trying it.' }); },
+    enter() {
+      show({ title: 'That’s Poise.', sub: 'Thanks for trying it. It starts over on its own in a moment.', row: `<button id="try-again">Start again</button>` });
+      $('try-again').onclick = reset;
+    },
     tick(now) { if (now - since > 10000) reset(); },   // back to the start for the next visitor
   },
 };
